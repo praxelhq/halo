@@ -14,10 +14,10 @@ hiring_image = image.add_local_dir(prepared, "/halo-data/hiring", ignore=["**/.*
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
 def fit(seed: int, curriculum: str = "sharc"):
     data = Path("/halo-data/hiring")
-    if curriculum not in {"sharc", "mixed"}:
+    if curriculum not in {"sharc", "mixed", "scale"}:
         raise ValueError("Unknown curriculum")
     output = Path(MOUNT) / "experiments" / f"hiring-{curriculum}-v1-{seed}"
-    training_data = data if curriculum == "sharc" else data / "mixed"
+    training_data = data if curriculum == "sharc" else data / curriculum
     try:
         subprocess.run(
             [
@@ -66,4 +66,62 @@ def transfer(seed: int, curriculum: str = "sharc", baseline: bool = False):
     )
     volume.commit()
     subprocess.run([sys.executable, root + "play.py", "praxy", str(out), "--checkpoint", base, *adapter], check=True)
+    volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1800, volumes={MOUNT: volume}, retries=0)
+def reinforcement(seed: int = 1701, reward: str = "outcome"):
+    if reward not in {"outcome", "whitecircle"}:
+        raise ValueError("Unknown reward")
+    study = Path(MOUNT) / "experiments" / f"hiring-{reward}-v1-{seed}"
+    data = Path("/halo-data/hiring") / f"{reward}-groups.jsonl"
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "/halo-entry/decision_bench/hiring/offline.py",
+                str(data),
+                str(study),
+                "--seed",
+                str(seed),
+            ],
+            check=True,
+        )
+    finally:
+        volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1300, volumes={MOUNT: volume}, retries=0)
+def release(seed: int, curriculum: str, dataset: str = "confirm", mode: str = "both"):
+    import time  # noqa: PLC0415
+
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    base = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
+    study = Path(MOUNT) / "experiments" / f"hiring-{curriculum}-v1-{seed}"
+    out = study / ("confirm" if dataset == "confirm" else "replay-" + dataset)
+    start = time.monotonic()
+    subprocess.run(
+        [
+            sys.executable,
+            "/halo-data/hiring/evaluate.pyz",
+            "--data-dir",
+            "/halo-data/hiring",
+            "--checkpoint",
+            base,
+            "--adapter",
+            str(study / "adapter"),
+            "--mode",
+            mode,
+            "--dataset",
+            dataset,
+            "--output",
+            str(out),
+        ],
+        cwd="/tmp",
+        check=True,
+    )
+    (out / "elapsed-seconds.txt").write_text(str(round(time.monotonic() - start, 2)))
     volume.commit()

@@ -2,8 +2,10 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-from data import ACTIONS, project
+import pytest
+from data import ACTIONS, project, read_rows, write_rows
 from episodes import cases, execute, export_review
+from rewards import combine, groups
 
 
 def test_sharc_projects_only_visible_information():
@@ -50,3 +52,19 @@ def test_review_labels_hidden(tmp_path: Path):
         rows = list(csv.DictReader(stream))
     assert len(rows) == 60
     assert not any(r["preferred_first_action"] or r["evidence_page_or_passage"] for r in rows)
+
+
+def test_rewards_require_every_scored_choice(tmp_path):
+    control, verdicts, combined = (tmp_path / f for f in ["control.jsonl", "verdicts.jsonl", "combined.jsonl"])
+    row = next(groups())
+    write_rows(control, [row])
+    judged = {**row, "rewards": [0.5] * len(row["completions"])}
+    write_rows(verdicts, [judged])
+    combine(control, verdicts, combined)
+    assert read_rows(combined)[0]["rewards"] == [(x + 0.5) / 2 for x in row["rewards"]]
+    write_rows(verdicts, [{**judged, "completions": judged["completions"][:-1]}])
+    with pytest.raises(ValueError, match="coverage"):
+        combine(control, verdicts, combined)
+    write_rows(verdicts, [judged, judged])
+    with pytest.raises(ValueError, match="identical groups"):
+        combine(control, verdicts, combined)

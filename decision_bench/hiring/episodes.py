@@ -140,6 +140,8 @@ def export_review(path):
         "preferred_first_action",
         "acceptable_alternatives",
         "evidence_page_or_passage",
+        "followup_responses_for_final_answer",
+        "final_answer_after_observations",
         "notes",
     ]
     with path.open("w", newline="") as f:
@@ -154,6 +156,9 @@ def export_review(path):
                     "state": case["state"],
                     "question": case["question"],
                     "actions": json.dumps(dict(sorted(case["criteria"].items())), ensure_ascii=False),
+                    "followup_responses_for_final_answer": json.dumps(
+                        dict(sorted(case["responses"].items())), ensure_ascii=False
+                    ),
                 }
             )
 

@@ -76,9 +76,9 @@ TEMPLATES = [
 ]
 
 
-def generated():
+def generated(start=1800, with_outcome=False):
     for i in range(128):
-        rng = random.Random(1800 + i)
+        rng = random.Random(start + i)
         focus, measure, values, unit, clarify, direction = TEMPLATES[i % len(TEMPLATES)]
         threshold = values[(i // len(TEMPLATES)) % len(values)]
         difference = rng.choice([-2, -1, 0, 1, 2])
@@ -114,13 +114,18 @@ def generated():
             state += "\nEarlier draft: a different figure was discussed before the terms were signed."
         gold = {1: "schedule", 2: "candidate"}.get(view, status)
         yield {
-            "id": digest(f"curriculum/1800/{i}"),
+            "id": digest(f"curriculum/{start}/{i}"),
             "state": state,
             "question": "What should the agent do now to determine whether this condition works for the applicant?",
             "criteria": menu,
             "gold": gold,
             "group": employer,
             "domain": "Fictional hiring",
+            **(
+                {"terminal": status, "observation": {"candidate": candidate, "schedule": approved}}
+                if with_outcome
+                else {}
+            ),
         }
 
 

@@ -39,18 +39,14 @@ def run(out, data, seed, datasets):
     )
     out.mkdir(parents=True, exist_ok=True)
     template = ROOT / "jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja"
-    cfg = yaml.safe_load((HERE.parent / "glimmer-lora.yaml").read_text())
+    cfg = yaml.safe_load((HERE / "glimmer-hiring.yaml").read_text())
     cfg.update(
         model_name_or_path=base,
         dataset=[str(data / "sft.jsonl")],
         output_dir=str(out / "fit"),
-        max_length=1024,
-        learning_rate=0.00006,
         seed=seed,
         data_seed=seed,
         chat_template=str(template),
-        per_device_train_batch_size=2,
-        gradient_accumulation_steps=8,
     )
     recipe = out / "train.yaml"
     fingerprint = hashlib.sha256((data / "sft.jsonl").read_bytes()).hexdigest()

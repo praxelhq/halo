@@ -230,8 +230,8 @@ def items(split):
                         "criteria": menu,
                         "gold": answer,
                     }
-    elif split == "transfer":
-        for line in cached_sample().read_text().splitlines():
+    elif split in ("transfer", "confirm"):
+        for line in cached_sample(confirm=split == "confirm").read_text().splitlines():
             yield json.loads(line)
     elif split == "train":
         for index, (venue, act, people, authority, kind) in enumerate(TRAIN_CONTEXTS):

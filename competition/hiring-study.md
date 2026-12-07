@@ -16,6 +16,10 @@ Meta Muse Glimmer 30B uses Halo SFT, rank-16 LoRA, one epoch, sequence length 10
 
 Each hosted model gets the same state and options through OpenRouter’s Decisions API. The comparison includes TypeSafe Jev, Gemini Decision, OpenAI GPT-6 Luna Decisions and Perplexity Decider. The source checkpoint and adapter use the same shuffled menus and choose among single-token labels. Provider errors count against coverage. Employer-grouped results matter because the same requirement appears in multiple episodes.
 
+The two 512-example curricula are the primary comparison. A follow-up uses 1,792 ShARC training items plus 256 fictional hiring states, including states reached after a clarification. Evaluate all three seeds. Promote it over the primary winner only if its mean ShARC development accuracy is strictly higher. The final confirmation set has 320 questions sampled by hash from new rules, with at most four questions per rule. Its SHA-256 is `3de5cb8cfd05ef55d49280e8f8b3822ac11d6f4cf084da2f069ebbd0c7ebe115`. Keep model selection independent of those results. The primary Praxy task is a small diagnostic with related cases per employer.
+
+The additional offline GRPO experiment uses five possible actions per fictional state, enumerated before optimization. The control receives credit for a correct terminal verdict or a request that leaves enough evidence to reach the right verdict. The treatment averages that reward and White Circle’s policy verdicts on the proposed action. Match the starting checkpoint, choices, seed and budget. Keep the policy scorer independent of reported benchmark labels. The matched treatment requires actual scorer coverage on every action.
+
 ## Reproduce
 
 Run these from the repository root in the competition image with an output directory outside the checkout.
