@@ -255,7 +255,7 @@ def items(split):
 
 def ordered(row, rotation):
     keys = list(row["criteria"])
-    seed = hashlib.sha256(row["id"].encode()).digest()
+    seed = hashlib.sha256(row.get("menu_id", row["id"]).encode()).digest()
     random.Random(int.from_bytes(seed[:8], "big")).shuffle(keys)
     return keys[rotation:] + keys[:rotation]
 
