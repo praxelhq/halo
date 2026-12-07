@@ -1,0 +1,13 @@
+# Transfer to independently reviewed job postings
+
+Matthew Muldoon's public structured job-posting benchmark contains 64 reviewed records. Its author describes a process in which an LLM drafted field labels and a human reviewed them. It includes 43 development and 21 official test postings. Employers and openings are not independently authenticated by this study. The system receives only the posting text, the question and four actions. No real applicant record is used. [Source, revision and MIT license](https://github.com/mattmuldoon48/structured-eval-job-postings/tree/aa308f4c7b4c546779330d4814d5e547e265d540)
+
+## Protocol frozen before model runs
+
+Ask three questions about each posting. Use the reviewed remote-work field to distinguish fully remote work from regular required attendance. Use the sponsorship field to distinguish explicit availability, explicit unavailability and an unspecified policy. For experience, compare a fictional applicant's three years with the reviewed numerical minimum. The projected answer is to ask the employer whenever the corresponding field is unknown. Asking the applicant is a distractor. The source annotations describe job terms. The conversion from a missing field to a next action is our design choice.
+
+Report accuracy on the 63 questions from the official test split as the primary measure, with one count per field and coverage for every system. Report the 129 development questions separately. Use a field-wise majority baseline fitted only on the upstream development split. Resolve frequency ties alphabetically by action. For paired comparisons against base Muse, resample the 21 postings together with all three of their questions. A secondary measure counts correct choices on unspecified fields. Show the number of false yes/no answers on these cases. A fixed set of 64 postings and three fields limits generalization.
+
+Run the same shuffled menus on the selected Muse adapter, base Muse, native MetaEncoder, the two seed-1701 reward variants, Jev, OpenAI Decisions, Gemini Decision and Perplexity Decider. Only a challenger meeting the separate three-seed development rule qualifies for this study. The study does not tune any model, prompt, threshold or candidate choice. All three questions are one-step evidence decisions. These results are separate from live, multi-step hiring episodes and from the blinded UPSC study.
+
+Build the 192 cases with `python decision_bench/hiring/reviewed.py /tmp/halo-reviewed-jobs /tmp/reviewed.jsonl`. The builder checks the raw posting file, the labels and the split against the pinned revision. The case file has SHA-256 `c83c949b0768e87cef3a5edd0ab01fd70e5da4468f14b5c0da5b9e6b2fc6eaa5`.

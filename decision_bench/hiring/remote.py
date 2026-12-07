@@ -214,6 +214,33 @@ def generalization(curriculum: str, seed: int = 1701):
     volume.commit()
 
 
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1200, volumes={MOUNT: volume}, retries=0)
+def reviewed(model: str):
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    if model not in {"base", "scale", "benefit", "native", "outcome", "whitecircle"}:
+        raise ValueError("Unknown study model")
+    source, revision = (METAENCODER, METAENCODER_REVISION) if model == "native" else (MODEL, REVISION)
+    ckpt = snapshot_download(source, revision=revision, cache_dir=MOUNT + "/hub", local_files_only=True)
+    experiments = Path(MOUNT) / "experiments"
+    dest = experiments / "hiring-reviewed-v1" / model
+    dest.mkdir(parents=True, exist_ok=True)
+    root = "/halo-entry/decision_bench/hiring/"
+    if model == "native":
+        argv = [root + "native.py", ckpt, "/halo-data/hiring", str(dest), "--suite-only", "reviewed"]
+    else:
+        argv = [root + "study.py", "score", ckpt, str(dest / "reviewed.jsonl"), "/halo-data/hiring/reviewed.jsonl"]
+        if model != "base":
+            argv += ["--adapter", str(experiments / f"hiring-{model}-v1-1701" / "adapter")]
+    try:
+        subprocess.run([sys.executable, *argv], check=True)
+    finally:
+        volume.commit()
+
+
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1600, volumes={MOUNT: volume}, retries=0)
 def city(model: str):
     from huggingface_hub import snapshot_download  # noqa: PLC0415

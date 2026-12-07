@@ -11,7 +11,7 @@ from hosted import choice_question
 from play import run
 
 
-def evaluate(checkpoint, data, out, episodes_only=None):
+def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None):
     # The wrapper comes from the pinned public Meta model revision. Load only its local copy.
     sys.path.insert(0, str(checkpoint))
     encoder = importlib.import_module("modeling_metaencoder").MetaEncoder.from_pretrained(
@@ -30,8 +30,9 @@ def evaluate(checkpoint, data, out, episodes_only=None):
     if episodes_only:
         run(episodes_only, choose, out / "episodes.jsonl")
         return
-    run("praxy", choose, out / "episodes.jsonl")
-    for suite in ["sharc-test", "jev-fixture", "confirm"]:
+    if suite_only is None:
+        run("praxy", choose, out / "episodes.jsonl")
+    for suite in [suite_only] if suite_only is not None else ["sharc-test", "jev-fixture", "confirm"]:
         dest = out / (suite + ".jsonl")
         finished = {entry["id"] for entry in read_rows(dest)} if dest.exists() else set()
         with dest.open("a", buffering=1) as writer:
@@ -46,6 +47,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for field in ["checkpoint", "data", "output"]:
         p.add_argument(field, type=Path)
-    p.add_argument("--episodes-only", choices=["nyc"])
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--episodes-only", choices=["nyc"])
+    mode.add_argument("--suite-only", choices=["reviewed"])
     args = p.parse_args()
-    evaluate(args.checkpoint, args.data, args.output, args.episodes_only)
+    evaluate(args.checkpoint, args.data, args.output, args.episodes_only, args.suite_only)
