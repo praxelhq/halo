@@ -1,36 +1,22 @@
 # Hiring evidence decisions with Muse Glimmer
 
 Team lead: @praxelhq
-Track: ft-meta · Model: meta-models/Muse-Glimmer-30B
-Branch of the public fork that holds the final code: work
 
-Best-use tracks: Modal, OpenRouter and White Circle
+Track: ft-meta · Public fork branch: work
 
-## What changed
+We trained Meta Muse Glimmer with Halo to answer a question about a stated job requirement, look up the employer’s terms, or ask the applicant for missing evidence. The agent scores the caller’s permitted actions. Every applicant history is fictional. A replay shows the chosen actions and the evidence returned. [Study and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
 
-We trained Muse Glimmer with White Circle Halo to answer a stated job-rule question, retrieve the vacancy’s terms, or ask for a missing applicant fact. The adapter scores each permitted action in one forward pass. We selected the training curriculum on mean development accuracy and designated the first training seed for release. [Method and data provenance](hiring-study.md)
+## Results
 
-## Result
-
-On the balanced ShARC test the base scored **113/160** and the selected adapter **127/160**. On independently frozen questions from different rules, the scores were **196/320** and **241/320**. On the Praxy posting cases, correct first actions rose from **31/36** to **33/36**. Evidence-supported final answers fell from **30/36** to **27/36**. The screening fixture and WANLI inference check are in the manifest. Each applicant history is fictional. The separate UPSC cases await independent review. [Results and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
-
-On a later test frozen before model evaluation, the selected Muse adapter reached 351/384 evidence-supported answers on 96 NYC vacancies. Base Muse reached 292, native MetaEncoder reached 376 and Jev reached all 384. The adapter missed 33 of 48 cases in which a compatible schedule left pay unresolved. Reordering the action menu in the original ShARC studies preserved the gain over base Muse. [NYC study](nyc-hiring-transfer.md) · [Menu-order results](hiring-study.md#menu-order-sensitivity)
-
-On the official test split of an external human-reviewed posting benchmark, the primary adapter answered 37/63 questions correctly, compared with 35 for base Muse, 55 for Jev and 58 for Gemini. Its most frequent error was giving a verdict when a job term was unspecified. [External posting evaluation](reviewed-postings.md)
-
-## Run a hiring decision
-
-In the Halo image on a B200, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. The command loads the pinned base and adapter from Hugging Face. Each named text question supplies its instructions and action descriptions. It returns a choice and a probability for every action. The example asks separately about a duration requirement and an unspecified sponsorship policy.
-
-In the recorded run, the adapter answered that eighteen months fell below the two-year requirement and chose to ask the employer about sponsorship. [Input](../decision_bench/hiring/example-request.json) · [Actual output probabilities](../decision_bench/results/hiring/example-response.json)
+On one B200 with identical menus, the selected adapter raised balanced ShARC accuracy from **113/160 to 127/160** and frozen-rule accuracy from **196/320 to 241/320**. On NYC job terms, supported answers rose from **292/384 to 351/384**. On the Praxy cases they fell from **30/36 to 27/36**. On externally reviewed posting terms, the adapter scored **37/63**, compared with **35/63** for base Muse. The hosted decision APIs were stronger on that test. A separate training experiment improved simulated hiring workflows while exposing the same difficulty with unspecified employer terms. [Benchmark methods](hiring-study.md) · [External labels](reviewed-postings.md) · [Follow-up experiment](benefit-followup.md)
 
 ## Platforms used
 
-Modal ran the Halo training and evaluation jobs. OpenRouter served native decisions from TypeSafe Jev, Gemini, OpenAI and Perplexity. White Circle supplied policy verdicts for the separate matched reward experiment. Hugging Face hosts the adapter, complete supervised dataset and evaluator. ShARC, WANLI, the Jev screening fixture and the original vacancy sources are credited in the manifest.
+Modal ran Halo training and evaluation. OpenRouter served Jev, Gemini, OpenAI and Perplexity. White Circle scored proposed actions for the policy-reward experiment. Hugging Face hosts the adapters, training inputs, evaluator and write-up. The manifest credits the datasets and employer sources.
 
 ## Reproduce
 
-In the official Halo image on a B200, execute the manifest’s run command from the checkout. An empty checkpoint field evaluates base Muse. A filled field loads the pinned adapter. To retrain, execute the manifest’s finetune command. [Commands and versions](submission.yaml)
+Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions about a fictional applicant, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json)
 
 ## Acknowledgment
 

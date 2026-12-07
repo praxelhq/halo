@@ -23,8 +23,12 @@
     "reviewed-hosted": {
       "calls": 768,
       "usd": "0.021746132"
+    },
+    "reviewed-named-hosted": {
+      "calls": 768,
+      "usd": "0.021374420"
     }
   },
-  "calls": 11444,
-  "usd": "0.237677916"
+  "calls": 12212,
+  "usd": "0.259052336"
 }

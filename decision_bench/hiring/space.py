@@ -20,12 +20,16 @@ NAMES = {
 def build(runs, summary, curriculum, dest, nyc_summary):
     stats = json.loads(summary.read_text())
     choice = curriculum + "-1701"
+    result_dir = nyc_summary.parent.parent
+    challenger = json.loads((result_dir / "benefit-study.json").read_text())["follow_up"]
     paths = {
         "base": runs / "sharc-1701/transfer/base.jsonl",
         "trained": runs / choice / "transfer/trained.jsonl",
         **{p.stem: p for p in (runs / "praxy-hosted").glob("*.jsonl")},
     }
     models = NAMES.copy()
+    models["benefit"] = "Muse · partial evidence curriculum"
+    paths["benefit"] = runs / "benefit-1701/transfer/trained.jsonl"
     for key, title in [("outcome", "Muse · outcome reward"), ("whitecircle", "Muse · outcome and policy reward")]:
         label = key + "-1701"
         if label in stats.get("reinforcement", {}) and label + "/trained" in stats["praxy"]:
@@ -72,6 +76,10 @@ def build(runs, summary, curriculum, dest, nyc_summary):
             screen_score = stats["fixture"][prefix + "/" + name + "-fixture"]["jev-fixture"]["correct"]
             episode = stats["praxy"][prefix + "/" + name]
             conf = stats["confirmation"][choice + "/" + name]["confirm"]["correct"]
+        elif name == "benefit":
+            probe = challenger["fixed"]
+            rule_score, conf, screen_score = (probe[key]["correct"] for key in ["sharc-test", "confirm", "fixture"])
+            episode = challenger["praxy"]
         elif name in {"outcome", "whitecircle"}:
             key = name + "-1701"
             probe = stats["reinforcement"][key]
@@ -91,7 +99,6 @@ def build(runs, summary, curriculum, dest, nyc_summary):
             [display, rule_score, conf, screen_score, episode["first_correct"], episode["supported_answer"]]
         )
     b, t = comparison[:2]
-    result_dir = nyc_summary.parent.parent
     usage = json.loads((result_dir / "openrouter-usage.json").read_text())
     reviewed = json.loads((result_dir / "reviewed/summary.json").read_text())
     selected = reviewed["scale"]["test"]
@@ -127,6 +134,7 @@ def build(runs, summary, curriculum, dest, nyc_summary):
             "policy-trained model reached 304 supported answers and the outcome-only model reached 318."
         )
     nyc = json.loads(nyc_summary.read_text())
+    nyc["benefit"] = challenger["nyc"]
     city_models = {**models, "request-if-missing": "Hand-written rule"}
     city_comparison = []
     for model, display in city_models.items():

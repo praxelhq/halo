@@ -1,12 +1,45 @@
 import csv
+import json
 from collections import Counter
 from pathlib import Path
 
 import pytest
+from ask import decide
 from data import ACTIONS, project, read_rows, write_rows
 from episodes import cases, execute, export_review
+from hosted import choice_question
 from nyc_report import request_if_missing
 from rewards import combine, groups
+
+
+def test_named_choice_questions_keep_their_own_menus_and_validate_before_inference():
+    request = json.loads(Path(__file__).with_name("example-request.json").read_text())
+    calls = []
+
+    class Model:
+        def decide(self, state, instructions, menu):
+            calls.append((state, instructions))
+            choices = list(menu)
+            return {"choice": choices[0], "probs": {k: float(k == choices[0]) for k in choices}}
+
+    response = decide(Model(), request)
+    for name, answer in response["answers"].items():
+        assert answer["probabilities"].keys() == request["questions"][name]["criteria"].keys()
+    assert len(calls) == 2
+    request["questions"]["sponsorship"]["criteria"] = {}
+    with pytest.raises(ValueError, match="between two and 26"):
+        decide(Model(), request)
+    assert len(calls) == 2
+
+
+def test_comparator_encoding_preserves_semantic_order_and_descriptions():
+    row = {"id": "posting", "question": "What next?", "criteria": {"yes": "Supported", "ask": "Need employer details"}}
+    for rotation in (0, 1):
+        aliases, encoded = choice_question(row, rotation)
+        names, native = choice_question(row, rotation, named=True)
+        assert list(aliases.values()) == list(names)
+        assert native["decision"]["criteria"] == {k: row["criteria"][k] for k in names}
+        assert encoded["decision"]["criteria"] == {k: f"{v}: {row['criteria'][v]}" for k, v in aliases.items()}
 
 
 def test_sharc_projects_only_visible_information():

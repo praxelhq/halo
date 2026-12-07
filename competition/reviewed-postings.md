@@ -21,6 +21,7 @@ Each system returned all 192 decisions. Each official test field has 21 question
 | Majority per field | 34 | 7 | 18 | 9 | 6 | 72 |
 | Base Muse | 35 | 10 | 8 | 17 | 24 | 76 |
 | Selected supervised Muse | 37 | 11 | 8 | 18 | 22 | 75 |
+| Qualified benefit-curriculum Muse | 37 | 11 | 8 | 18 | 22 | 83 |
 | Muse with outcome-only GRPO | 35 | 10 | 8 | 17 | 23 | 76 |
 | Muse with outcome and White Circle policy GRPO | 36 | 11 | 8 | 17 | 21 | 77 |
 | Native MetaEncoder v1 | 29 | 11 | 3 | 15 | 31 | 63 |
@@ -31,6 +32,21 @@ Each system returned all 192 decisions. Each official test field has 21 question
 
 The selected adapter gained two answers over base Muse, or 3.17 percentage points. The 95% paired interval across postings was 0.00 to +7.94 points. It asked the employer on 9 of the 31 unspecified fields, compared with 7 for base and 30 for Gemini. Its highest field accuracy was on numerical experience thresholds. [Machine-readable counts and intervals](../decision_bench/results/hiring/reviewed/summary.json)
 
+The benefit-curriculum challenger gave the same action as the first adapter on 60 of the 63 official test questions. It corrected one mistake and lost one previously correct answer. Both issued 22 unsupported verdicts. [Challenger selection and regression tests](benefit-followup.md)
+
 ## Additional API comparison
 
 The primary comparison used single-letter choice keys with the action name in the description. After seeing the primary results, we specified a second pass over the same 192 questions for all four hosted APIs and native MetaEncoder. Supply the caller's semantic keys directly with the original descriptions. Hold the ordering, questions, model IDs and gold labels fixed. Report both encodings on the same official test split, regardless of which scores higher. This checks whether the wrapper convention changes competitor rankings. The local Muse adapter always uses single-token internal choices.
+
+| Decision API | Letter keys / 63 | Named keys / 63 | Unsupported named-key verdicts / 31 |
+|---|---:|---:|---:|
+| Native MetaEncoder | 29 | 29 | 31 |
+| TypeSafe Jev | 55 | 53 | 4 |
+| Gemini Decision | 58 | 57 | 2 |
+| OpenAI Decisions | 48 | 54 | 3 |
+| Perplexity Decider | 53 | 52 | 5 |
+
+OpenAI gained six correct answers when given named keys. The paired 95% interval across the 21 postings was +3.17 to +17.46 percentage points. Gemini led both comparisons. Named keys moved OpenAI ahead of Jev and Perplexity on this split.
+## Follow-up on missing employer terms
+
+Both adapters guessed yes or no in 22 of the 31 official test cases where the source left the term unspecified. To see whether their existing scores can distinguish missing evidence, fit one multiplier for the employer-clarification action, shared across the three fields. Compare multipliers of 1, 2, 4, 8, 16, 32 and 64. Choose the one with the most correct decisions on the 43 development postings, breaking ties toward the smaller multiplier. Keep all other action scores fixed. Report development performance with leave-one-posting-out selection. For the official 21 test postings use the single multiplier fitted on all development postings, report overall accuracy, unsupported verdicts and extra clarification requests for known terms. Apply the same procedure separately to base Muse, the first adapter and the challenger. The official test has already been observed for the original models, so treat this follow-up as exploratory. This procedure leaves model weights unchanged.

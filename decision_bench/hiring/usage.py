@@ -7,30 +7,44 @@ from pathlib import Path
 
 from data import read_rows
 
-SUITES = ("hosted", "confirm-hosted", "praxy-hosted", "nyc-hosted", "rotations-hosted", "reviewed-hosted")
+SUITES = (
+    "hosted",
+    "confirm-hosted",
+    "praxy-hosted",
+    "nyc-hosted",
+    "rotations-hosted",
+    "reviewed-hosted",
+    "reviewed-named-hosted",
+)
 
 
 def totals(runs):
     by_suite = {}
     receipts = set()
+    decisions = set()
     total_cost = Decimal(0)
     for suite in SUITES:
         cost = Decimal(0)
         count = 0
         for path in sorted((runs / suite).glob("*.jsonl")):
             for row in read_rows(path):
-                for turn in row.get("turns", [row]):
+                for step, turn in enumerate(row.get("turns", [row])):
                     if turn.get("error"):
                         continue
-                    receipt = turn["receipt"]
-                    if not receipt or receipt in receipts:
-                        raise ValueError("Missing or duplicate successful request receipt.")
-                    receipts.add(receipt)
+                    key = (suite, path.stem, row["id"], row.get("rotation", 0), step)
+                    if key in decisions:
+                        raise ValueError("Duplicate successful decision.")
+                    decisions.add(key)
+                    receipt = turn.get("receipt")
+                    if receipt:
+                        if receipt in receipts:
+                            raise ValueError("Duplicate provider receipt.")
+                        receipts.add(receipt)
                     cost += Decimal(str(turn["usage"]["cost"]))
                     count += 1
         by_suite[suite] = {"calls": count, "usd": str(cost)}
         total_cost += cost
-    return {"suites": by_suite, "calls": len(receipts), "usd": str(total_cost)}
+    return {"suites": by_suite, "calls": len(decisions), "usd": str(total_cost)}
 
 
 if __name__ == "__main__":

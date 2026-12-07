@@ -262,6 +262,28 @@
     }
   },
   "fixture": {
+    "benefit-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            4,
+            12
+          ],
+          "reject": [
+            14,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    },
     "mixed-1701/trained-fixture": {
       "jev-fixture": {
         "correct": 30,
@@ -661,6 +683,15 @@
     }
   },
   "praxy": {
+    "benefit-1701/trained": {
+      "answer_correct": 30,
+      "expected": 36,
+      "first_correct": 34,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 30,
+      "unnecessary_questions": 0
+    },
     "google_gemini-decision-1": {
       "answer_correct": 34,
       "expected": 36,

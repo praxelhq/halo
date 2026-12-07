@@ -37,7 +37,7 @@ def summarize(rows, choices):
     }
 
 
-def report(data, root, dest, benefit=False):
+def report(data, root, dest, benefit=False, named=False):
     if hashlib.sha256(data.read_bytes()).hexdigest() != FINGERPRINT:
         raise ValueError("The reviewed cases have changed.")
     cases = read_rows(data)
@@ -56,6 +56,10 @@ def report(data, root, dest, benefit=False):
     if len(hosted) != 4:
         raise ValueError("Four hosted systems are required")
     paths.update({p.stem: p for p in hosted})
+    if named:
+        paths["native-named"] = root / "reviewed-named/native/reviewed.jsonl"
+        for original in hosted:
+            paths[original.stem + "-named"] = root / "reviewed-named-hosted" / original.name
     scores = {}
     for name, path in paths.items():
         rows = read_rows(path)
@@ -72,6 +76,10 @@ def report(data, root, dest, benefit=False):
         comparison = paired(paths["base"], path, [r for r in cases if r["split"] == "test"])
         comparison["postings"] = comparison.pop("rule_groups")
         scores[name]["test_vs_base"] = comparison
+        if name.endswith("-named"):
+            diff = paired(paths[name.removesuffix("-named")], path, [r for r in cases if r["split"] == "test"])
+            diff["postings"] = diff.pop("rule_groups")
+            scores[name]["test_vs_letter_keys"] = diff
     (dest / "summary.json").write_text(json.dumps(scores, sort_keys=True, indent=2) + "\n")
 
 
@@ -81,5 +89,6 @@ if __name__ == "__main__":
     parser.add_argument("runs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--benefit", action="store_true")
+    parser.add_argument("--named", action="store_true")
     args = parser.parse_args()
-    report(args.data, args.runs, args.output, args.benefit)
+    report(args.data, args.runs, args.output, args.benefit, args.named)

@@ -63,7 +63,7 @@ def report(root, data, wanli, dest):
         out["confirmation"][label] = summarize(p, {"confirm": suites["confirm"]})
     for model in sorted(root.glob("*-17*")):
         probe = model / "probe.jsonl"
-        if probe.is_file():
+        if probe.is_file() and model.name.rsplit("-", 1)[0] in {"outcome", "whitecircle"}:
             selected = {k: suites[k] for k in ["sharc-test", "confirm", "wanli90"]}
             out.setdefault("reinforcement", {})[model.name] = summarize(probe, selected)
         conf = model / "confirm/trained.jsonl"

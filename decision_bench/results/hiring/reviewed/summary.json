@@ -36,6 +36,43 @@
       "postings": 21
     }
   },
+  "benefit": {
+    "dev": {
+      "correct": 83,
+      "correct_when_missing": 20,
+      "fields": {
+        "experience": 39,
+        "remote": 25,
+        "sponsorship": 19
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 43
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 37,
+      "correct_when_missing": 9,
+      "fields": {
+        "experience": 18,
+        "remote": 11,
+        "sponsorship": 8
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 22
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        -3.17,
+        9.52
+      ],
+      "difference_pp": 3.17,
+      "postings": 21
+    }
+  },
   "field-majority": {
     "dev": {
       "correct": 72,
@@ -110,6 +147,51 @@
       "postings": 21
     }
   },
+  "google_gemini-decision-1-named": {
+    "dev": {
+      "correct": 117,
+      "correct_when_missing": 61,
+      "fields": {
+        "experience": 39,
+        "remote": 37,
+        "sponsorship": 41
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 2
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 57,
+      "correct_when_missing": 29,
+      "fields": {
+        "experience": 20,
+        "remote": 17,
+        "sponsorship": 20
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 2
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        22.22,
+        47.62
+      ],
+      "difference_pp": 34.92,
+      "postings": 21
+    },
+    "test_vs_letter_keys": {
+      "bootstrap_95_pp": [
+        -4.76,
+        0.0
+      ],
+      "difference_pp": -1.59,
+      "postings": 21
+    }
+  },
   "native": {
     "dev": {
       "correct": 63,
@@ -147,6 +229,51 @@
       "postings": 21
     }
   },
+  "native-named": {
+    "dev": {
+      "correct": 63,
+      "correct_when_missing": 0,
+      "fields": {
+        "experience": 32,
+        "remote": 22,
+        "sponsorship": 9
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 63
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 29,
+      "correct_when_missing": 0,
+      "fields": {
+        "experience": 15,
+        "remote": 11,
+        "sponsorship": 3
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 31
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        -19.05,
+        -1.59
+      ],
+      "difference_pp": -9.52,
+      "postings": 21
+    },
+    "test_vs_letter_keys": {
+      "bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "difference_pp": 0.0,
+      "postings": 21
+    }
+  },
   "openai_gpt-6-luna-decisions": {
     "dev": {
       "correct": 108,
@@ -181,6 +308,51 @@
         33.33
       ],
       "difference_pp": 20.63,
+      "postings": 21
+    }
+  },
+  "openai_gpt-6-luna-decisions-named": {
+    "dev": {
+      "correct": 108,
+      "correct_when_missing": 55,
+      "fields": {
+        "experience": 39,
+        "remote": 30,
+        "sponsorship": 39
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 8
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 54,
+      "correct_when_missing": 28,
+      "fields": {
+        "experience": 17,
+        "remote": 17,
+        "sponsorship": 20
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 3
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        15.87,
+        42.86
+      ],
+      "difference_pp": 30.16,
+      "postings": 21
+    },
+    "test_vs_letter_keys": {
+      "bootstrap_95_pp": [
+        3.17,
+        17.46
+      ],
+      "difference_pp": 9.52,
       "postings": 21
     }
   },
@@ -258,6 +430,51 @@
       "postings": 21
     }
   },
+  "perplexity_pplx-decider-v1.3_free-named": {
+    "dev": {
+      "correct": 116,
+      "correct_when_missing": 60,
+      "fields": {
+        "experience": 37,
+        "remote": 36,
+        "sponsorship": 43
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 3
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 52,
+      "correct_when_missing": 26,
+      "fields": {
+        "experience": 15,
+        "remote": 17,
+        "sponsorship": 20
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 5
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        14.29,
+        39.68
+      ],
+      "difference_pp": 26.98,
+      "postings": 21
+    },
+    "test_vs_letter_keys": {
+      "bootstrap_95_pp": [
+        -4.76,
+        0.0
+      ],
+      "difference_pp": -1.59,
+      "postings": 21
+    }
+  },
   "scale": {
     "dev": {
       "correct": 75,
@@ -329,6 +546,51 @@
         44.44
       ],
       "difference_pp": 31.75,
+      "postings": 21
+    }
+  },
+  "typesafe_jev-1.14-named": {
+    "dev": {
+      "correct": 118,
+      "correct_when_missing": 59,
+      "fields": {
+        "experience": 40,
+        "remote": 37,
+        "sponsorship": 41
+      },
+      "missing": 63,
+      "n": 129,
+      "postings": 43,
+      "unsupported_verdicts": 4
+    },
+    "request_errors": 0,
+    "test": {
+      "correct": 53,
+      "correct_when_missing": 27,
+      "fields": {
+        "experience": 17,
+        "remote": 16,
+        "sponsorship": 20
+      },
+      "missing": 31,
+      "n": 63,
+      "postings": 21,
+      "unsupported_verdicts": 4
+    },
+    "test_vs_base": {
+      "bootstrap_95_pp": [
+        14.29,
+        41.27
+      ],
+      "difference_pp": 28.57,
+      "postings": 21
+    },
+    "test_vs_letter_keys": {
+      "bootstrap_95_pp": [
+        -7.94,
+        0.0
+      ],
+      "difference_pp": -3.17,
       "postings": 21
     }
   },

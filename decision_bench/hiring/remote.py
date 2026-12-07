@@ -217,6 +217,34 @@ def generalization(curriculum: str, seed: int = 1701):
     volume.commit()
 
 
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2700, volumes={MOUNT: volume}, retries=0)
+def manifest_points(seed: int):
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    if seed not in {1701, 1702, 1703}:
+        raise ValueError("Expected a reported seed")
+    root = Path(MOUNT) / "experiments"
+    out = root / f"hiring-scale-v1-{seed}" / "point-replays"
+    out.mkdir(parents=True, exist_ok=True)
+    base = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
+    for label in ["base", "trained"]:
+        argv = [
+            sys.executable,
+            "/halo-entry/decision_bench/hiring/replay_points.py",
+            base,
+            "/halo-data/hiring",
+            str(out / (label + ".json")),
+        ]
+        if seed == 1701:
+            argv.append("--selected")
+        if label == "trained":
+            argv += ["--adapter", str(out.parent / "adapter")]
+        subprocess.run(argv, check=True)
+        volume.commit()
+
+
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1200, volumes={MOUNT: volume}, retries=0)
 def reviewed(model: str, named: bool = False):
     from huggingface_hub import snapshot_download  # noqa: PLC0415

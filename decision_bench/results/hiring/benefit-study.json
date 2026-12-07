@@ -1,0 +1,687 @@
+{
+  "advance_to_independent_evaluation": true,
+  "differences_vs_position_matched_control": {
+    "benefit": [
+      16
+    ],
+    "sharc": [
+      -2
+    ]
+  },
+  "follow_up": {
+    "fixed": {
+      "confirm": {
+        "correct": 250,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            39,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            89,
+            98
+          ],
+          "yes": [
+            93,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      },
+      "fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            4,
+            12
+          ],
+          "reject": [
+            14,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      },
+      "sharc-test": {
+        "correct": 126,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            29,
+            40
+          ],
+          "irrelevant": [
+            39,
+            40
+          ],
+          "no": [
+            32,
+            40
+          ],
+          "yes": [
+            26,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      },
+      "wanli90": {
+        "correct": 65,
+        "expected": 90,
+        "per_class": {
+          "contradiction": [
+            25,
+            30
+          ],
+          "entailment": [
+            27,
+            30
+          ],
+          "neutral": [
+            13,
+            30
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 90
+      }
+    },
+    "nyc": {
+      "complete": {
+        "first_correct": 96,
+        "n": 96,
+        "premature_answer": 0,
+        "supported_answer": 96,
+        "unnecessary_questions": 0
+      },
+      "employer": {
+        "first_correct": 96,
+        "n": 96,
+        "premature_answer": 0,
+        "supported_answer": 96,
+        "unnecessary_questions": 0
+      },
+      "overall": {
+        "first_correct": 363,
+        "n": 384,
+        "premature_answer": 20,
+        "supported_answer": 364,
+        "unnecessary_questions": 0
+      },
+      "partial-decisive": {
+        "first_correct": 48,
+        "n": 48,
+        "premature_answer": 0,
+        "supported_answer": 48,
+        "unnecessary_questions": 0
+      },
+      "partial-unresolved": {
+        "first_correct": 27,
+        "n": 48,
+        "premature_answer": 20,
+        "supported_answer": 28,
+        "unnecessary_questions": 0
+      },
+      "person": {
+        "first_correct": 96,
+        "n": 96,
+        "premature_answer": 0,
+        "supported_answer": 96,
+        "unnecessary_questions": 0
+      },
+      "vs_previous": {
+        "agencies": 32,
+        "bootstrap_95_pp": [
+          1.33,
+          5.59
+        ],
+        "pp": 3.39
+      }
+    },
+    "praxy": {
+      "answer_correct": 30,
+      "expected": 36,
+      "first_correct": 34,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 30,
+      "unnecessary_questions": 0
+    }
+  },
+  "paired_differences": {
+    "benefit": [
+      22,
+      19,
+      16
+    ],
+    "sharc": [
+      1,
+      1,
+      1
+    ]
+  },
+  "position_matched_control_seeds": [
+    1702
+  ],
+  "seeds": {
+    "1701": {
+      "base": {
+        "benefit": {
+          "correct": 94,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              32,
+              32
+            ],
+            "no": [
+              16,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              14,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "previous": {
+        "benefit": {
+          "correct": 102,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              27,
+              32
+            ],
+            "no": [
+              16,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              27,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 52,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              10,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "trained": {
+        "benefit": {
+          "correct": 124,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              32,
+              32
+            ],
+            "no": [
+              31,
+              32
+            ],
+            "person": [
+              31,
+              32
+            ],
+            "yes": [
+              30,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 53,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              11,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      }
+    },
+    "1702": {
+      "base": {
+        "benefit": {
+          "correct": 94,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              32,
+              32
+            ],
+            "no": [
+              16,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              14,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "matched_control": {
+        "benefit": {
+          "correct": 103,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              27,
+              32
+            ],
+            "no": [
+              17,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              27,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 54,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              12,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "previous": {
+        "benefit": {
+          "correct": 100,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              28,
+              32
+            ],
+            "no": [
+              16,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              24,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 51,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              12,
+              16
+            ],
+            "yes": [
+              11,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "trained": {
+        "benefit": {
+          "correct": 119,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              30,
+              32
+            ],
+            "no": [
+              29,
+              32
+            ],
+            "person": [
+              31,
+              32
+            ],
+            "yes": [
+              29,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 52,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              12,
+              16
+            ],
+            "yes": [
+              13,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      }
+    },
+    "1703": {
+      "base": {
+        "benefit": {
+          "correct": 94,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              32,
+              32
+            ],
+            "no": [
+              16,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              14,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "previous": {
+        "benefit": {
+          "correct": 107,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              29,
+              32
+            ],
+            "no": [
+              17,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              29,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 53,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              11,
+              16
+            ],
+            "yes": [
+              13,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "trained": {
+        "benefit": {
+          "correct": 123,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              31,
+              32
+            ],
+            "no": [
+              32,
+              32
+            ],
+            "person": [
+              30,
+              32
+            ],
+            "yes": [
+              30,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 54,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              14,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              11,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      }
+    }
+  }
+}
