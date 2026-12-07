@@ -63,8 +63,14 @@ Meta already offers a general Jev-compatible decision method in MetaEncoder v1. 
 
 The three selected-curriculum seeds scored 241, 247 and 247 on confirmation. On the employment transfer cases, the released adapter made zero premature first-turn decisions but delivered only 27 supported final answers. A correct first action can be followed by an incorrect numerical comparison or an unnecessary step. The signed documents and responses are held fixed for all models.
 
+Breaking the 36 episodes down explains the apparent contradiction. When a document or applicant fact was missing, the released adapter chose the right source in all 24 cases. Base Muse did so in 19. Both models subsequently produced ten supported answers in the twelve document cases and eight in the twelve clarification cases. The entire three-answer regression came in the twelve cases with complete evidence from the outset, where the trained model answered nine correctly and base Muse answered all twelve. The tool-use gain and the terminal-answer regression can be replayed separately.
+
 ## Platforms used
 
 Halo runs supervised training and offline GRPO. Each training and evaluation job used one Modal B200. Nine SFT jobs measure three curricula at three seeds. OpenRouter served 820 initial calls, 1,280 confirmation calls and 236 interactive calls, for 2,336 decisions and $0.061739838 in summed provider-reported cost. Hugging Face stores the adapters and full training inputs and serves the static replay. White Circle scored 640 actions across 128 separate fictional training states against two policies. Its verdicts yielded a reward of 1 for 463 actions and 0.5 for 177. The matched treatment averages the observed policy score with the outcome-only training reward. The training dataset includes all scored action groups so repeating training needs no live policy service.
 
 Team lead: @praxelhq
+
+## Menu-order sensitivity
+
+The main scores use one deterministic menu shuffle per row. To measure dependence on that order, rotate the same four choices by one, two and three positions for every item on the 160 balanced test questions and the 320 frozen questions. Compare base Muse and the selected seed-1701 adapter with the four hosted Decisions APIs. Include all four rotations. Report lowest and highest accuracy, agreement of the four predicted labels on a question, and multiclass Brier score. Treat rotations of one item as repeated measurements. This diagnostic does not choose a new checkpoint.

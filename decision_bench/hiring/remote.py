@@ -200,3 +200,28 @@ def city(model: str):
         subprocess.run([sys.executable, *argv], check=True)
     finally:
         volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1300, volumes={MOUNT: volume}, retries=0)
+def order(baseline: bool = False):
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    ckpt = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
+    study = Path(MOUNT) / "experiments/hiring-scale-v1-1701"
+    argv = [
+        sys.executable,
+        "/halo-entry/decision_bench/hiring/order.py",
+        str(study / "rotations"),
+        "/halo-data/hiring/sharc-test.jsonl",
+        "/halo-data/hiring/confirm.jsonl",
+        "--checkpoint",
+        ckpt,
+    ]
+    if not baseline:
+        argv += ["--adapter", str(study / "adapter")]
+    try:
+        subprocess.run(argv, check=True)
+    finally:
+        volume.commit()
