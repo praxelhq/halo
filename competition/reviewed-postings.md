@@ -11,3 +11,22 @@ Report accuracy on the 63 questions from the official test split as the primary 
 Run the same shuffled menus on the selected Muse adapter, base Muse, native MetaEncoder, the two seed-1701 reward variants, Jev, OpenAI Decisions, Gemini Decision and Perplexity Decider. Only a challenger meeting the separate three-seed development rule qualifies for this study. The study does not tune any model, prompt, threshold or candidate choice. All three questions are one-step evidence decisions. These results are separate from live, multi-step hiring episodes and from the blinded UPSC study.
 
 Build the 192 cases with `python decision_bench/hiring/reviewed.py /tmp/halo-reviewed-jobs /tmp/reviewed.jsonl`. The builder checks the raw posting file, the labels and the split against the pinned revision. The case file has SHA-256 `c83c949b0768e87cef3a5edd0ab01fd70e5da4468f14b5c0da5b9e6b2fc6eaa5`.
+
+## Results
+
+Each system returned all 192 decisions. Each official test field has 21 questions. Of the 63 official test decisions, 31 concern an unspecified term. The error column counts yes/no answers the posting does not support.
+
+| System | Official test / 63 | Remote / 21 | Sponsorship / 21 | Experience / 21 | Unsupported yes/no / 31 | Upstream development / 129 |
+|---|---:|---:|---:|---:|---:|---:|
+| Majority per field | 34 | 7 | 18 | 9 | 6 | 72 |
+| Base Muse | 35 | 10 | 8 | 17 | 24 | 76 |
+| Selected supervised Muse | 37 | 11 | 8 | 18 | 22 | 75 |
+| Muse with outcome-only GRPO | 35 | 10 | 8 | 17 | 23 | 76 |
+| Muse with outcome and White Circle policy GRPO | 36 | 11 | 8 | 17 | 21 | 77 |
+| Native MetaEncoder v1 | 29 | 11 | 3 | 15 | 31 | 63 |
+| TypeSafe Jev | 55 | 17 | 21 | 17 | 3 | 118 |
+| Gemini Decision | 58 | 18 | 20 | 20 | 1 | 118 |
+| OpenAI Decisions | 48 | 14 | 19 | 15 | 7 | 108 |
+| Perplexity Decider | 53 | 17 | 21 | 15 | 5 | 117 |
+
+The selected adapter gained two answers over base Muse, or 3.17 percentage points. The 95% paired interval across postings was 0.00 to +7.94 points. It asked the employer on 9 of the 31 unspecified fields, compared with 7 for base and 30 for Gemini. Its highest field accuracy was on numerical experience thresholds. [Machine-readable counts and intervals](../decision_bench/results/hiring/reviewed/summary.json)

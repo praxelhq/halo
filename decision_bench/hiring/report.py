@@ -41,6 +41,8 @@ def report(root, data, wanli, dest):
     out = {"sft": {}, "hosted": {}, "praxy": {}, "fixture": {}, "confirmation": {}}
     for model in sorted(root.glob("*-17*")):
         path = model / "trained.jsonl"
+        if model.name.rsplit("-", 1)[0] not in {"sharc", "mixed", "scale"}:
+            continue
         if not path.is_file() or not (model / "base.jsonl").is_file():
             continue
         selected = {k: suites[k] for k in ["sharc-dev", "sharc-test", "wanli90"]}

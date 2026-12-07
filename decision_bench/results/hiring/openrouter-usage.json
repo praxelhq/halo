@@ -1,0 +1,30 @@
+{
+  "suites": {
+    "hosted": {
+      "calls": 820,
+      "usd": "0.034824838"
+    },
+    "confirm-hosted": {
+      "calls": 1280,
+      "usd": "0.022301956"
+    },
+    "praxy-hosted": {
+      "calls": 236,
+      "usd": "0.004613044"
+    },
+    "nyc-hosted": {
+      "calls": 2580,
+      "usd": "0.053474806"
+    },
+    "rotations-hosted": {
+      "calls": 5760,
+      "usd": "0.100717140"
+    },
+    "reviewed-hosted": {
+      "calls": 768,
+      "usd": "0.021746132"
+    }
+  },
+  "calls": 11444,
+  "usd": "0.237677916"
+}

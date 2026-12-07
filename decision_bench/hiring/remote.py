@@ -248,7 +248,7 @@ def city(model: str):
     from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
     from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
 
-    if model not in {"base", "scale", "outcome", "whitecircle", "native"}:
+    if model not in {"base", "scale", "benefit", "outcome", "whitecircle", "native"}:
         raise ValueError("Unknown designated checkpoint")
     source, revision = (METAENCODER, METAENCODER_REVISION) if model == "native" else (MODEL, REVISION)
     ckpt = snapshot_download(source, revision=revision, cache_dir=MOUNT + "/hub", local_files_only=True)

@@ -68,13 +68,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "Correct decisions on the balanced ShARC test with released seed 1701"
+  metric: "Correct decisions on the balanced ShARC test with selected seed 1701"
   unit: "correct out of 160"
   baseline: 113
   value: 127
   repeats: 3
   seed: 1701
-  conditions: "Paired base and adapter passes on one B200 with fixed case order and identical action menus. Released adapter is the first seed of the curriculum chosen by mean development accuracy. All training seeds and the disjoint confirmation sample appear below."
+  conditions: "Paired base and adapter passes on one B200 with fixed case order and identical action menus. Selected adapter is the first seed of the curriculum chosen by mean development accuracy. All training seeds and the disjoint confirmation sample appear below."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -92,9 +92,11 @@ result:
     - {label: "WANLI / 90, seed 1701", baseline: 66, value: 64}
     - {label: "WANLI / 90, seed 1702", baseline: 66, value: 65}
     - {label: "WANLI / 90, seed 1703", baseline: 66, value: 69}
-    - {label: "Jev screening fixture / 45, released seed", baseline: 34, value: 35}
-    - {label: "Praxy first action / 36, released seed", baseline: 31, value: 33}
-    - {label: "Praxy evidence-supported final answer / 36, released seed", baseline: 30, value: 27}
+    - {label: "Jev screening fixture / 45, selected seed", baseline: 34, value: 35}
+    - {label: "Praxy first action / 36, selected seed", baseline: 31, value: 33}
+    - {label: "Praxy evidence-supported final answer / 36, selected seed", baseline: 30, value: 27}
+    - {label: "Prospective NYC supported final answers / 384, selected seed", baseline: 292, value: 351}
+    - {label: "Externally reviewed posting decisions / 63, official test split", baseline: 35, value: 37}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -172,15 +174,17 @@ builds_on:
   - "Employer requirements from public postings, source-linked in decision_bench/hiring/praxy_facts.tsv. UPSC vacancy notices are source-linked in competition/hiring-study.md."
   - "Four hosted decision baselines are named with their API IDs in decision_bench/hosted.py. AI at Meta supplies the MetaEncoder decision API, https://huggingface.co/facebook/meta-encoder-v1."
   - "Liu et al., WANLI test split, CC BY 4.0: https://huggingface.co/datasets/alisawuffles/WANLI"
+  - "Matthew Muldoon, human-reviewed job posting labels, MIT. https://github.com/mattmuldoon48/structured-eval-job-postings/tree/aa308f4c7b4c546779330d4814d5e547e265d540"
+  - "City of New York, Jobs NYC Postings, 96 source-linked public vacancies. https://data.cityofnewyork.us/City-Government/Jobs-NYC-Postings/kpav-sd4t"
 writeup: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md"]
+artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md", "competition/reviewed-postings.md"]
 agents: [{name: "OpenAI Codex", model: "GPT-6"}]
 notes: "The full comparison and all seed-specific measurements are in decision_bench/results/hiring/. Each action scores one employment condition. The work uses fictional applicants and public posting criteria."
-limitations: "Public pretraining exposure is unknown. The interactive test includes three related fictional applicant histories per job across twelve postings. The released adapter loses three supported final answers on this suite. The separately designed UPSC cases await two independent reviewers."
+limitations: "Public pretraining exposure is unknown. The interactive test includes three related fictional applicant histories per job across twelve postings. The selected adapter loses three supported final answers on this suite. The separately designed UPSC cases await two independent reviewers."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

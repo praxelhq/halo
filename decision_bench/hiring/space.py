@@ -91,7 +91,16 @@ def build(runs, summary, curriculum, dest, nyc_summary):
             [display, rule_score, conf, screen_score, episode["first_correct"], episode["supported_answer"]]
         )
     b, t = comparison[:2]
+    result_dir = nyc_summary.parent.parent
+    usage = json.loads((result_dir / "openrouter-usage.json").read_text())
+    reviewed = json.loads((result_dir / "reviewed/summary.json").read_text())
+    selected = reviewed["scale"]["test"]
     note = {
+        "reviewed-note": f"The adapter answered {selected['correct']}/63 questions correctly, compared with "
+        f"{reviewed['base']['test']['correct']} for base Muse, {reviewed['typesafe_jev-1.14']['test']['correct']} for "
+        f"Jev and {reviewed['google_gemini-decision-1']['test']['correct']} for Gemini. On "
+        f"{selected['unsupported_verdicts']} of the {selected['missing']} unspecified terms, the adapter gave an "
+        "unsupported yes or no.",
         "result-note": "Counts of correct decisions. All models receive the same case and action menu."
         " The displayed Meta adapter uses seed 1701.",
         "tradeoff": f"The adapter answered {t[1]}/160 rule questions correctly. Its supported answers on "
@@ -103,7 +112,8 @@ def build(runs, summary, curriculum, dest, nyc_summary):
         "for release in advance. Across the three seeds, balanced test scores were 127, 133 and 126. "
         "On the 90-item WANLI inference check they were 64, 65 and 69, against 66 for base Muse.",
         "platforms": "Modal ran training and evaluation on a B200 per job. OpenRouter served four hosted decision "
-        "APIs for 10,676 calls costing $0.215932 across the experiments. Hugging Face hosts the adapter, dataset and evaluator. "
+        f"APIs for {usage['calls']:,} calls costing ${float(usage['usd']):.6f} across the experiments. "
+        "Hugging Face hosts the adapter, dataset and evaluator. "
         "The interactive replay uses the recorded choices and runs without an inference service.",
     }
     if "whitecircle" in models:

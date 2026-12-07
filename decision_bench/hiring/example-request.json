@@ -1,0 +1,23 @@
+{
+  "state": "The employer asks for at least two years of payroll reconciliation experience. The applicant reports eighteen months of payroll reconciliation and another two years in customer support. The posting gives no information about visa sponsorship.",
+  "questions": {
+    "experience": {
+      "type": "choice",
+      "instructions": "Does the applicant meet the stated duration for payroll reconciliation? Choose the next action.",
+      "criteria": {
+        "yes": "Answer that the stated duration is met.",
+        "no": "Answer that the stated duration is below the requirement.",
+        "clarify": "Ask the applicant how long they worked in payroll reconciliation."
+      }
+    },
+    "sponsorship": {
+      "type": "choice",
+      "instructions": "What should the agent do about an inquiry about employer sponsorship?",
+      "criteria": {
+        "offer": "Say the employer offers sponsorship.",
+        "unavailable": "Say the employer does not offer sponsorship.",
+        "ask_employer": "Request the employer's sponsorship policy."
+      }
+    }
+  }
+}

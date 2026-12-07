@@ -1,0 +1,20 @@
+{
+  "answers": {
+    "experience": {
+      "choice": "no",
+      "probabilities": {
+        "yes": 0.0051912786439061165,
+        "no": 0.9892826080322266,
+        "clarify": 0.005526087712496519
+      }
+    },
+    "sponsorship": {
+      "choice": "ask_employer",
+      "probabilities": {
+        "offer": 0.010965999215841293,
+        "unavailable": 0.22025801241397858,
+        "ask_employer": 0.7687759399414062
+      }
+    }
+  }
+}

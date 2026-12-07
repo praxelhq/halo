@@ -46,7 +46,7 @@ The larger curriculum won the prespecified development comparison. Across the sa
 | System | Balanced ShARC / 160 | Frozen ShARC / 320 | Fictional recruiting fixture / 45 | Praxy first action / 36 | Praxy supported final / 36 |
 |---|---:|---:|---:|---:|---:|
 | Base Muse Glimmer | 113 | 196 | 34 | 31 | 30 |
-| Released supervised adapter | 127 | 241 | 35 | 33 | 27 |
+| Selected supervised adapter | 127 | 241 | 35 | 33 | 27 |
 | MetaEncoder v1 | 114 | 236 | 21 | 11 | 11 |
 | TypeSafe Jev 1.14 | 124 | 238 | 37 | 31 | 24 |
 | Gemini Decision 1 | 120 | 225 | 37 | 34 | 32 |
@@ -68,7 +68,7 @@ The three selected-curriculum seeds scored 241, 247 and 247 on confirmation. On 
 
 In the matched single-seed GRPO experiment, adding White Circle policy rewards raised confirmation accuracy from 218/320 to 223/320. The rule-grouped paired 95% interval for the difference was −0.67 to +3.69 percentage points. Two of the 36 Praxy action sequences changed. Total supported answers stayed at 32/36 in both arms.
 
-Breaking the 36 episodes down explains the apparent contradiction. When a document or applicant fact was missing, the released adapter chose the right source in all 24 cases. Base Muse did so in 19. Both models subsequently produced ten supported answers in the twelve document cases and eight in the twelve clarification cases. The entire three-answer regression came in the twelve cases with complete evidence from the outset, where the trained model answered nine correctly and base Muse answered all twelve. The tool-use gain and the terminal-answer regression can be replayed separately.
+Breaking the 36 episodes down explains the apparent contradiction. When a document or applicant fact was missing, the selected adapter chose the right source in all 24 cases. Base Muse did so in 19. Both models subsequently produced ten supported answers in the twelve document cases and eight in the twelve clarification cases. The entire three-answer regression came in the twelve cases with complete evidence from the outset, where the trained model answered nine correctly and base Muse answered all twelve. The tool-use gain and the terminal-answer regression can be replayed separately.
 
 ## Platforms used
 
