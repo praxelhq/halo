@@ -1,49 +1,27 @@
-# Submission
+# Hiring evidence decisions with Muse Glimmer
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Team lead: @praxelhq
+Track: ft-meta · Model: meta-models/Muse-Glimmer-30B
+Branch of the public fork that holds the final code: work
 
-## Track
+Best-use tracks: Modal, OpenRouter and White Circle
 
-- Track: ft-meta
-- Model: meta-models/Muse-Glimmer-30B
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: Modal and OpenRouter
-- Team lead: @praxelhq
-- Branch of the public fork that holds the final code: <!-- for example work -->
+## What changed
 
-## What changed and why
-
-We are testing whether Halo post-training improves closed-set decisions from dated evidence, including when the evidence is insufficient. The external comparison uses identical states and choices.
-
-## Platforms used
-
-Modal runs the base model, Halo training and adapter evaluations on a B200. OpenRouter serves TypeSafe Jev, Gemini Decision, Perplexity Decider and OpenAI GPT-6 Luna Decisions. Per-model measurements are in [the benchmark report](../decision_bench/results/REPORT.md).
+We trained Muse Glimmer with White Circle Halo to answer a stated job-rule question, retrieve the vacancy’s terms, or ask for a missing applicant fact. The adapter scores each permitted action in one forward pass. We selected the training curriculum on mean development accuracy and designated the first training seed for release. [Method and data provenance](hiring-study.md)
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On the balanced ShARC test the base scored **113/160** and the released adapter **127/160**. On independently frozen questions from different rules, the scores were **196/320** and **241/320**. On the Praxy posting cases, correct first actions rose from **31/36** to **33/36**. Evidence-supported final answers fell from **30/36** to **27/36**. The screening fixture and WANLI inference check are in the manifest. Each applicant history is fictional. The separate UPSC cases await independent review. [Results and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
 
-## How to reproduce
+## Platforms used
 
-```bash
-# the one command from run.command in submission.yaml
-```
+Modal ran the Halo training and evaluation jobs. OpenRouter served native decisions from TypeSafe Jev, Gemini, OpenAI and Perplexity. White Circle supplied policy verdicts for the separate matched reward experiment. Hugging Face hosts the adapter, complete supervised dataset and evaluator. ShARC, WANLI, the Jev screening fixture and the original vacancy sources are credited in the manifest.
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Reproduce
 
-## What it builds on
-
-The project uses White Circle’s Halo trainer and Muse Glimmer recipe, Meta’s public Muse Glimmer weights and the WANLI transfer evaluation from Liu et al. [Halo](https://github.com/whitecircle/halo/tree/competition) · [Muse Glimmer](https://huggingface.co/meta-models/Muse-Glimmer-30B) · [WANLI](https://huggingface.co/datasets/alisawuffles/WANLI)
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+In the official Halo image on a B200, execute the manifest’s run command from the checkout. An empty checkpoint field evaluates base Muse. A filled field loads the pinned adapter. To retrain, execute the manifest’s finetune command. [Commands and versions](submission.yaml)
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @praxelhq, 2026-12-08

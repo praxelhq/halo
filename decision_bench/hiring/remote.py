@@ -125,3 +125,53 @@ def release(seed: int, curriculum: str, dataset: str = "confirm", mode: str = "b
     )
     (out / "elapsed-seconds.txt").write_text(str(round(time.monotonic() - start, 2)))
     volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1700, volumes={MOUNT: volume}, retries=0)
+def native():
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
+
+    base = snapshot_download(
+        METAENCODER, revision=METAENCODER_REVISION, cache_dir=MOUNT + "/hub", local_files_only=True
+    )
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "/halo-entry/decision_bench/hiring/native.py",
+                base,
+                "/halo-data/hiring",
+                MOUNT + "/experiments/hiring-metaencoder",
+            ],
+            check=True,
+        )
+    finally:
+        volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=900, volumes={MOUNT: volume}, retries=0)
+def generalization(curriculum: str, seed: int = 1701):
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    base = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
+    study = Path(MOUNT) / "experiments" / f"hiring-{curriculum}-v1-{seed}"
+    subprocess.run(
+        [
+            sys.executable,
+            "/halo-entry/decision_bench/hiring/study.py",
+            "score",
+            base,
+            str(study / "probe.jsonl"),
+            "/halo-data/hiring/sharc-test.jsonl",
+            "/halo-data/hiring/confirm.jsonl",
+            "/halo-data/wanli90.jsonl",
+            "--adapter",
+            str(study / "adapter"),
+        ],
+        check=True,
+    )
+    volume.commit()

@@ -28,13 +28,13 @@ track: "ft-meta"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal", "openrouter"]
+partner_tracks: ["modal", "openrouter", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Evidence-conditioned choices with Muse Glimmer"
+title: "When should a hiring agent ask? Post-training Muse Glimmer to select evidence actions"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Score caller-defined choices with a single Glimmer forward pass. Measure whether supervised tuning on fictional evidence changes transfers to unseen policies and textual inference."
+description: "Train Muse Glimmer with Halo on rule decisions and fictional employment terms. Compare three supervised curricula and a matched offline reward experiment on independent rules, recruiting fixtures and interactive cases from public job descriptions."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "e29d6fc1fda512c1cdfdeb8ee79fccf36c4992d9"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='6911714f85332bce54f97416587e65204fc2d000'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='137a6f0d4807f9727364c85a9e1eab8e990e3b1ea3d0863f1d9a7964a68c8912'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
+  config: "decision_bench/hiring/glimmer-hiring.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: null     # how long the command takes on that hardware
+  minutes: 2
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,33 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Correct decisions on the balanced ShARC test with released seed 1701"
+  unit: "correct out of 160"
+  baseline: 113
+  value: 127
+  repeats: 3
+  seed: 1701
+  conditions: "Paired base and adapter passes on one B200 with fixed case order and identical action menus. Released adapter is the first seed of the curriculum chosen by mean development accuracy. All training seeds and the disjoint confirmation sample appear below."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "ShARC dev / 64, seed 1701", baseline: 48, value: 52}
+    - {label: "ShARC dev / 64, seed 1702", baseline: 48, value: 51}
+    - {label: "ShARC dev / 64, seed 1703", baseline: 48, value: 53}
+    - {label: "ShARC balanced test / 160, seed 1701", baseline: 113, value: 127}
+    - {label: "ShARC balanced test / 160, seed 1702", baseline: 113, value: 133}
+    - {label: "ShARC balanced test / 160, seed 1703", baseline: 113, value: 126}
+    - {label: "Frozen ShARC confirmation / 320, seed 1701", baseline: 196, value: 241}
+    - {label: "Frozen ShARC confirmation / 320, seed 1702", baseline: 196, value: 247}
+    - {label: "Frozen ShARC confirmation / 320, seed 1703", baseline: 196, value: 247}
+    - {label: "WANLI / 90, seed 1701", baseline: 66, value: 64}
+    - {label: "WANLI / 90, seed 1702", baseline: 66, value: 65}
+    - {label: "WANLI / 90, seed 1703", baseline: 66, value: 69}
+    - {label: "Jev screening fixture / 45, released seed", baseline: 34, value: 35}
+    - {label: "Praxy first action / 36, released seed", baseline: 31, value: 33}
+    - {label: "Praxy evidence-supported final answer / 36, released seed", baseline: 30, value: 27}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +117,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/praxelhq/halo-muse-hiring-decisions"
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "decision_bench/cases.py"
+  recipe: "decision_bench/hiring/glimmer-hiring.yaml"
+  command: "python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701"
+  dataset: "https://huggingface.co/datasets/praxelhq/halo-hiring-evidence-data"
+  dataset_code: "decision_bench/hiring/scale.py"
   generated_with: ["OpenAI Codex: GPT-6"]
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='6911714f85332bce54f97416587e65204fc2d000'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='137a6f0d4807f9727364c85a9e1eab8e990e3b1ea3d0863f1d9a7964a68c8912'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
+  eval_data: "Checksum-pinned ShARC test and disjoint confirmation sets on the dataset Hub. See competition/hiring-study.md for WANLI, Praxy and Jev fixture protocols."
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +135,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal for Glimmer training and evaluation. OpenRouter for hosted decision-model benchmarks."
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal B200 for Halo training and evaluation, OpenRouter Decisions API for four hosted baselines, White Circle for offline reward verdicts."
+  url: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -152,17 +167,21 @@ trajectories: []
 builds_on:
   - "White Circle Halo SFT and Muse Glimmer recipe: https://github.com/whitecircle/halo/tree/competition"
   - "Meta Muse Glimmer 30B: https://huggingface.co/meta-models/Muse-Glimmer-30B"
+  - "ShARC by Saeidi et al., CC BY-SA 3.0. https://sharc-data.github.io/data.html"
+  - "Synthetic Jev recruiting fixture by Moritz Kremb, MIT. https://github.com/moritzkremb/jev-recruiting-screener/tree/4e15266819dbe3238bde58d5da20add6f2d50350"
+  - "Employer requirements from public postings, source-linked in decision_bench/hiring/praxy_facts.tsv. UPSC vacancy notices are source-linked in competition/hiring-study.md."
+  - "Four hosted decision baselines are named with their API IDs in decision_bench/hosted.py. AI at Meta supplies the MetaEncoder decision API, https://huggingface.co/facebook/meta-encoder-v1."
   - "Liu et al., WANLI test split, CC BY 4.0: https://huggingface.co/datasets/alisawuffles/WANLI"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["decision_bench/results/"]
+artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md"]
 agents: [{name: "OpenAI Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "The full comparison and all seed-specific measurements are in decision_bench/results/hiring/. Each action scores one employment condition. The work uses fictional applicants and public posting criteria."
+limitations: "Public pretraining exposure is unknown. The interactive test includes three related fictional applicant histories per job across twelve postings. The released adapter loses three supported final answers on this suite. The separately designed UPSC cases await two independent reviewers."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "meta-models/Muse-Glimmer-30B"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "meta-models/Muse-Glimmer-30B", adapter_revision: "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"}

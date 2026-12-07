@@ -36,3 +36,35 @@ python decision_bench/hiring/score.py /tmp/halo-hiring-praxy/trained.jsonl --epi
 ```
 
 To run the second condition pass `"$DATA/mixed"` as the training directory with the same evaluation files. The optional Modal launcher uses the official Halo Blackwell image, a cached public model, the client pinned to 1.7.0 and `MODAL_IMAGE_BUILDER_VERSION=2025.06`. Remote inference and OpenRouter are optional for reproducing local model accuracy.
+
+## Results
+
+The larger curriculum won the prespecified development comparison. Across the same three seeds the development counts summed to 156 for the 2,048-example curriculum, 154 for the 512-example mixture and 145 for ShARC alone. We kept the designated first seed for release. On the balanced test it gained 14 correct decisions over base. The paired, rule-grouped bootstrap interval for the accuracy gain was +1.92 to +15.43 percentage points. On the independently frozen set it gained 45 correct decisions. The corresponding interval was +8.77 to +19.46 points across 115 rule groups. Both intervals use 2,000 paired bootstrap draws with seed 1208. The subject matter of ShARC extends beyond employment.
+
+| System | Balanced ShARC / 160 | Frozen ShARC / 320 | Fictional recruiting fixture / 45 | Praxy first action / 36 | Praxy supported final / 36 |
+|---|---:|---:|---:|---:|---:|
+| Base Muse Glimmer | 113 | 196 | 34 | 31 | 30 |
+| Released supervised adapter | 127 | 241 | 35 | 33 | 27 |
+| MetaEncoder v1 | 114 | 236 | 21 | 11 | 11 |
+| TypeSafe Jev 1.14 | 124 | 238 | 37 | 31 | 24 |
+| Gemini Decision 1 | 120 | 225 | 37 | 34 | 32 |
+| OpenAI GPT-6 Luna Decisions | 119 | 218 | 36 | 34 | 34 |
+| Perplexity Decider 1.3 | 125 | 250 | 33 | 33 | 31 |
+| Muse with outcome-only GRPO | 117 | 218 | 33 | 35 | 32 |
+
+Meta already offers a general Jev-compatible decision method in MetaEncoder v1. We ran its native wrapper at revision `7615b21aee6eee8838a4682a6346613f088257a1` with the same letter-coded choices and descriptions sent to the hosted APIs. These counts describe this exact protocol. The contribution here is a post-training comparison on evidence acquisition, including the cost of calling the wrong source and the effect of a subsequent clarification. [MetaEncoder model card](https://huggingface.co/facebook/meta-encoder-v1)
+
+| Supervised curriculum | Development / 64 | Balanced test / 160 | WANLI / 90 |
+|---|---|---|---|
+| Base | 48 | 113 | 66 |
+| 512 ShARC | 48, 49, 48 | 126, 119, 122 | 64, 66, 68 |
+| 512 mixed | 55, 51, 48 | 124, 124, 121 | 65, 66, 60 |
+| 2,048 mixed | 52, 51, 53 | 127, 133, 126 | 64, 65, 69 |
+
+The three selected-curriculum seeds scored 241, 247 and 247 on confirmation. On the employment transfer cases, the released adapter made zero premature first-turn decisions but delivered only 27 supported final answers. A correct first action can be followed by an incorrect numerical comparison or an unnecessary step. The signed documents and responses are held fixed for all models.
+
+## Platforms used
+
+Halo runs supervised training and offline GRPO. Each training and evaluation job used one Modal B200. Nine SFT jobs measure three curricula at three seeds. OpenRouter served 820 initial calls, 1,280 confirmation calls and 236 interactive calls, for 2,336 decisions and $0.061739838 in summed provider-reported cost. Hugging Face stores the adapters and full training inputs and serves the static replay. White Circle scored 640 actions across 128 separate fictional training states against two policies. Its verdicts yielded a reward of 1 for 463 actions and 0.5 for 177. The matched treatment averages the observed policy score with the outcome-only training reward. The training dataset includes all scored action groups so repeating training needs no live policy service.
+
+Team lead: @praxelhq

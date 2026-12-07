@@ -21,18 +21,23 @@ MODELS = [
 ENDPOINT = "https://openrouter.ai/api/alpha/decisions"
 
 
-def one(token, model, row, rotation):
+def choice_question(row, rotation):
     order = ordered(row, rotation)
     letters = {chr(65 + i): k for i, k in enumerate(order)}
     criteria = {code: f"{key}: {row['criteria'][key]}" for code, key in letters.items()}
+    return letters, {"decision": {"type": "choice", "instructions": row["question"], "criteria": criteria}}
+
+
+def one(token, model, row, rotation):
+    letters, questions = choice_question(row, rotation)
     request = {
         "model": model,
         "state": row["state"],
-        "questions": {"decision": {"type": "choice", "instructions": row["question"], "criteria": criteria}},
+        "questions": questions,
     }
     start = time.monotonic()
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    result = {"id": row["id"], "group": row["group"], "rotation": rotation, "model": model, "order": order}
+    result = {"id": row["id"], "group": row["group"], "rotation": rotation, "model": model, "order": list(letters.values())}
     for attempt in range(3):
         try:
             req = urllib.request.Request(ENDPOINT, headers=headers, data=json.dumps(request).encode())
@@ -105,7 +110,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", action="append", choices=MODELS)
-    parser.add_argument("--suite", choices=["test", "transfer"], default="test")
+    parser.add_argument("--suite", choices=["test", "transfer", "confirm"], default="test")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     token = os.environ["OPENROUTER_API_KEY"]
@@ -114,7 +119,7 @@ if __name__ == "__main__":
         key = json.load(resp)["data"]
     if key.get("limit") is None or key["limit"] > 2:
         raise SystemExit("Use a benchmark key capped at $2 or less.")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(MODELS)) as pool:
         runs = [pool.submit(run_model, m, token, args.output, args.suite) for m in (args.model or MODELS)]
         for run in runs:
             run.result()

@@ -28,10 +28,24 @@ def main():
     parser.add_argument("--adapter", help="Local PEFT directory")
     parser.add_argument("--adapter-revision", help="Exact revision on the Hugging Face model repo")
     parser.add_argument("--mode", choices=["base", "trained", "both"], default="both")
+    parser.add_argument(
+        "--submission", type=Path, help="Evaluate the checkpoint declared in a Halo submission manifest"
+    )
     parser.add_argument("--dataset", choices=["sharc-test", "sharc-dev", "confirm"], default="sharc-test")
     parser.add_argument("--data-dir", type=Path, help="Previously verified local copy of the dataset")
     parser.add_argument("--output", type=Path, help="Directory for per-item predictions")
     args = parser.parse_args()
+    if args.submission:
+        import yaml  # noqa: PLC0415 -- provided by Halo
+
+        manifest = yaml.safe_load(args.submission.read_text())
+        if manifest["finetune"]["checkpoint"]:
+            if manifest["finetune"]["checkpoint"].rstrip("/").split("huggingface.co/")[-1] != ADAPTER:
+                raise ValueError("Unexpected adapter in the submission")
+            args.mode = "trained"
+            args.adapter_revision = manifest["extra"]["adapter_revision"]
+        else:
+            args.mode = "base"
     if args.mode != "base" and not (args.adapter or args.adapter_revision):
         parser.error("Supply --adapter or a pinned --adapter-revision")
     name = args.dataset + ".jsonl"
@@ -48,11 +62,13 @@ def main():
     rows = [json.loads(line) for line in raw.splitlines()]
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Evaluation IDs must be unique")
+    offline = os.getenv("HF_HUB_OFFLINE") == "1"
     base = args.checkpoint or snapshot_download(
         MODEL,
         revision=REVISION,
         cache_dir=os.getenv("HF_HUB_CACHE"),
-        allow_patterns=["*.safetensors", "*.json", "*.jinja", "*.model", "*.txt"],
+        local_files_only=offline,
+        allow_patterns=None if offline else ["*.safetensors", "*.json", "*.jinja", "*.model", "*.txt"],
     )
     with tempfile.TemporaryDirectory() as temporary:
         template = Path(temporary) / "glimmer.jinja"
@@ -71,7 +87,8 @@ def main():
                 location = args.adapter or snapshot_download(
                     ADAPTER,
                     revision=args.adapter_revision,
-                    allow_patterns=["adapter_model.safetensors", "adapter_config.json"],
+                    local_files_only=offline,
+                    allow_patterns=None if offline else ["adapter_model.safetensors", "adapter_config.json"],
                 )
                 chooser.model = PeftModel.from_pretrained(chooser.model, location).eval()
             records = []

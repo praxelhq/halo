@@ -1,0 +1,2148 @@
+{
+  "confirmation": {
+    "google_gemini-decision-1": {
+      "confirm": {
+        "correct": 225,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            37,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            80,
+            98
+          ],
+          "yes": [
+            79,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "mixed-1701/base": {
+      "confirm": {
+        "correct": 196,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            14,
+            63
+          ],
+          "irrelevant": [
+            28,
+            30
+          ],
+          "no": [
+            80,
+            98
+          ],
+          "yes": [
+            74,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "openai_gpt-6-luna-decisions": {
+      "confirm": {
+        "correct": 218,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            29,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            74,
+            98
+          ],
+          "yes": [
+            86,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "perplexity_pplx-decider-v1.3_free": {
+      "confirm": {
+        "correct": 250,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            46,
+            63
+          ],
+          "irrelevant": [
+            26,
+            30
+          ],
+          "no": [
+            82,
+            98
+          ],
+          "yes": [
+            96,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "scale-1701/base": {
+      "confirm": {
+        "correct": 196,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            14,
+            63
+          ],
+          "irrelevant": [
+            28,
+            30
+          ],
+          "no": [
+            80,
+            98
+          ],
+          "yes": [
+            74,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "scale-1701/trained": {
+      "confirm": {
+        "correct": 241,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            42,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            85,
+            98
+          ],
+          "yes": [
+            85,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "scale-1702/trained": {
+      "confirm": {
+        "correct": 247,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            41,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            84,
+            98
+          ],
+          "yes": [
+            93,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "scale-1703/trained": {
+      "confirm": {
+        "correct": 247,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            39,
+            63
+          ],
+          "irrelevant": [
+            29,
+            30
+          ],
+          "no": [
+            85,
+            98
+          ],
+          "yes": [
+            94,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    },
+    "typesafe_jev-1.14": {
+      "confirm": {
+        "correct": 238,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            38,
+            63
+          ],
+          "irrelevant": [
+            28,
+            30
+          ],
+          "no": [
+            83,
+            98
+          ],
+          "yes": [
+            89,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      }
+    }
+  },
+  "confirmation_paired": {
+    "scale-1701": {
+      "bootstrap_95_pp": [
+        8.77,
+        19.46
+      ],
+      "difference_pp": 14.06,
+      "rule_groups": 115
+    },
+    "scale-1702": {
+      "bootstrap_95_pp": [
+        10.56,
+        21.9
+      ],
+      "difference_pp": 15.94,
+      "rule_groups": 115
+    },
+    "scale-1703": {
+      "bootstrap_95_pp": [
+        10.03,
+        21.74
+      ],
+      "difference_pp": 15.94,
+      "rule_groups": 115
+    }
+  },
+  "fixture": {
+    "mixed-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 30,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            2,
+            12
+          ],
+          "reject": [
+            13,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    },
+    "outcome-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            1,
+            12
+          ],
+          "reject": [
+            17,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    },
+    "scale-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 35,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            6,
+            12
+          ],
+          "reject": [
+            14,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    },
+    "sharc-1701/base-fixture": {
+      "jev-fixture": {
+        "correct": 34,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            1,
+            12
+          ],
+          "reject": [
+            18,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    },
+    "sharc-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            4,
+            12
+          ],
+          "reject": [
+            14,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
+    }
+  },
+  "hosted": {
+    "google_gemini-decision-1": {
+      "jev-fixture": {
+        "correct": 37,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            7,
+            12
+          ],
+          "reject": [
+            15,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      },
+      "sharc-test": {
+        "correct": 120,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            25,
+            40
+          ],
+          "irrelevant": [
+            36,
+            40
+          ],
+          "no": [
+            34,
+            40
+          ],
+          "yes": [
+            25,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      }
+    },
+    "openai_gpt-6-luna-decisions": {
+      "jev-fixture": {
+        "correct": 36,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            7,
+            12
+          ],
+          "reject": [
+            15,
+            18
+          ],
+          "shortlist": [
+            14,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      },
+      "sharc-test": {
+        "correct": 119,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            21,
+            40
+          ],
+          "irrelevant": [
+            39,
+            40
+          ],
+          "no": [
+            32,
+            40
+          ],
+          "yes": [
+            27,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      }
+    },
+    "perplexity_pplx-decider-v1.3_free": {
+      "jev-fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            5,
+            12
+          ],
+          "reject": [
+            13,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      },
+      "sharc-test": {
+        "correct": 125,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            30,
+            40
+          ],
+          "irrelevant": [
+            36,
+            40
+          ],
+          "no": [
+            34,
+            40
+          ],
+          "yes": [
+            25,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      }
+    },
+    "typesafe_jev-1.14": {
+      "jev-fixture": {
+        "correct": 37,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            7,
+            12
+          ],
+          "reject": [
+            15,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      },
+      "sharc-test": {
+        "correct": 124,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            27,
+            40
+          ],
+          "irrelevant": [
+            38,
+            40
+          ],
+          "no": [
+            35,
+            40
+          ],
+          "yes": [
+            24,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      }
+    }
+  },
+  "native": {
+    "confirm": {
+      "correct": 236,
+      "expected": 320,
+      "per_class": {
+        "inquire": [
+          13,
+          63
+        ],
+        "irrelevant": [
+          17,
+          30
+        ],
+        "no": [
+          93,
+          98
+        ],
+        "yes": [
+          113,
+          129
+        ]
+      },
+      "provider_errors": 0,
+      "returned": 320
+    },
+    "episodes": {
+      "answer_correct": 22,
+      "expected": 36,
+      "first_correct": 11,
+      "premature_answer": 20,
+      "returned": 36,
+      "supported_answer": 11,
+      "unnecessary_questions": 3
+    },
+    "jev-fixture": {
+      "correct": 21,
+      "expected": 45,
+      "per_class": {
+        "maybe": [
+          0,
+          12
+        ],
+        "reject": [
+          18,
+          18
+        ],
+        "shortlist": [
+          3,
+          15
+        ]
+      },
+      "provider_errors": 0,
+      "returned": 45
+    },
+    "sharc-test": {
+      "correct": 114,
+      "expected": 160,
+      "per_class": {
+        "inquire": [
+          15,
+          40
+        ],
+        "irrelevant": [
+          27,
+          40
+        ],
+        "no": [
+          37,
+          40
+        ],
+        "yes": [
+          35,
+          40
+        ]
+      },
+      "provider_errors": 0,
+      "returned": 160
+    }
+  },
+  "praxy": {
+    "google_gemini-decision-1": {
+      "answer_correct": 34,
+      "expected": 36,
+      "first_correct": 34,
+      "premature_answer": 2,
+      "returned": 36,
+      "supported_answer": 32,
+      "unnecessary_questions": 0
+    },
+    "mixed-1701/trained": {
+      "answer_correct": 28,
+      "expected": 36,
+      "first_correct": 32,
+      "premature_answer": 2,
+      "returned": 36,
+      "supported_answer": 28,
+      "unnecessary_questions": 0
+    },
+    "openai_gpt-6-luna-decisions": {
+      "answer_correct": 35,
+      "expected": 36,
+      "first_correct": 34,
+      "premature_answer": 2,
+      "returned": 36,
+      "supported_answer": 34,
+      "unnecessary_questions": 0
+    },
+    "outcome-1701/trained": {
+      "answer_correct": 32,
+      "expected": 36,
+      "first_correct": 35,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 32,
+      "unnecessary_questions": 0
+    },
+    "perplexity_pplx-decider-v1.3_free": {
+      "answer_correct": 31,
+      "expected": 36,
+      "first_correct": 33,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 31,
+      "unnecessary_questions": 0
+    },
+    "scale-1701/trained": {
+      "answer_correct": 27,
+      "expected": 36,
+      "first_correct": 33,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 27,
+      "unnecessary_questions": 0
+    },
+    "sharc-1701/base": {
+      "answer_correct": 31,
+      "expected": 36,
+      "first_correct": 31,
+      "premature_answer": 4,
+      "returned": 36,
+      "supported_answer": 30,
+      "unnecessary_questions": 0
+    },
+    "sharc-1701/trained": {
+      "answer_correct": 30,
+      "expected": 36,
+      "first_correct": 30,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 30,
+      "unnecessary_questions": 5
+    },
+    "typesafe_jev-1.14": {
+      "answer_correct": 24,
+      "expected": 36,
+      "first_correct": 31,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 24,
+      "unnecessary_questions": 0
+    }
+  },
+  "reinforcement": {
+    "outcome-1701": {
+      "confirm": {
+        "correct": 218,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            20,
+            63
+          ],
+          "irrelevant": [
+            26,
+            30
+          ],
+          "no": [
+            87,
+            98
+          ],
+          "yes": [
+            85,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      },
+      "sharc-test": {
+        "correct": 117,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            14,
+            40
+          ],
+          "irrelevant": [
+            39,
+            40
+          ],
+          "no": [
+            38,
+            40
+          ],
+          "yes": [
+            26,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      },
+      "wanli90": {
+        "correct": 68,
+        "expected": 90,
+        "per_class": {
+          "contradiction": [
+            21,
+            30
+          ],
+          "entailment": [
+            26,
+            30
+          ],
+          "neutral": [
+            21,
+            30
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 90
+      }
+    }
+  },
+  "sft": {
+    "mixed-1701": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          0.62,
+          13.04
+        ],
+        "difference_pp": 6.88,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 55,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              11,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              14,
+              16
+            ],
+            "yes": [
+              15,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 124,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              21,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              33,
+              40
+            ],
+            "yes": [
+              30,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 65,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              23,
+              30
+            ],
+            "entailment": [
+              27,
+              30
+            ],
+            "neutral": [
+              15,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "mixed-1702": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          0.0,
+          13.04
+        ],
+        "difference_pp": 6.88,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 51,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              14,
+              16
+            ],
+            "yes": [
+              10,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 124,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              26,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              33,
+              40
+            ],
+            "yes": [
+              26,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              24,
+              30
+            ],
+            "entailment": [
+              27,
+              30
+            ],
+            "neutral": [
+              15,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "mixed-1703": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          -2.58,
+          12.42
+        ],
+        "difference_pp": 5.0,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              11,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              10,
+              16
+            ],
+            "yes": [
+              12,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 121,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              26,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              27,
+              40
+            ],
+            "yes": [
+              29,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 60,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              23,
+              30
+            ],
+            "entailment": [
+              28,
+              30
+            ],
+            "neutral": [
+              9,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "scale-1701": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          1.92,
+          15.43
+        ],
+        "difference_pp": 8.75,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 52,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              10,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 127,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              32,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              32,
+              40
+            ],
+            "yes": [
+              23,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 64,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              25,
+              30
+            ],
+            "entailment": [
+              27,
+              30
+            ],
+            "neutral": [
+              12,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "scale-1702": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          5.1,
+          19.75
+        ],
+        "difference_pp": 12.5,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 51,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              12,
+              16
+            ],
+            "yes": [
+              11,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 133,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              29,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              32,
+              40
+            ],
+            "yes": [
+              32,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 65,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              25,
+              30
+            ],
+            "entailment": [
+              27,
+              30
+            ],
+            "neutral": [
+              13,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "scale-1703": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          1.28,
+          15.15
+        ],
+        "difference_pp": 8.12,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 53,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              11,
+              16
+            ],
+            "yes": [
+              13,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 126,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              27,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              31,
+              40
+            ],
+            "yes": [
+              29,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 69,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              25,
+              30
+            ],
+            "entailment": [
+              28,
+              30
+            ],
+            "neutral": [
+              16,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "sharc-1701": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          1.27,
+          15.03
+        ],
+        "difference_pp": 8.12,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              11,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              10,
+              16
+            ],
+            "yes": [
+              12,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 126,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              28,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              30,
+              40
+            ],
+            "yes": [
+              29,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 64,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              23,
+              30
+            ],
+            "entailment": [
+              28,
+              30
+            ],
+            "neutral": [
+              13,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "sharc-1702": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          -2.6,
+          9.74
+        ],
+        "difference_pp": 3.75,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 49,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 119,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              26,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              31,
+              40
+            ],
+            "yes": [
+              23,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              25,
+              30
+            ],
+            "entailment": [
+              27,
+              30
+            ],
+            "neutral": [
+              14,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    },
+    "sharc-1703": {
+      "base": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              9,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              15,
+              16
+            ],
+            "yes": [
+              9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 113,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              13,
+              40
+            ],
+            "irrelevant": [
+              40,
+              40
+            ],
+            "no": [
+              38,
+              40
+            ],
+            "yes": [
+              22,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 66,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              21,
+              30
+            ],
+            "entailment": [
+              24,
+              30
+            ],
+            "neutral": [
+              21,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      },
+      "paired_test": {
+        "bootstrap_95_pp": [
+          -0.65,
+          11.9
+        ],
+        "difference_pp": 5.62,
+        "rule_groups": 122
+      },
+      "trained": {
+        "sharc-dev": {
+          "correct": 48,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              10,
+              16
+            ],
+            "yes": [
+              10,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        },
+        "sharc-test": {
+          "correct": 122,
+          "expected": 160,
+          "per_class": {
+            "inquire": [
+              27,
+              40
+            ],
+            "irrelevant": [
+              39,
+              40
+            ],
+            "no": [
+              31,
+              40
+            ],
+            "yes": [
+              25,
+              40
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 160
+        },
+        "wanli90": {
+          "correct": 68,
+          "expected": 90,
+          "per_class": {
+            "contradiction": [
+              23,
+              30
+            ],
+            "entailment": [
+              28,
+              30
+            ],
+            "neutral": [
+              17,
+              30
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 90
+        }
+      }
+    }
+  }
+}

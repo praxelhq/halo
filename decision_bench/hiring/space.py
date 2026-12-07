@@ -25,6 +25,15 @@ def build(runs, summary, curriculum, dest):
         "trained": runs / choice / "transfer/trained.jsonl",
         **{p.stem: p for p in (runs / "praxy-hosted").glob("*.jsonl")},
     }
+    models = NAMES.copy()
+    for key, title in [("outcome", "Muse · outcome reward"), ("whitecircle", "Muse · outcome and policy reward")]:
+        label = key + "-1701"
+        if label in stats.get("reinforcement", {}) and label + "/trained" in stats["praxy"]:
+            models[key] = title
+            paths[key] = runs / label / "transfer/trained.jsonl"
+    if all(k in stats.get("native", {}) for k in ["sharc-test", "confirm", "jev-fixture", "episodes"]):
+        models["native"] = "MetaEncoder v1"
+        paths["native"] = runs / "metaencoder/episodes.jsonl"
     data = {name: {r["id"]: r for r in read_rows(path)} for name, path in paths.items()}
     states = []
     for case in cases("praxy"):
@@ -33,8 +42,7 @@ def build(runs, summary, curriculum, dest):
         for name, recorded in data.items():
             r = recorded[case["id"]]
             trace = [
-                {"action": case["criteria"][x["choice"]], "observation": case["responses"].get(x["choice"])}
-                for x in r["turns"]
+                {"action": case["criteria"][x["choice"]], "observation": x.get("observation")} for x in r["turns"]
             ]
             outcome = (
                 "Supported final answer"
@@ -57,33 +65,50 @@ def build(runs, summary, curriculum, dest):
             }
         )
     comparison = []
-    for name, display in NAMES.items():
+    for name, display in models.items():
         if name in ("base", "trained"):
             prefix = "sharc-1701" if name == "base" else choice
             rule_score = stats["sft"][prefix][name]["sharc-test"]["correct"]
             screen_score = stats["fixture"][prefix + "/" + name + "-fixture"]["jev-fixture"]["correct"]
             episode = stats["praxy"][prefix + "/" + name]
+            conf = stats["confirmation"][choice + "/" + name]["confirm"]["correct"]
+        elif name in {"outcome", "whitecircle"}:
+            key = name + "-1701"
+            probe = stats["reinforcement"][key]
+            rule_score, conf = (probe[k]["correct"] for k in ["sharc-test", "confirm"])
+            screen_score = stats["fixture"][key + "/trained-fixture"]["jev-fixture"]["correct"]
+            episode = stats["praxy"][key + "/trained"]
+        elif name == "native":
+            native = stats["native"]
+            rule_score, screen_score, conf = (native[k]["correct"] for k in ["sharc-test", "jev-fixture", "confirm"])
+            episode = native["episodes"]
         else:
             rule_score = stats["hosted"][name]["sharc-test"]["correct"]
             screen_score = stats["hosted"][name]["jev-fixture"]["correct"]
             episode = stats["praxy"][name]
-        comparison.append([display, rule_score, screen_score, episode["first_correct"], episode["supported_answer"]])
+            conf = stats["confirmation"][name]["confirm"]["correct"]
+        comparison.append(
+            [display, rule_score, conf, screen_score, episode["first_correct"], episode["supported_answer"]]
+        )
     b, t = comparison[:2]
     note = {
         "result-note": "Counts of correct decisions. All models receive the same case and action menu."
         " The displayed Meta adapter uses seed 1701.",
         "tradeoff": f"The adapter answered {t[1]}/160 rule questions correctly. Its supported answers on "
-        f"the Praxy episodes were {t[4]}/36, compared with {b[4]}/36 for the base model.",
-        "method-note": f"The {curriculum} curriculum uses Halo supervised post-training with rank-16 LoRA. "
-        "We compare a frozen base checkpoint with three separately trained adapters and select the "
-        "curriculum using development accuracy.",
+        f"the Praxy episodes were {t[5]}/36, compared with {b[5]}/36 for the base model. "
+        f"On 320 frozen questions about different rules it scored {t[2]}, compared with {b[2]} for base Muse.",
+        "method-note": "We trained rank-16 adapters on one B200 at a time. The selected curriculum has 1,792 ShARC "
+        "examples and 256 fictional hiring examples. Across seeds 1701, 1702 and 1703 it scored 52, 51 and 53 on "
+        "64 development questions. We chose the curriculum on mean development accuracy and designated seed 1701 "
+        "for release in advance. Across the three seeds, balanced test scores were 127, 133 and 126. "
+        "On the 90-item WANLI inference check they were 64, 65 and 69, against 66 for base Muse.",
         "platforms": "Modal ran training and evaluation on a B200 per job. OpenRouter served four hosted decision "
-        "models on the same prompts. Hugging Face hosts the adapter, dataset and evaluator. "
+        "APIs for 2,336 calls costing $0.061740 in total. Hugging Face hosts the adapter, dataset and evaluator. "
         "The interactive replay uses the recorded choices and runs without an inference service.",
     }
     obj = {
         "jobs": [{"group": r["vacancy"], "role": r["role"]} for r in praxy_records()],
-        "models": NAMES,
+        "models": models,
         "cases": states,
         "results": comparison,
         "notes": note,

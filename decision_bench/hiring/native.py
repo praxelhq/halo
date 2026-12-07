@@ -1,0 +1,47 @@
+"""Compare the released MetaEncoder decision wrapper on the same evidence menus."""
+
+import argparse
+import importlib
+import json
+import sys
+from pathlib import Path
+
+from data import read_rows
+from hosted import choice_question
+from play import run
+
+
+def evaluate(checkpoint, data, out):
+    # The wrapper comes from the pinned public Meta model revision. Load only its local copy.
+    sys.path.insert(0, str(checkpoint))
+    encoder = importlib.import_module("modeling_metaencoder").MetaEncoder.from_pretrained(
+        str(checkpoint), device_map={"": "cuda"}
+    )
+
+    def choose(row):
+        letters, questions = choice_question(row, 0)
+        decision = encoder.decide(row["state"], questions)["questions"]["decision"]
+        return {
+            "choice": letters[decision["value"]],
+            "probs": {letters[k]: v for k, v in decision["probabilities"].items()},
+        }
+
+    out.mkdir(parents=True, exist_ok=True)
+    run("praxy", choose, out / "episodes.jsonl")
+    for suite in ["sharc-test", "jev-fixture", "confirm"]:
+        dest = out / (suite + ".jsonl")
+        finished = {entry["id"] for entry in read_rows(dest)} if dest.exists() else set()
+        with dest.open("a", buffering=1) as writer:
+            for row in read_rows(data / (suite + ".jsonl")):
+                if row["id"] not in finished:
+                    writer.write(
+                        json.dumps({"id": row["id"], "group": row["group"], "suite": suite, **choose(row)}) + "\n"
+                    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for field in ["checkpoint", "data", "output"]:
+        p.add_argument(field, type=Path)
+    args = p.parse_args()
+    evaluate(args.checkpoint, args.data, args.output)

@@ -59,6 +59,24 @@ def report(root, data, wanli, dest):
     for p in sorted((root / "confirm-hosted").glob("*.jsonl")) + sorted(root.glob("*-17*/confirm/*.jsonl")):
         label = p.stem if p.parent.name == "confirm-hosted" else p.parent.parent.name + "/" + p.stem
         out["confirmation"][label] = summarize(p, {"confirm": suites["confirm"]})
+    for model in sorted(root.glob("*-17*")):
+        probe = model / "probe.jsonl"
+        if probe.is_file():
+            selected = {k: suites[k] for k in ["sharc-test", "confirm", "wanli90"]}
+            out.setdefault("reinforcement", {})[model.name] = summarize(probe, selected)
+        conf = model / "confirm/trained.jsonl"
+        base = root / "scale-1701/confirm/base.jsonl"
+        if conf.is_file() and base.is_file():
+            out.setdefault("confirmation_paired", {})[model.name] = paired(base, conf, suites["confirm"])
+    native = root / "metaencoder"
+    if native.is_dir():
+        out["native"] = {
+            k: summarize(native / (k + ".jsonl"), {k: suites[k]})[k]
+            for k in ["sharc-test", "jev-fixture", "confirm"]
+            if (native / (k + ".jsonl")).is_file()
+        }
+        if (native / "episodes.jsonl").is_file():
+            out["native"]["episodes"] = interactive(native / "episodes.jsonl", expected)
     dest.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     return out
 
