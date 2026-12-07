@@ -58,7 +58,11 @@ def run(out, data, seed, datasets):
     recipe.write_text(yaml.safe_dump(cfg))
     fingerprint_path.write_text(fingerprint)
     if not (out / "adapter" / "adapter_model.safetensors").exists():
-        subprocess.run([sys.executable, str(ROOT / "scripts/training/sft.py"), str(recipe)], cwd=ROOT, check=True)
+        trainer_env = os.environ.copy()
+        trainer_env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(ROOT), trainer_env.get("PYTHONPATH"))))
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts/training/sft.py"), str(recipe)], cwd=ROOT, env=trainer_env, check=True
+        )
         saved = list((out / "fit").glob("checkpoint-*/adapter_model.safetensors"))
         if len(saved) != 1:
             raise RuntimeError("Expected exactly one saved epoch")

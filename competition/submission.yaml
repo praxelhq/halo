@@ -176,12 +176,13 @@ builds_on:
   - "Liu et al., WANLI test split, CC BY 4.0: https://huggingface.co/datasets/alisawuffles/WANLI"
   - "Matthew Muldoon, human-reviewed job posting labels, MIT. https://github.com/mattmuldoon48/structured-eval-job-postings/tree/aa308f4c7b4c546779330d4814d5e547e265d540"
   - "City of New York, Jobs NYC Postings, 96 source-linked public vacancies. https://data.cityofnewyork.us/City-Government/Jobs-NYC-Postings/kpav-sd4t"
+  - "US Office of Personnel Management, USAJOBS Historic Job Announcements, 48 source-linked postings. https://developer.usajobs.gov/api-reference/get-api-historicjoa"
 writeup: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md", "competition/reviewed-postings.md", "competition/benefit-followup.md"]
+artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md", "competition/reviewed-postings.md", "competition/benefit-followup.md", "competition/federal-clarification.md"]
 agents: [{name: "OpenAI Codex", model: "GPT-6"}]
 notes: "The full comparison and all seed-specific measurements are in decision_bench/results/hiring/. Each action scores one employment condition. The work uses fictional applicants and public posting criteria."
 limitations: "Public pretraining exposure is unknown. The interactive test includes three related fictional applicant histories per job across twelve postings. The selected adapter loses three supported final answers on this suite. The separately designed UPSC cases await two independent reviewers."

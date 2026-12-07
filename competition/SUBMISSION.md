@@ -16,7 +16,7 @@ Modal ran Halo training and evaluation. OpenRouter served Jev, Gemini, OpenAI an
 
 ## Reproduce
 
-Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions about a fictional applicant, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json)
+Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. To serve the challenger’s employer-clarification policy locally, run `python decision_bench/hiring/serve.py --profile posting-clarification`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json) · [HTTP request example](hiring-study.md#run-the-hiring-decisions-endpoint-locally)
 
 ## Acknowledgment
 

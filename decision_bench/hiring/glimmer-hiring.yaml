@@ -3,7 +3,7 @@ model_name_or_path: meta-models/Muse-Glimmer-30B
 model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
 use_liger_kernel: false
 dataset:
-- /tmp/halo-hiring/data/mixed/sft.jsonl
+- /tmp/halo-hiring/data/scale/sft.jsonl
 conversation_field: messages
 test_size: 0.025
 use_peft: true
