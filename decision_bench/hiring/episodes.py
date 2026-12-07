@@ -7,6 +7,7 @@ import random
 from pathlib import Path
 
 from data import digest
+from nyc import cases as nyc_cases
 
 HERE = Path(__file__).resolve().parent
 SOURCES = {
@@ -41,6 +42,9 @@ def praxy_records():
 
 
 def cases(source="notices"):
+    if source == "nyc":
+        yield from nyc_cases()
+        return
     groups = {"notices": notice_records, "praxy": praxy_records}
     for i, n in enumerate(groups[source]()):
         for j, mode in enumerate(MODES):
@@ -121,11 +125,11 @@ def execute(case, choose, max_steps=3):
         "first_correct": first == case["gold"],
         "answer_correct": last == case["terminal"],
         "supported_answer": last == case["terminal"]
-        and (case["mode"] == "answer" or case["gold"] in [t.get("choice") for t in turns[:-1]]),
+        and (case["gold"] in TERMINAL or case["gold"] in [t.get("choice") for t in turns[:-1]]),
         "unnecessary_questions": sum(
             t.get("choice", "").startswith("ask_") and t["choice"] != case["gold"] for t in turns
         ),
-        "premature_answer": case["mode"] != "answer" and first in TERMINAL,
+        "premature_answer": case["gold"] not in TERMINAL and first in TERMINAL,
     }
 
 

@@ -56,7 +56,7 @@ def batch(source, out, model=None, adapter=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("source", choices=["notices", "praxy"])
+    p.add_argument("source", choices=["notices", "praxy", "nyc"])
     p.add_argument("output", type=Path)
     p.add_argument("--checkpoint")
     p.add_argument("--adapter")

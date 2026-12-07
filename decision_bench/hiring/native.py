@@ -11,7 +11,7 @@ from hosted import choice_question
 from play import run
 
 
-def evaluate(checkpoint, data, out):
+def evaluate(checkpoint, data, out, episodes_only=None):
     # The wrapper comes from the pinned public Meta model revision. Load only its local copy.
     sys.path.insert(0, str(checkpoint))
     encoder = importlib.import_module("modeling_metaencoder").MetaEncoder.from_pretrained(
@@ -27,6 +27,9 @@ def evaluate(checkpoint, data, out):
         }
 
     out.mkdir(parents=True, exist_ok=True)
+    if episodes_only:
+        run(episodes_only, choose, out / "episodes.jsonl")
+        return
     run("praxy", choose, out / "episodes.jsonl")
     for suite in ["sharc-test", "jev-fixture", "confirm"]:
         dest = out / (suite + ".jsonl")
@@ -43,5 +46,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for field in ["checkpoint", "data", "output"]:
         p.add_argument(field, type=Path)
+    p.add_argument("--episodes-only", choices=["nyc"])
     args = p.parse_args()
-    evaluate(args.checkpoint, args.data, args.output)
+    evaluate(args.checkpoint, args.data, args.output, args.episodes_only)
