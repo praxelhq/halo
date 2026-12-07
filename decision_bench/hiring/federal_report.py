@@ -5,13 +5,13 @@ import hashlib
 import json
 from pathlib import Path
 
-from clarification import action
 from data import read_rows
+from decision_policy import BENEFIT_MULTIPLIER, action
 
 MULTIPLIERS = {
     "base": 8,
     "scale": 64,
-    "benefit": 64,
+    "benefit": BENEFIT_MULTIPLIER,
     "native": 8,
     "typesafe_jev-1.14": 1,
     "google_gemini-decision-1": 1,

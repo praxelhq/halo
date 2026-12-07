@@ -7,17 +7,11 @@ import math
 from pathlib import Path
 
 from data import read_rows
+from decision_policy import action
+from hiring.report import paired_choices
 from reviewed_report import FINGERPRINT
 
 MULTIPLIERS = (1, 2, 4, 8, 16, 32, 64)
-
-
-def action(prediction, multiplier):
-    if multiplier == 1:
-        return prediction["choice"]
-    scores = prediction["probs"].copy()
-    scores["employer"] *= multiplier
-    return max(scores, key=scores.get)
 
 
 def fit(rows, predictions):
@@ -69,11 +63,35 @@ def evaluate(cases, results):
     }
 
 
+def compare_challenger(cases, sources, scores):
+    gold = [r for r in cases if r["split"] == "test"]
+    choices = {}
+    for name, path in sources.items():
+        rows = read_rows(path)
+        choices[name] = {r["id"]: action(r, scores[name]["multiplier"]) for r in rows}
+        if name == "benefit":
+            choices["raw_challenger"] = {r["id"]: r["choice"] for r in rows}
+    challenger = choices["benefit"]
+    comparisons = {}
+    for name, other in choices.items():
+        if name == "benefit":
+            continue
+        estimate = paired_choices(other, challenger, gold)
+        estimate["postings"] = estimate.pop("rule_groups")
+        pairs = [(challenger[r["id"]] == r["gold"], other[r["id"]] == r["gold"]) for r in gold]
+        estimate.update(
+            benefit_only_correct=pairs.count((True, False)), comparator_only_correct=pairs.count((False, True))
+        )
+        comparisons[name] = estimate
+    return comparisons
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cases", type=Path)
     p.add_argument("results", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--paired-output", type=Path, help="Paired challenger comparisons on official test postings")
     args = p.parse_args()
     if hashlib.sha256(args.cases.read_bytes()).hexdigest() != FINGERPRINT:
         raise ValueError("Reviewed input differs from the pinned dataset")
@@ -85,3 +103,5 @@ if __name__ == "__main__":
     sources.update({f.stem: f for f in hosted})
     scores = {m: evaluate(rows, read_rows(path)) for m, path in sources.items()}
     args.output.write_text(json.dumps(scores, indent=2) + "\n")
+    if args.paired_output:
+        args.paired_output.write_text(json.dumps(compare_challenger(rows, sources, scores), indent=2) + "\n")

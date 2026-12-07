@@ -96,3 +96,17 @@ The separate prospective hiring test used 384 episodes from 96 New York City pos
 The external posting comparison added a human-reviewed source and two API choice encodings. A subsequent three-seed challenger improved the NYC and frozen ShARC counts, while both adapters gave 22 unsupported verdicts on 31 unspecified employer terms in the official posting test. A development-fitted clarification threshold reduced this to three for the challenger. Four hosted comparators then completed a prospective test on fresh government announcements. Across the hiring studies, 12,596 hosted decisions cost $0.264471152 in reported usage. [Reviewed postings](reviewed-postings.md) · [Curriculum experiment](benefit-followup.md) · [Fresh federal cases](federal-clarification.md) · [Usage by study](../decision_bench/results/hiring/openrouter-usage.json)
 
 Three fresh competition-image reruns reproduced the headline count of 113 for base Muse and 127 for the selected adapter each time. Separate replay jobs for the 17 supplemental manifest measurements were interrupted at the compute workspace limit. The reported supplemental counts come from the original completed evaluations. [Clean-checkout receipts](../decision_bench/results/hiring/manifest-replays.json)
+
+The first timed base evaluation took 140.79 seconds with model files already on disk. In an earlier Modal job the public base download took 270 seconds for nine files, including 59.55 GB of weights. Neither run timed the whole command from an empty Hub cache. The private manifest leaves that duration open until the combined path is measured. The published evaluator can be rebuilt byte-for-byte by running `python decision_bench/hiring/bundle.py /tmp/evaluate.pyz` at commit `0b656bbab0540b7f64add613791e6a79d00cfec1`. It produces SHA-256 `137a6f0d4807f9727364c85a9e1eab8e990e3b1ea3d0863f1d9a7964a68c8912`.
+
+## Run the hiring decisions endpoint locally
+
+In the Halo GPU image, start `python decision_bench/hiring/serve.py --profile posting-clarification`. It loads the pinned benefit adapter once and accepts named text-choice questions at `http://127.0.0.1:8787/api/alpha/decisions`. From another terminal send the included two-question example.
+
+```sh
+curl -sS http://127.0.0.1:8787/api/alpha/decisions -H 'Content-Type: application/json' --data-binary @decision_bench/hiring/example-posting-request.json
+```
+
+The posting profile uses the four actions and descriptions from the externally reviewed test. It returns the chosen action and normalized policy scores under `probabilities`, as well as the model's original `raw_choice` and `raw_probabilities`. The multiplier of 64 was fitted on development postings. These scores rank the next actions and should not be interpreted as an applicant's chance of qualifying. For arbitrary caller-defined choices, use the default `primary` profile with `example-request.json`. The same two profiles work in the single-request CLI. [Posting request](../decision_bench/hiring/example-posting-request.json) · [Calibration results](reviewed-postings.md)
+
+For the local HTTP integration check, 64 posting requests replayed the previously recorded B200 model scores for 192 named questions. Every response preserved the raw scores and matched the benchmark policy decision. On the 63 official test questions the endpoint reproduced 54 correct actions and three unsupported answers. This check exercised the HTTP and decision-policy code. It reused the model outputs from the original GPU evaluation.

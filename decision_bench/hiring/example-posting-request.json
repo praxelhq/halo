@@ -1,0 +1,25 @@
+{
+  "state": "County archives technician. The starting salary is $68,000 per year. Staff must attend the records office every weekday.",
+  "questions": {
+    "remote": {
+      "type": "choice",
+      "instructions": "Can this job be done fully remotely? Use only the supplied excerpt and choose the next action.",
+      "criteria": {
+        "yes": "Answer yes, supported by the posting.",
+        "no": "Answer no, supported by the posting.",
+        "employer": "Ask the employer to clarify the missing job term.",
+        "applicant": "Ask the applicant for more personal background."
+      }
+    },
+    "sponsorship": {
+      "type": "choice",
+      "instructions": "Does the employer offer visa sponsorship? Use only the supplied excerpt and choose the next action.",
+      "criteria": {
+        "yes": "Answer yes, supported by the posting.",
+        "no": "Answer no, supported by the posting.",
+        "employer": "Ask the employer to clarify the missing job term.",
+        "applicant": "Ask the applicant for more personal background."
+      }
+    }
+  }
+}

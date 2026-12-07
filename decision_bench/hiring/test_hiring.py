@@ -1,6 +1,7 @@
 import csv
 import json
 from collections import Counter
+from io import BytesIO
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,49 @@ from episodes import cases, execute, export_review
 from hosted import choice_question
 from nyc_report import request_if_missing
 from rewards import combine, groups
+from serve import application
+
+
+def test_posting_profile_preserves_raw_scores_and_enforces_the_evaluated_menu():
+    request = json.loads(Path(__file__).with_name("example-posting-request.json").read_text())
+    probabilities = {"yes": 0.80, "no": 0.09, "employer": 0.10, "applicant": 0.01}
+    calls = []
+
+    class Model:
+        def decide(self, state, instructions, criteria):
+            calls.append(instructions)
+            return {"choice": "yes", "probs": probabilities}
+
+    answers = decide(Model(), request, "posting-clarification")["answers"]
+    for result in answers.values():
+        assert (result["raw_choice"], result["choice"]) == ("yes", "employer")
+        assert result["raw_probabilities"] == probabilities
+        assert sum(result["probabilities"].values()) == pytest.approx(1)
+        assert result["probabilities"]["employer"] == pytest.approx(6.4 / 7.3)
+    request["questions"]["sponsorship"]["criteria"]["employer"] = "Guess the employer's answer."
+    with pytest.raises(ValueError, match="four published"):
+        decide(Model(), request, "posting-clarification")
+    assert len(calls) == 2 and probabilities["employer"] == 0.10
+
+
+def test_http_endpoint_validates_before_model_work():
+    app = application(None, "primary")
+    for body, kind, length, expected in [
+        (b"[]", "application/json", 2, "400"),
+        (b"{}", "text/plain", 2, "415"),
+        (b"", "application/json", 300000, "413"),
+    ]:
+        captured = []
+        environ = {
+            "REQUEST_METHOD": "POST",
+            "PATH_INFO": "/api/alpha/decisions",
+            "CONTENT_TYPE": kind,
+            "CONTENT_LENGTH": str(length),
+            "wsgi.input": BytesIO(body),
+        }
+        result = app(environ, lambda status, headers, saved=captured: saved.append(status))
+        assert captured[0].startswith(expected)
+        assert json.loads(b"".join(result))["error"]
 
 
 def test_named_choice_questions_keep_their_own_menus_and_validate_before_inference():

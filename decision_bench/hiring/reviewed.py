@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from data import write_rows
+from decision_policy import MENU
 
 REVISION = "aa308f4c7b4c546779330d4814d5e547e265d540"
 BASE = "https://raw.githubusercontent.com/mattmuldoon48/structured-eval-job-postings/" + REVISION + "/"
@@ -20,12 +21,6 @@ QUESTIONS = {
     "remote": "Does the listing allow regular work without required office attendance, subject to any stated location limits?",
     "sponsorship": "Does the employer offer visa sponsorship for this opening according to the listing?",
     "experience": "I have three years of relevant experience. Does that meet the stated numerical minimum for relevant work experience? Consider only this numerical minimum.",
-}
-MENU = {
-    "yes": "Answer yes, supported by the posting.",
-    "no": "Answer no, supported by the posting.",
-    "employer": "Ask the employer to clarify the missing job term.",
-    "applicant": "Ask the applicant for more personal background.",
 }
 
 

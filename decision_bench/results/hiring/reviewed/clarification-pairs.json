@@ -1,0 +1,82 @@
+{
+  "base": {
+    "difference_pp": 4.76,
+    "bootstrap_95_pp": [
+      -9.52,
+      17.46
+    ],
+    "postings": 21,
+    "benefit_only_correct": 7,
+    "comparator_only_correct": 4
+  },
+  "scale": {
+    "difference_pp": 11.11,
+    "bootstrap_95_pp": [
+      3.17,
+      19.05
+    ],
+    "postings": 21,
+    "benefit_only_correct": 8,
+    "comparator_only_correct": 1
+  },
+  "raw_challenger": {
+    "difference_pp": 26.98,
+    "bootstrap_95_pp": [
+      15.87,
+      39.68
+    ],
+    "postings": 21,
+    "benefit_only_correct": 19,
+    "comparator_only_correct": 2
+  },
+  "native": {
+    "difference_pp": 4.76,
+    "bootstrap_95_pp": [
+      -6.35,
+      14.29
+    ],
+    "postings": 21,
+    "benefit_only_correct": 7,
+    "comparator_only_correct": 4
+  },
+  "google_gemini-decision-1": {
+    "difference_pp": -6.35,
+    "bootstrap_95_pp": [
+      -14.29,
+      0.0
+    ],
+    "postings": 21,
+    "benefit_only_correct": 0,
+    "comparator_only_correct": 4
+  },
+  "openai_gpt-6-luna-decisions": {
+    "difference_pp": 3.17,
+    "bootstrap_95_pp": [
+      -4.76,
+      11.11
+    ],
+    "postings": 21,
+    "benefit_only_correct": 4,
+    "comparator_only_correct": 2
+  },
+  "perplexity_pplx-decider-v1.3_free": {
+    "difference_pp": 1.59,
+    "bootstrap_95_pp": [
+      -6.35,
+      9.52
+    ],
+    "postings": 21,
+    "benefit_only_correct": 4,
+    "comparator_only_correct": 3
+  },
+  "typesafe_jev-1.14": {
+    "difference_pp": -1.59,
+    "bootstrap_95_pp": [
+      -9.52,
+      6.35
+    ],
+    "postings": 21,
+    "benefit_only_correct": 3,
+    "comparator_only_correct": 4
+  }
+}

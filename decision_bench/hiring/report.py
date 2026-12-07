@@ -12,12 +12,16 @@ from score import interactive, summarize
 
 
 def paired(base, trained, gold):
+    a = {r["id"]: r["choice"] for r in read_rows(base)}
+    b = {r["id"]: r["choice"] for r in read_rows(trained)}
+    return paired_choices(a, b, gold)
+
+
+def paired_choices(a, b, gold):
     by_group = defaultdict(list)
-    a = {r["id"]: r for r in read_rows(base)}
-    b = {r["id"]: r for r in read_rows(trained)}
     for row in gold:
         i, g = row["id"], row["gold"]
-        by_group[row["group"]].append(int(b[i]["choice"] == g) - int(a[i]["choice"] == g))
+        by_group[row["group"]].append(int(b[i] == g) - int(a[i] == g))
     pairs = [(sum(v), len(v)) for v in by_group.values()]
     rng = random.Random(1208)
     draws = []
