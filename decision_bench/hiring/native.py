@@ -49,7 +49,7 @@ if __name__ == "__main__":
         p.add_argument(field, type=Path)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--episodes-only", choices=["nyc"])
-    mode.add_argument("--suite-only", choices=["reviewed"])
+    mode.add_argument("--suite-only", choices=["reviewed", "federal"])
     p.add_argument("--named", action="store_true")
     args = p.parse_args()
     evaluate(args.checkpoint, args.data, args.output, args.episodes_only, args.suite_only, named=args.named)

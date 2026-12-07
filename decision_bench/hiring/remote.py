@@ -246,7 +246,7 @@ def manifest_points(seed: int):
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1200, volumes={MOUNT: volume}, retries=0)
-def reviewed(model: str, named: bool = False):
+def reviewed(model: str, named: bool = False, suite: str = "reviewed"):
     from huggingface_hub import snapshot_download  # noqa: PLC0415
 
     from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
@@ -254,20 +254,22 @@ def reviewed(model: str, named: bool = False):
 
     if model not in {"base", "scale", "benefit", "native", "outcome", "whitecircle"}:
         raise ValueError("Unknown study model")
+    if suite not in {"reviewed", "federal"}:
+        raise ValueError("Unknown job posting suite")
     if named and model != "native":
         raise ValueError("Named API keys apply to the native decision endpoint")
     source, revision = (METAENCODER, METAENCODER_REVISION) if model == "native" else (MODEL, REVISION)
     ckpt = snapshot_download(source, revision=revision, cache_dir=MOUNT + "/hub", local_files_only=True)
     experiments = Path(MOUNT) / "experiments"
-    dest = experiments / ("hiring-reviewed-named-v1" if named else "hiring-reviewed-v1") / model
+    dest = experiments / (f"hiring-{suite}-named-v1" if named else f"hiring-{suite}-v1") / model
     dest.mkdir(parents=True, exist_ok=True)
     root = "/halo-entry/decision_bench/hiring/"
     if model == "native":
-        argv = [root + "native.py", ckpt, "/halo-data/hiring", str(dest), "--suite-only", "reviewed"]
+        argv = [root + "native.py", ckpt, "/halo-data/hiring", str(dest), "--suite-only", suite]
         if named:
             argv.append("--named")
     else:
-        argv = [root + "study.py", "score", ckpt, str(dest / "reviewed.jsonl"), "/halo-data/hiring/reviewed.jsonl"]
+        argv = [root + "study.py", "score", ckpt, str(dest / f"{suite}.jsonl"), f"/halo-data/hiring/{suite}.jsonl"]
         if model != "base":
             argv += ["--adapter", str(experiments / f"hiring-{model}-v1-1701" / "adapter")]
     try:

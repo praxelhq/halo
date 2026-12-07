@@ -102,12 +102,15 @@ def build(runs, summary, curriculum, dest, nyc_summary):
     usage = json.loads((result_dir / "openrouter-usage.json").read_text())
     reviewed = json.loads((result_dir / "reviewed/summary.json").read_text())
     selected = reviewed["scale"]["test"]
+    calibrated = json.loads((result_dir / "reviewed/clarification.json").read_text())["benefit"]["test_calibrated"]
     note = {
         "reviewed-note": f"The adapter answered {selected['correct']}/63 questions correctly, compared with "
         f"{reviewed['base']['test']['correct']} for base Muse, {reviewed['typesafe_jev-1.14']['test']['correct']} for "
         f"Jev and {reviewed['google_gemini-decision-1']['test']['correct']} for Gemini. On "
         f"{selected['unsupported_verdicts']} of the {selected['missing']} unspecified terms, the adapter gave an "
-        "unsupported yes or no.",
+        "unsupported yes or no. In a follow-up on the same test, the challenger with a threshold fitted on separate "
+        f"development postings scored {calibrated['correct']}/63 and made {calibrated['unsupported_yes_or_no']} "
+        f"unsupported guesses. It asked {calibrated['unnecessary_employer_queries']} unnecessary employer questions.",
         "result-note": "Counts of correct decisions. All models receive the same case and action menu."
         " The displayed Meta adapter uses seed 1701.",
         "tradeoff": f"The adapter answered {t[1]}/160 rule questions correctly. Its supported answers on "

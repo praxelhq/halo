@@ -1,0 +1,102 @@
+{
+  "base": {
+    "status": "pending"
+  },
+  "scale": {
+    "status": "pending"
+  },
+  "benefit": {
+    "status": "pending"
+  },
+  "native": {
+    "status": "pending"
+  },
+  "typesafe_jev-1.14": {
+    "status": "complete",
+    "multiplier": 1,
+    "original": {
+      "complete_pairs": 42,
+      "postings": 48,
+      "correct": 90,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 6,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 42,
+      "postings": 48,
+      "correct": 90,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 6,
+      "unnecessary_on_visible": 0
+    }
+  },
+  "google_gemini-decision-1": {
+    "status": "complete",
+    "multiplier": 1,
+    "original": {
+      "complete_pairs": 33,
+      "postings": 48,
+      "correct": 81,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 15,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 33,
+      "postings": 48,
+      "correct": 81,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 15,
+      "unnecessary_on_visible": 0
+    }
+  },
+  "openai_gpt-6-luna-decisions": {
+    "status": "complete",
+    "multiplier": 2,
+    "original": {
+      "complete_pairs": 32,
+      "postings": 48,
+      "correct": 80,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 14,
+      "unnecessary_on_visible": 2
+    },
+    "calibrated": {
+      "complete_pairs": 33,
+      "postings": 48,
+      "correct": 81,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 13,
+      "unnecessary_on_visible": 2
+    }
+  },
+  "perplexity_pplx-decider-v1.3_free": {
+    "status": "complete",
+    "multiplier": 1,
+    "original": {
+      "complete_pairs": 35,
+      "postings": 48,
+      "correct": 83,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 13,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 35,
+      "postings": 48,
+      "correct": 83,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 13,
+      "unnecessary_on_visible": 0
+    }
+  }
+}

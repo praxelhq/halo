@@ -27,8 +27,12 @@
     "reviewed-named-hosted": {
       "calls": 768,
       "usd": "0.021374420"
+    },
+    "federal-hosted": {
+      "calls": 384,
+      "usd": "0.005418816"
     }
   },
-  "calls": 12212,
-  "usd": "0.259052336"
+  "calls": 12596,
+  "usd": "0.264471152"
 }

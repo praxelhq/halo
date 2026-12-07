@@ -15,6 +15,7 @@ SUITES = (
     "rotations-hosted",
     "reviewed-hosted",
     "reviewed-named-hosted",
+    "federal-hosted",
 )
 
 

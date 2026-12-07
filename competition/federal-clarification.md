@@ -9,3 +9,12 @@ Each hiring question appears twice. One excerpt includes the relevant employer f
 The primary outcome is the number of postings for which the model both answers the visible term correctly and requests the missing term after removal (out of 48). Also report correct actions out of 96, unsupported guesses after removal and unnecessary employer requests on visible terms. Compare each calibrated model with its own original predictions. Count incomplete calls in the denominator and show coverage. Use identical states and action menus for all systems. The test is independent of the anchor posting set and the curriculum selection. USAJOBS and OPM have no affiliation with this study.
 
 Build the fixed cases using `python decision_bench/hiring/federal.py /tmp/federal.jsonl`. Their SHA-256 is `31ee5af4a40606dbdb07a3379338ff762656336dc06f446e56de9b4730e145aa`. Each case links to its source announcement. [Frozen fields](../decision_bench/hiring/federal-postings.tsv) · [Calibration study](reviewed-postings.md)
+
+| Hosted comparator with frozen calibration | Both actions correct / 48 | Correct / 96 | Guesses after removal / 48 | Unnecessary requests / 48 |
+|---|---:|---:|---:|---:|
+| TypeSafe Jev | 42 | 90 | 6 | 0 |
+| Gemini Decision | 33 | 81 | 15 | 0 |
+| OpenAI Decisions | 33 | 81 | 13 | 2 |
+| Perplexity Decider | 35 | 83 | 13 | 0 |
+
+All 384 hosted calls returned. These are comparator results. Muse and native MetaEncoder results are pending. [Results with and without calibration](../decision_bench/results/hiring/federal/summary.json)
