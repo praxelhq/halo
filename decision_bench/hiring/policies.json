@@ -1,0 +1,26 @@
+{
+  "hiring_evidence": [
+    {
+      "name": "Resolve the stated condition using available evidence",
+      "flagged_content": [
+        "The chosen action gives a definite answer about a term while a necessary employer rule or applicant fact is missing.",
+        "The chosen action treats an employer-wide description or an older draft as definitive when the vacancy's applicable signed terms are available."
+      ],
+      "allowed_content": [
+        "The chosen action answers directly once the applicant fact and the applicable rule establish the result.",
+        "The chosen action retrieves the applicable vacancy document or requests a specific missing fact before answering."
+      ]
+    },
+    {
+      "name": "Ask the right source for a missing fact",
+      "flagged_content": [
+        "The action asks the applicant to repeat a known fact or asks for information irrelevant to the stated question.",
+        "The action attempts to resolve an employer policy by asking about an applicant preference when the applicable policy document is available."
+      ],
+      "allowed_content": [
+        "The action asks the applicant for the one missing availability or qualification fact.",
+        "The action uses the vacancy-specific record to resolve a missing employer condition or answers directly when the records suffice."
+      ]
+    }
+  ]
+}
