@@ -81,6 +81,9 @@ def items(split):
             for group, question, background, *updates in records:
                 for answer, update in zip(menu, updates):
                     yield dict(id=f"{group}.{answer}", group=group, domain=domain, state=f"{background}\n{update}", question=question, criteria=menu, gold=answer)
+    elif split == "transfer":
+        for line in Path(__file__).with_name("wanli90.jsonl").read_text().splitlines():
+            yield json.loads(line)
     elif split == "train":
         for index,(venue,act,people,authority,kind) in enumerate(TRAIN_CONTEXTS):
             fields=dict(venue=venue,act=act,people=people,authority=authority,kind=kind)

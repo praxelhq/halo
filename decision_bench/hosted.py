@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from cases import items, ordered
 
-MODELS = ['typesafe/jev-1.14','google/gemini-decision-1','perplexity/pplx-decider-v1.3:free']
+MODELS = ['typesafe/jev-1.14','google/gemini-decision-1','perplexity/pplx-decider-v1.3:free','openai/gpt-6-luna-decisions']
 ENDPOINT = 'https://openrouter.ai/api/alpha/decisions'
 
 def one(token, model, row, rotation):
@@ -48,7 +48,7 @@ def one(token, model, row, rotation):
     result['attempts']=attempt+1
     return result
 
-def run_model(model, token, output):
+def run_model(model, token, output, suite):
     path=output/(model.replace('/','_').replace(':','_')+'.jsonl')
     done=set()
     if path.exists():
@@ -57,8 +57,8 @@ def run_model(model, token, output):
             if 'probs' in entry: done.add((entry['id'],entry['rotation']))
     failures=0
     with path.open('a',buffering=1) as result_file:
-        for row in items('test'):
-            for rotation in range(3):
+        for row in items(suite):
+            for rotation in range(3 if suite=="test" else 1):
                 if (row['id'],rotation) in done: continue
                 result=one(token,model,row,rotation)
                 result_file.write(json.dumps(result)+'\n')
@@ -72,6 +72,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('output',type=Path)
     parser.add_argument('--model',action='append',choices=MODELS)
+    parser.add_argument('--suite',choices=['test','transfer'],default='test')
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     token=os.environ['OPENROUTER_API_KEY']
@@ -79,5 +80,5 @@ if __name__=='__main__':
     with urllib.request.urlopen(req,timeout=15) as resp: key=json.load(resp)['data']
     if key.get('limit') is None or key['limit']>2: raise SystemExit('Use a benchmark key capped at $2 or less.')
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        runs=[pool.submit(run_model,m,token,args.output) for m in (args.model or MODELS)]
+        runs=[pool.submit(run_model,m,token,args.output,args.suite) for m in (args.model or MODELS)]
         for run in runs: run.result()

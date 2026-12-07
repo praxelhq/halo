@@ -32,8 +32,8 @@ def evaluate(checkpoint, template_path, adapter, destination):
     sample=next(items('train'))
     probabilities(sample,ordered(sample,0))
     with open(destination,'w',buffering=1) as f:
-        for row in items('test'):
-            for rotation in range(3):
+        for row in [*items('test'), *items('transfer')]:
+            for rotation in range(1 if row['domain']=='WANLI' else 3):
                 keys=ordered(row,rotation)
                 t=time.monotonic()
                 probs=dict(zip(keys,probabilities(row,keys)))

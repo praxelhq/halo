@@ -45,7 +45,7 @@ def run(pilot_name):
             (dst/'times.json').write_text(json.dumps(summary))
             volume.commit()
     def valid_result(file):
-        return file.is_file() and len(file.read_text().splitlines())==144
+        return file.is_file() and len(file.read_text().splitlines())==234
     if not valid_result(dst/'base.jsonl'):
         step('base_evaluation',evaluate+[dst/'base.jsonl'])
     step('build_data',[sys.executable,src/'decision_bench/cases.py',dst/'data'])
@@ -55,7 +55,7 @@ def run(pilot_name):
                   use_peft=True,lora_r=16,lora_alpha=32,learning_rate=0.00012,
                   per_device_train_batch_size=4,gradient_accumulation_steps=2,
                   num_train_epochs=1.0,max_length=384,warmup_steps=4,
-                  test_size=0.0,eval_strategy='no',save_strategy='no',
+                  test_size=0.025,eval_strategy='no',save_strategy='no',
                   report_to='none',logging_steps=5,dataloader_num_workers=0,
                   seed=604,data_seed=604,bf16=True)
     cfg=dst/'pilot.yaml'
