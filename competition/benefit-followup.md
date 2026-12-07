@@ -8,4 +8,12 @@ Compare the challenger with the previously selected adapter from each matching s
 
 The generated development file has SHA-256 `8c130ddaa6cb9c084aaad84f2e7775ebf8f8a91f50ccc7381f8ccb0f6843fabc`.
 
+Both input curricula contain 2,048 examples. Halo holds out 2.5% internally. The trainer reports 1,996 optimization examples and 125 updates in each seed, separately from the 128 benefit and 64 ShARC development cases used to compare curricula.
+
 For a qualifying challenger, evaluate the designated seed on the independent reviewed posting test. Also replay the original public ShARC, WANLI, recruiting fixture, Praxy and NYC evaluations as regression checks. These latter benchmarks were already observed for version one. The challenger receives no further tuning from these scores. Report the first adapter alongside it, including any lost capability.
+
+## Training-order control
+
+The first and second training files contain exactly 1,792 byte-identical shared examples, but only two of the 2,048 positions match. To isolate changes to the 256 occupational examples, fit the old curriculum again with every shared example in the exact same position as in the challenger. Fill the remaining 256 positions with the old curriculum's original occupational examples in their recorded order. Verify that the control file contains exactly the multiset of old training examples and differs from the challenger at exactly 256 positions. Its SHA-256 is `bd7b8dce3e2ed044dc3dbff7b803450ef85507bc41e2ab58957d7de32aefb70e`.
+
+Use the same three seeds, training settings and development questions. Report paired differences on the 128 benefit decisions and 64 ShARC questions. This additional control tests the curriculum explanation. It does not change the earlier gate or select a different seed.

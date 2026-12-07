@@ -12,7 +12,7 @@ hiring_image = image.add_local_dir(prepared, "/halo-data/hiring", ignore=["**/.*
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
-def benefit(seed: int):
+def benefit(seed: int, control_order: bool = False):
     """Fit the paired-condition challenger, then score the seed-matched prior adapter on both development sets."""
     from huggingface_hub import snapshot_download  # noqa: PLC0415
 
@@ -22,13 +22,16 @@ def benefit(seed: int):
         raise ValueError("Expected a prespecified training seed")
     data = Path("/halo-data/hiring")
     root = Path(MOUNT) / "experiments"
-    out = root / f"hiring-benefit-v1-{seed}"
+    curriculum = "benefit-control" if control_order else "benefit"
+    out = root / f"hiring-{curriculum}-v1-{seed}"
     script = "/halo-entry/decision_bench/hiring/study.py"
     suites = [str(data / "benefit/benefit-dev.jsonl"), str(data / "sharc-dev.jsonl")]
     try:
         subprocess.run(
-            [sys.executable, script, "train", str(out), str(data / "benefit"), str(seed), *suites], check=True
+            [sys.executable, script, "train", str(out), str(data / curriculum), str(seed), *suites], check=True
         )
+        if control_order:
+            return
         checkpoint = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
         previous = root / f"hiring-scale-v1-{seed}" / "adapter"
         subprocess.run(
