@@ -21,15 +21,19 @@ MODELS = [
 ENDPOINT = "https://openrouter.ai/api/alpha/decisions"
 
 
-def choice_question(row, rotation):
+def choice_question(row, rotation, *, named=False):
     order = ordered(row, rotation)
+    if named:
+        keys = {key: key for key in order}
+        criteria = {key: row["criteria"][key] for key in order}
+        return keys, {"decision": {"type": "choice", "instructions": row["question"], "criteria": criteria}}
     letters = {chr(65 + i): k for i, k in enumerate(order)}
     criteria = {code: f"{key}: {row['criteria'][key]}" for code, key in letters.items()}
     return letters, {"decision": {"type": "choice", "instructions": row["question"], "criteria": criteria}}
 
 
-def one(token, model, row, rotation):
-    letters, questions = choice_question(row, rotation)
+def one(token, model, row, rotation, *, named=False):
+    letters, questions = choice_question(row, rotation, named=named)
     request = {
         "model": model,
         "state": row["state"],

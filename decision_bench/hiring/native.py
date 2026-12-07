@@ -11,7 +11,7 @@ from hosted import choice_question
 from play import run
 
 
-def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None):
+def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None, *, named=False):
     # The wrapper comes from the pinned public Meta model revision. Load only its local copy.
     sys.path.insert(0, str(checkpoint))
     encoder = importlib.import_module("modeling_metaencoder").MetaEncoder.from_pretrained(
@@ -19,7 +19,7 @@ def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None):
     )
 
     def choose(row):
-        letters, questions = choice_question(row, 0)
+        letters, questions = choice_question(row, 0, named=named)
         decision = encoder.decide(row["state"], questions)["questions"]["decision"]
         return {
             "choice": letters[decision["value"]],
@@ -50,5 +50,6 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--episodes-only", choices=["nyc"])
     mode.add_argument("--suite-only", choices=["reviewed"])
+    p.add_argument("--named", action="store_true")
     args = p.parse_args()
-    evaluate(args.checkpoint, args.data, args.output, args.episodes_only, args.suite_only)
+    evaluate(args.checkpoint, args.data, args.output, args.episodes_only, args.suite_only, named=args.named)

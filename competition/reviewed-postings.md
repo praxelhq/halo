@@ -30,3 +30,7 @@ Each system returned all 192 decisions. Each official test field has 21 question
 | Perplexity Decider | 53 | 17 | 21 | 15 | 5 | 117 |
 
 The selected adapter gained two answers over base Muse, or 3.17 percentage points. The 95% paired interval across postings was 0.00 to +7.94 points. It asked the employer on 9 of the 31 unspecified fields, compared with 7 for base and 30 for Gemini. Its highest field accuracy was on numerical experience thresholds. [Machine-readable counts and intervals](../decision_bench/results/hiring/reviewed/summary.json)
+
+## Additional API comparison
+
+The primary comparison used single-letter choice keys with the action name in the description. After seeing the primary results, we specified a second pass over the same 192 questions for all four hosted APIs and native MetaEncoder. Supply the caller's semantic keys directly with the original descriptions. Hold the ordering, questions, model IDs and gold labels fixed. Report both encodings on the same official test split, regardless of which scores higher. This checks whether the wrapper convention changes competitor rankings. The local Muse adapter always uses single-token internal choices.
