@@ -1,0 +1,9 @@
+# Private follow-up on partial evidence
+
+The NYC study exposed a failure when one preference was settled and another could still change the answer. Its scores and the original Praxy study are first-version results. The follow-up asks whether a size-matched curriculum can teach the logical distinction between missing information that matters and missing information that cannot affect an answer.
+
+Keep the same 1,792 ShARC training cases, 30B base checkpoint, rank-16 adapter, one epoch, optimizer settings and seeds 1701, 1702 and 1703. Replace the 256 fictional scheduling examples with 256 fictional benefit-policy scenarios. Scenarios vary whether a rule requires both conditions or either condition, whether one, both or neither fact is visible, and whether the employee or the benefit office has the missing evidence. Training covers four fictional benefits. A separate development set covers two different benefits using different wording. All 128 development labels follow the stated rules. These are generated cases.
+
+Compare the challenger with the previously selected adapter from each matching seed. Evaluate the 128 benefit cases and the existing 64 ShARC development questions. Advance the challenger for independent hiring evaluation only if its total correct benefit decisions exceed those of the earlier curriculum, its total ShARC development count falls by at most three across the three seeds, and benefit accuracy improves in at least two seeds. Keep seed 1701 designated in advance. The observed NYC and Praxy results cannot select this new model. The separately blinded recruiting study still requires independent labels.
+
+The generated development file has SHA-256 `8c130ddaa6cb9c084aaad84f2e7775ebf8f8a91f50ccc7381f8ccb0f6843fabc`.

@@ -12,6 +12,43 @@ hiring_image = image.add_local_dir(prepared, "/halo-data/hiring", ignore=["**/.*
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
+def benefit(seed: int):
+    """Fit the paired-condition challenger, then score the seed-matched prior adapter on both development sets."""
+    from huggingface_hub import snapshot_download  # noqa: PLC0415
+
+    from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
+
+    if seed not in {1701, 1702, 1703}:
+        raise ValueError("Expected a prespecified training seed")
+    data = Path("/halo-data/hiring")
+    root = Path(MOUNT) / "experiments"
+    out = root / f"hiring-benefit-v1-{seed}"
+    script = "/halo-entry/decision_bench/hiring/study.py"
+    suites = [str(data / "benefit/benefit-dev.jsonl"), str(data / "sharc-dev.jsonl")]
+    try:
+        subprocess.run(
+            [sys.executable, script, "train", str(out), str(data / "benefit"), str(seed), *suites], check=True
+        )
+        checkpoint = snapshot_download(MODEL, revision=REVISION, cache_dir=MOUNT + "/hub", local_files_only=True)
+        previous = root / f"hiring-scale-v1-{seed}" / "adapter"
+        subprocess.run(
+            [
+                sys.executable,
+                script,
+                "score",
+                checkpoint,
+                str(out / "previous.jsonl"),
+                *suites,
+                "--adapter",
+                str(previous),
+            ],
+            check=True,
+        )
+    finally:
+        volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
 def fit(seed: int, curriculum: str = "sharc"):
     data = Path("/halo-data/hiring")
     if curriculum not in {"sharc", "mixed", "scale"}:
