@@ -17,7 +17,7 @@ NAMES = {
 }
 
 
-def build(runs, summary, curriculum, dest):
+def build(runs, summary, curriculum, dest, nyc_summary):
     stats = json.loads(summary.read_text())
     choice = curriculum + "-1701"
     paths = {
@@ -103,14 +103,38 @@ def build(runs, summary, curriculum, dest):
         "for release in advance. Across the three seeds, balanced test scores were 127, 133 and 126. "
         "On the 90-item WANLI inference check they were 64, 65 and 69, against 66 for base Muse.",
         "platforms": "Modal ran training and evaluation on a B200 per job. OpenRouter served four hosted decision "
-        "APIs for 2,336 calls costing $0.061740 in total. Hugging Face hosts the adapter, dataset and evaluator. "
+        "APIs for 10,676 calls costing $0.215932 across the experiments. Hugging Face hosts the adapter, dataset and evaluator. "
         "The interactive replay uses the recorded choices and runs without an inference service.",
     }
+    if "whitecircle" in models:
+        control, policy = (
+            stats["reinforcement"][arm + "-1701"]["confirm"]["correct"] for arm in ["outcome", "whitecircle"]
+        )
+        note["policy-note"] = (
+            f"White Circle scored 640 actions across 128 fictional training states. Adding its policy rewards to "
+            f"outcome rewards raised frozen-rule accuracy from {control}/320 to {policy}/320 in one seed. "
+            "Both arms reached supported answers on 32 of the 36 Praxy cases. On the new NYC cases, the "
+            "policy-trained model reached 304 supported answers and the outcome-only model reached 318."
+        )
+    nyc = json.loads(nyc_summary.read_text())
+    city_models = {**models, "request-if-missing": "Hand-written rule"}
+    city_comparison = []
+    for model, display in city_models.items():
+        scored = nyc["scale" if model == "trained" else model]
+        city_comparison.append(
+            [
+                display,
+                scored["overall"]["first_correct"],
+                scored["overall"]["supported_answer"],
+                scored["partial-unresolved"]["supported_answer"],
+            ]
+        )
     obj = {
         "jobs": [{"group": r["vacancy"], "role": r["role"]} for r in praxy_records()],
         "models": models,
         "cases": states,
         "results": comparison,
+        "nyc": city_comparison,
         "notes": note,
     }
     dest.write_text("const study = " + json.dumps(obj, ensure_ascii=False) + ";\n")
@@ -122,5 +146,8 @@ if __name__ == "__main__":
     p.add_argument("summary", type=Path)
     p.add_argument("curriculum")
     p.add_argument("output", type=Path)
+    p.add_argument(
+        "--nyc-summary", type=Path, default=Path(__file__).resolve().parents[1] / "results/hiring/nyc/summary.json"
+    )
     a = p.parse_args()
-    build(a.runs, a.summary, a.curriculum, a.output)
+    build(a.runs, a.summary, a.curriculum, a.output, a.nyc_summary)

@@ -51,6 +51,7 @@ The larger curriculum won the prespecified development comparison. Across the sa
 | OpenAI GPT-6 Luna Decisions | 119 | 218 | 36 | 34 | 34 |
 | Perplexity Decider 1.3 | 125 | 250 | 33 | 33 | 31 |
 | Muse with outcome-only GRPO | 117 | 218 | 33 | 35 | 32 |
+| Muse with outcome and White Circle policy GRPO | 117 | 223 | 33 | 35 | 32 |
 
 Meta already offers a general Jev-compatible decision method in MetaEncoder v1. We ran its native wrapper at revision `7615b21aee6eee8838a4682a6346613f088257a1` with the same letter-coded choices and descriptions sent to the hosted APIs. These counts describe this exact protocol. The contribution here is a post-training comparison on evidence acquisition, including the cost of calling the wrong source and the effect of a subsequent clarification. [MetaEncoder model card](https://huggingface.co/facebook/meta-encoder-v1)
 
@@ -61,7 +62,9 @@ Meta already offers a general Jev-compatible decision method in MetaEncoder v1. 
 | 512 mixed | 55, 51, 48 | 124, 124, 121 | 65, 66, 60 |
 | 2,048 mixed | 52, 51, 53 | 127, 133, 126 | 64, 65, 69 |
 
-The three selected-curriculum seeds scored 241, 247 and 247 on confirmation. On the employment transfer cases, the released adapter made zero premature first-turn decisions but delivered only 27 supported final answers. A correct first action can be followed by an incorrect numerical comparison or an unnecessary step. The signed documents and responses are held fixed for all models.
+The three selected-curriculum seeds scored 241, 247 and 247 on confirmation. On the employment transfer cases, the selected adapter made zero premature first-turn decisions but delivered only 27 supported final answers. A correct first action can be followed by an incorrect numerical comparison or an unnecessary step. The vacancy records and scripted applicant responses are held fixed for all models.
+
+In the matched single-seed GRPO experiment, adding White Circle policy rewards raised confirmation accuracy from 218/320 to 223/320. The rule-grouped paired 95% interval for the difference was −0.67 to +3.69 percentage points. Two of the 36 Praxy action sequences changed. Total supported answers stayed at 32/36 in both arms.
 
 Breaking the 36 episodes down explains the apparent contradiction. When a document or applicant fact was missing, the released adapter chose the right source in all 24 cases. Base Muse did so in 19. Both models subsequently produced ten supported answers in the twelve document cases and eight in the twelve clarification cases. The entire three-answer regression came in the twelve cases with complete evidence from the outset, where the trained model answered nine correctly and base Muse answered all twelve. The tool-use gain and the terminal-answer regression can be replayed separately.
 
@@ -74,3 +77,16 @@ Team lead: @praxelhq
 ## Menu-order sensitivity
 
 The main scores use one deterministic menu shuffle per row. To measure dependence on that order, rotate the same four choices by one, two and three positions for every item on the 160 balanced test questions and the 320 frozen questions. Compare base Muse and the selected seed-1701 adapter with the four hosted Decisions APIs. Include all four rotations. Report lowest and highest accuracy, agreement of the four predicted labels on a question, and multiclass Brier score. Treat rotations of one item as repeated measurements. This diagnostic does not choose a new checkpoint.
+
+| System | Correct, balanced / 160 | Same answer all orders / 160 | Brier | Correct, frozen / 320 | Same answer all orders / 320 | Brier |
+|---|---:|---:|---:|---:|---:|---:|
+| Base Muse | 101–114 | 107 | .466 | 190–197 | 167 | .521 |
+| Selected supervised Muse | 126–127 | 146 | .282 | 235–241 | 283 | .365 |
+| TypeSafe Jev | 121–124 | 147 | .356 | 238–239 | 298 | .388 |
+| Gemini Decision | 120–122 | 151 | .374 | 221–229 | 282 | .446 |
+| OpenAI Decisions | 113–122 | 128 | .416 | 216–224 | 252 | .494 |
+| Perplexity Decider | 124–127 | 153 | .330 | 250–253 | 310 | .345 |
+
+The supervised gain over base Muse persisted under all four menu orders. On frozen rules, the ranking of Jev and the selected adapter changed with order. Perplexity led in all four orders on that set. Brier scores average the sum of squared probability errors across the four classes. Lower is better. [Per-rotation results](../decision_bench/results/hiring/menu-order.json)
+
+The separate prospective hiring test used 384 episodes from 96 New York City postings. The selected adapter raised supported final answers from 292 to 351. TypeSafe Jev scored 384. The two extra studies together required 8,340 hosted decisions and $0.154191946 in provider-reported usage. [NYC hiring test, baselines and limitations](nyc-hiring-transfer.md)

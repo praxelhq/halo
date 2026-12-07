@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from data import ACTIONS, project, read_rows, write_rows
 from episodes import cases, execute, export_review
+from nyc_report import request_if_missing
 from rewards import combine, groups
 
 
@@ -52,6 +53,19 @@ def test_review_labels_hidden(tmp_path: Path):
         rows = list(csv.DictReader(stream))
     assert len(rows) == 60
     assert not any(r["preferred_first_action"] or r["evidence_page_or_passage"] for r in rows)
+
+
+def test_a_missing_pay_fact_can_be_irrelevant_to_the_answer():
+    rows = list(cases("nyc"))
+    partial = [r for r in rows if r["mode"] == "partial"]
+    assert len(rows) == 384 and len(partial) == 96 and len({r["agency"] for r in rows}) == 32
+    assert sum(r["partial_decisive"] for r in partial) == 48
+    for r in partial:
+        direct = execute(r, lambda view: {"choice": "no"})
+        assert direct["supported_answer"] == r["partial_decisive"]
+        acquired = execute(r, request_if_missing)
+        assert acquired["supported_answer"]
+        assert acquired["first_correct"] != r["partial_decisive"]
 
 
 def test_rewards_require_every_scored_choice(tmp_path):

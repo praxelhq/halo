@@ -21,10 +21,12 @@ function render() {
   byId("outcome").textContent = played.outcome;
 }
 for (const id of ["vacancy","variant","model"]) byId(id).addEventListener("change", render);
-for (const row of study.results) {
-  const tr = document.createElement("tr");
-  for (const value of row) { const td = document.createElement("td"); td.textContent = value; tr.append(td); }
-  byId("results-body").append(tr);
+for (const [id, rows] of [["results-body", study.results], ["nyc-body", study.nyc]]) {
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    for (const value of row) { const td = document.createElement("td"); td.textContent = value; tr.append(td); }
+    byId(id).append(tr);
+  }
 }
 for (const [id, value] of Object.entries(study.notes)) byId(id).textContent = value;
 render();

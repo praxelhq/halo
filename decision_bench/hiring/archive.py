@@ -45,9 +45,15 @@ def archive(src, dest):
         rel = path.relative_to(src)
         if "clean-checkout" in rel.parts or rel.parts[0].startswith("whitecircle-verdicts"):
             continue
-        if rel.parts[0] not in {"hosted", "praxy-hosted", "confirm-hosted", "metaencoder"} and not rel.parts[
-            0
-        ].endswith(("1701", "1702", "1703")):
+        if rel.parts[0] not in {
+            "hosted",
+            "praxy-hosted",
+            "confirm-hosted",
+            "metaencoder",
+            "nyc",
+            "nyc-hosted",
+            "rotations-hosted",
+        } and not rel.parts[0].endswith(("1701", "1702", "1703")):
             continue
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)

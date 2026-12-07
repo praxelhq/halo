@@ -371,6 +371,28 @@
         "provider_errors": 0,
         "returned": 45
       }
+    },
+    "whitecircle-1701/trained-fixture": {
+      "jev-fixture": {
+        "correct": 33,
+        "expected": 45,
+        "per_class": {
+          "maybe": [
+            1,
+            12
+          ],
+          "reject": [
+            17,
+            18
+          ],
+          "shortlist": [
+            15,
+            15
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 45
+      }
     }
   },
   "hosted": {
@@ -719,6 +741,15 @@
       "returned": 36,
       "supported_answer": 24,
       "unnecessary_questions": 0
+    },
+    "whitecircle-1701/trained": {
+      "answer_correct": 32,
+      "expected": 36,
+      "first_correct": 35,
+      "premature_answer": 0,
+      "returned": 36,
+      "supported_answer": 32,
+      "unnecessary_questions": 0
     }
   },
   "reinforcement": {
@@ -781,6 +812,76 @@
           ],
           "entailment": [
             26,
+            30
+          ],
+          "neutral": [
+            21,
+            30
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 90
+      }
+    },
+    "whitecircle-1701": {
+      "confirm": {
+        "correct": 223,
+        "expected": 320,
+        "per_class": {
+          "inquire": [
+            24,
+            63
+          ],
+          "irrelevant": [
+            28,
+            30
+          ],
+          "no": [
+            86,
+            98
+          ],
+          "yes": [
+            85,
+            129
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 320
+      },
+      "sharc-test": {
+        "correct": 117,
+        "expected": 160,
+        "per_class": {
+          "inquire": [
+            15,
+            40
+          ],
+          "irrelevant": [
+            38,
+            40
+          ],
+          "no": [
+            38,
+            40
+          ],
+          "yes": [
+            26,
+            40
+          ]
+        },
+        "provider_errors": 0,
+        "returned": 160
+      },
+      "wanli90": {
+        "correct": 69,
+        "expected": 90,
+        "per_class": {
+          "contradiction": [
+            21,
+            30
+          ],
+          "entailment": [
+            27,
             30
           ],
           "neutral": [

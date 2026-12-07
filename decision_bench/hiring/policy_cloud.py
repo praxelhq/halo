@@ -35,8 +35,9 @@ def main():
             print(line, end="", flush=True)  # noqa: T201
         for line in job.stderr:
             print(line, end="", file=sys.stderr)  # noqa: T201
-        if job.wait() != 0:
-            raise SystemExit(1)
+        job.wait()
+        if job.returncode != 0:
+            raise SystemExit(job.returncode or 1)
 
 
 if __name__ == "__main__":

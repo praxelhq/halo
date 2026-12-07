@@ -14,6 +14,8 @@ We trained Muse Glimmer with White Circle Halo to answer a stated job-rule quest
 
 On the balanced ShARC test the base scored **113/160** and the released adapter **127/160**. On independently frozen questions from different rules, the scores were **196/320** and **241/320**. On the Praxy posting cases, correct first actions rose from **31/36** to **33/36**. Evidence-supported final answers fell from **30/36** to **27/36**. The screening fixture and WANLI inference check are in the manifest. Each applicant history is fictional. The separate UPSC cases await independent review. [Results and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
 
+On a later test frozen before model evaluation, the selected Muse adapter reached 351/384 evidence-supported answers on 96 NYC vacancies. Base Muse reached 292, native MetaEncoder reached 376 and Jev reached all 384. The adapter missed 33 of 48 cases in which a compatible schedule left pay unresolved. Reordering the action menu in the original ShARC studies preserved the gain over base Muse. [NYC study](nyc-hiring-transfer.md) · [Menu-order results](hiring-study.md#menu-order-sensitivity)
+
 ## Platforms used
 
 Modal ran the Halo training and evaluation jobs. OpenRouter served native decisions from TypeSafe Jev, Gemini, OpenAI and Perplexity. White Circle supplied policy verdicts for the separate matched reward experiment. Hugging Face hosts the adapter, complete supervised dataset and evaluator. ShARC, WANLI, the Jev screening fixture and the original vacancy sources are credited in the manifest.

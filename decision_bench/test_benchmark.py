@@ -15,6 +15,14 @@ def test_training_and_evaluation_have_disjoint_evidence_and_questions():
     assert sorted(Counter(row["gold"] for row in items("transfer")).values()) == [30, 30, 30]
 
 
+def test_confirmation_uses_distinct_balanced_premises():
+    first = list(items("transfer"))
+    second = list(items("confirm"))
+    assert len({r["state"] for r in first + second}) == 390
+    assert len({r["id"] for r in first + second}) == 390
+    assert sorted(Counter(r["gold"] for r in second).values()) == [100, 100, 100]
+
+
 def test_rotation_preserves_option_meaning_and_separates_accuracy_from_stability():
     case = next(items("test"))
     keys = list(case["criteria"])
