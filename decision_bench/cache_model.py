@@ -1,5 +1,7 @@
 """Stage the public base checkpoint on CPU so a GPU never waits for the download."""
 
+from pathlib import Path
+
 import modal
 
 MODEL = "meta-models/Muse-Glimmer-30B"
@@ -13,11 +15,12 @@ image = modal.Image.debian_slim(python_version="3.12").pip_install("huggingface_
 
 @app.function(image=image, volumes={"/mnt/decision": cache}, timeout=1800, cpu=2, memory=4096)
 def stage():
-    from pathlib import Path
-    from huggingface_hub import snapshot_download
+    from huggingface_hub import snapshot_download  # noqa: PLC0415 -- installed in the Modal image
 
     directory = snapshot_download(
-        MODEL, revision=REVISION, cache_dir=CACHE,
+        MODEL,
+        revision=REVISION,
+        cache_dir=CACHE,
         allow_patterns=["*.safetensors", "*.json", "*.jinja", "*.model", "*.txt"],
         max_workers=5,
     )
@@ -29,4 +32,4 @@ def stage():
 
 @app.local_entrypoint()
 def main():
-    print(stage.remote())
+    print(stage.remote())  # noqa: T201
