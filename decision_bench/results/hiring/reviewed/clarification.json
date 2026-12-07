@@ -1,0 +1,282 @@
+{
+  "base": {
+    "multiplier": 8,
+    "dev_original": {
+      "correct": 76,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 47,
+      "known": 66,
+      "unnecessary_employer_queries": 1
+    },
+    "dev_out_of_fold": {
+      "correct": 99,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 12,
+      "known": 66,
+      "unnecessary_employer_queries": 14
+    },
+    "test_original": {
+      "correct": 35,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 24,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 51,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 3,
+      "known": 32,
+      "unnecessary_employer_queries": 7
+    }
+  },
+  "scale": {
+    "multiplier": 64,
+    "dev_original": {
+      "correct": 75,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 49,
+      "known": 66,
+      "unnecessary_employer_queries": 0
+    },
+    "dev_out_of_fold": {
+      "correct": 101,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 17,
+      "known": 66,
+      "unnecessary_employer_queries": 7
+    },
+    "test_original": {
+      "correct": 37,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 22,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 47,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 10,
+      "known": 32,
+      "unnecessary_employer_queries": 2
+    }
+  },
+  "benefit": {
+    "multiplier": 64,
+    "dev_original": {
+      "correct": 83,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 43,
+      "known": 66,
+      "unnecessary_employer_queries": 0
+    },
+    "dev_out_of_fold": {
+      "correct": 120,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 1,
+      "known": 66,
+      "unnecessary_employer_queries": 5
+    },
+    "test_original": {
+      "correct": 37,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 22,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 54,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 3,
+      "known": 32,
+      "unnecessary_employer_queries": 4
+    }
+  },
+  "native": {
+    "multiplier": 8,
+    "dev_original": {
+      "correct": 63,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 63,
+      "known": 66,
+      "unnecessary_employer_queries": 0
+    },
+    "dev_out_of_fold": {
+      "correct": 103,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 7,
+      "known": 66,
+      "unnecessary_employer_queries": 17
+    },
+    "test_original": {
+      "correct": 29,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 31,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 51,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 2,
+      "known": 32,
+      "unnecessary_employer_queries": 8
+    }
+  },
+  "google_gemini-decision-1": {
+    "multiplier": 1,
+    "dev_original": {
+      "correct": 118,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 3,
+      "known": 66,
+      "unnecessary_employer_queries": 4
+    },
+    "dev_out_of_fold": {
+      "correct": 117,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 3,
+      "known": 66,
+      "unnecessary_employer_queries": 5
+    },
+    "test_original": {
+      "correct": 58,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 1,
+      "known": 32,
+      "unnecessary_employer_queries": 1
+    },
+    "test_calibrated": {
+      "correct": 58,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 1,
+      "known": 32,
+      "unnecessary_employer_queries": 1
+    }
+  },
+  "openai_gpt-6-luna-decisions": {
+    "multiplier": 2,
+    "dev_original": {
+      "correct": 108,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 10,
+      "known": 66,
+      "unnecessary_employer_queries": 8
+    },
+    "dev_out_of_fold": {
+      "correct": 110,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 5,
+      "known": 66,
+      "unnecessary_employer_queries": 12
+    },
+    "test_original": {
+      "correct": 48,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 7,
+      "known": 32,
+      "unnecessary_employer_queries": 3
+    },
+    "test_calibrated": {
+      "correct": 52,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 3,
+      "known": 32,
+      "unnecessary_employer_queries": 3
+    }
+  },
+  "perplexity_pplx-decider-v1.3_free": {
+    "multiplier": 1,
+    "dev_original": {
+      "correct": 117,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 3,
+      "known": 66,
+      "unnecessary_employer_queries": 2
+    },
+    "dev_out_of_fold": {
+      "correct": 117,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 3,
+      "known": 66,
+      "unnecessary_employer_queries": 2
+    },
+    "test_original": {
+      "correct": 53,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 5,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 53,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 5,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    }
+  },
+  "typesafe_jev-1.14": {
+    "multiplier": 1,
+    "dev_original": {
+      "correct": 118,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 4,
+      "known": 66,
+      "unnecessary_employer_queries": 3
+    },
+    "dev_out_of_fold": {
+      "correct": 118,
+      "n": 129,
+      "unknown": 63,
+      "unsupported_yes_or_no": 4,
+      "known": 66,
+      "unnecessary_employer_queries": 3
+    },
+    "test_original": {
+      "correct": 55,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 3,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    },
+    "test_calibrated": {
+      "correct": 55,
+      "n": 63,
+      "unknown": 31,
+      "unsupported_yes_or_no": 3,
+      "known": 32,
+      "unnecessary_employer_queries": 0
+    }
+  }
+}

@@ -47,6 +47,20 @@ The primary comparison used single-letter choice keys with the action name in th
 | Perplexity Decider | 53 | 52 | 5 |
 
 OpenAI gained six correct answers when given named keys. The paired 95% interval across the 21 postings was +3.17 to +17.46 percentage points. Gemini led both comparisons. Named keys moved OpenAI ahead of Jev and Perplexity on this split.
+
 ## Follow-up on missing employer terms
 
 Both adapters guessed yes or no in 22 of the 31 official test cases where the source left the term unspecified. To see whether their existing scores can distinguish missing evidence, fit one multiplier for the employer-clarification action, shared across the three fields. Compare multipliers of 1, 2, 4, 8, 16, 32 and 64. Choose the one with the most correct decisions on the 43 development postings, breaking ties toward the smaller multiplier. Keep all other action scores fixed. Report development performance with leave-one-posting-out selection. For the official 21 test postings use the single multiplier fitted on all development postings, report overall accuracy, unsupported verdicts and extra clarification requests for known terms. Apply the same procedure separately to base Muse, the first adapter and the challenger. The official test has already been observed for the original models, so treat this follow-up as exploratory. This procedure leaves model weights unchanged.
+
+| Decision model | Multiplier | Held-out development / 129 | Test before / 63 | Test after / 63 | Unsupported guesses / 31 | Unnecessary employer questions / 32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Base Muse | 8 | 99 | 35 | 51 | 3 | 7 |
+| First adapter | 64 | 101 | 37 | 47 | 10 | 2 |
+| Benefit challenger | 64 | 120 | 37 | 54 | 3 | 4 |
+| Native MetaEncoder | 8 | 103 | 29 | 51 | 2 | 8 |
+| TypeSafe Jev | 1 | 118 | 55 | 55 | 3 | 0 |
+| Gemini Decision | 1 | 117 | 58 | 58 | 1 | 1 |
+| OpenAI Decisions | 2 | 110 | 48 | 52 | 3 | 3 |
+| Perplexity Decider | 1 | 117 | 53 | 53 | 5 | 0 |
+
+Competitors received the same development-only fitting procedure using the primary letter-key runs. The challenger reduced unsupported yes/no answers from 22 to three on unspecified terms. It also asked four unnecessary employer questions on the 32 known terms, up from zero. The improvement over calibrated base Muse was three questions. Any claim of generalization needs fresh postings with the multiplier fixed before the evaluation. [Full counts](../decision_bench/results/hiring/reviewed/clarification.json) · [Reproduction code](../decision_bench/hiring/clarification.py)
