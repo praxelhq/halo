@@ -20,6 +20,8 @@ Modal ran Halo training and evaluation. OpenRouter served Jev, Gemini, OpenAI an
 
 Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. To serve the challenger’s employer-clarification policy locally, run `python decision_bench/hiring/serve.py --profile posting-clarification`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json) · [HTTP request example](hiring-study.md#run-the-hiring-decisions-endpoint-locally)
 
+With the study files staged, an anonymous download of the public base model and four evaluations took 269 seconds. The original and trained checkouts returned 113 and 127 correct twice each. Training again from scratch scored 126/160 in a fresh run. Anonymous downloading of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/cold-model-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
+
 ## Acknowledgment
 
 - Rules read and accepted by: @praxelhq, 2026-12-08

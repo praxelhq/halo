@@ -58,7 +58,7 @@ run:
   config: "decision_bench/hiring/glimmer-hiring.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: null     # Private draft awaits an end-to-end measurement from an empty Hub cache.
+  minutes: 5        # B200, initially empty public base cache, private study files staged.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
