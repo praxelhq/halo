@@ -9,9 +9,10 @@ from pathlib import Path
 from data import read_rows
 from hosted import choice_question
 from play import run
+from vacancy_eval import VacancyReview
 
 
-def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None, *, named=False, rotate=False):
+def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None, *, named=False, rotate=False, review=None):
     # The wrapper comes from the pinned public Meta model revision. Load only its local copy.
     sys.path.insert(0, str(checkpoint))
     encoder = importlib.import_module("modeling_metaencoder").MetaEncoder.from_pretrained(
@@ -35,7 +36,7 @@ def evaluate(checkpoint, data, out, episodes_only=None, suite_only=None, *, name
         evaluate_rotations([data / (suite_only + ".jsonl")], choose, out / "rotations.jsonl")
         return
     if episodes_only:
-        run(episodes_only, choose, out / "episodes.jsonl")
+        run(episodes_only, choose, out / "episodes.jsonl", review)
         return
     if suite_only is None:
         run("praxy", choose, out / "episodes.jsonl")
@@ -55,11 +56,14 @@ if __name__ == "__main__":
     for field in ["checkpoint", "data", "output"]:
         p.add_argument(field, type=Path)
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--episodes-only", choices=["nyc"])
+    mode.add_argument("--episodes-only", choices=["nyc", "notices"])
+    p.add_argument("--review-labels", type=Path)
     mode.add_argument("--suite-only", choices=["reviewed", "federal", "worksite"])
     p.add_argument("--named", action="store_true")
     p.add_argument("--rotate", action="store_true")
     args = p.parse_args()
+    if (args.episodes_only == "notices") != bool(args.review_labels):
+        p.error("Supply --review-labels for notices only")
     evaluate(
         args.checkpoint,
         args.data,
@@ -68,4 +72,5 @@ if __name__ == "__main__":
         args.suite_only,
         named=args.named,
         rotate=args.rotate,
+        review=VacancyReview(args.review_labels) if args.review_labels else None,
     )

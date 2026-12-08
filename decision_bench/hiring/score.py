@@ -59,8 +59,15 @@ if __name__ == "__main__":
     p.add_argument("predictions", type=Path)
     p.add_argument("datasets", type=Path, nargs="*")
     p.add_argument("--episodes", choices=["praxy", "notices"])
+    p.add_argument("--review-labels", type=Path)
     a = p.parse_args()
-    if a.episodes:
+    if (a.episodes == "notices") != bool(a.review_labels):
+        p.error("Supply --review-labels for notices only")
+    if a.episodes == "notices":
+        from vacancy_eval import VacancyReview
+
+        summary = VacancyReview(a.review_labels).score(a.predictions)
+    elif a.episodes:
         from episodes import cases
 
         summary = interactive(a.predictions, [r["id"] for r in cases(a.episodes)])

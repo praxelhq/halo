@@ -8,18 +8,30 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from data import ordered, read_rows
-from episodes import cases, execute
+from episodes import cases, execute, trace
 from hosted import MODELS, one
+from vacancy_eval import VacancyReview
 
 
-def run(source, predict, destination):
+def run(source, predict, destination, review=None):
+    if (source == "notices") != (review is not None):
+        raise ValueError("The vacancy study requires its frozen independent review")
     rows = list(cases(source))
-    done = {r["id"] for r in read_rows(destination) if not r.get("error")} if destination.is_file() else set()
+    done = set()
+    if destination.is_file():
+        done = (
+            set(review.receipts(destination)[0])
+            if review is not None
+            else {r["id"] for r in read_rows(destination) if not r.get("error")}
+        )
     with destination.open("a", buffering=1) as stream:
         for case in rows:
-            if case["id"] in done:
+            if case["id"] in done or (review is not None and case["id"] not in review.labels):
                 continue
-            result = execute(case, predict)
+            if review is None:
+                result = execute(case, predict)
+            else:
+                result = {**trace(case, predict), "review_sha256": review.sha256}
             if any("error" in turn for turn in result["turns"]):
                 result["error"] = True
             stream.write(json.dumps(result) + "\n")
@@ -27,7 +39,7 @@ def run(source, predict, destination):
                 raise RuntimeError("Provider failure; previous successful episodes are resumable.")
 
 
-def batch(source, out, model=None, adapter=None):
+def batch(source, out, model=None, adapter=None, review=None):
     out.mkdir(parents=True, exist_ok=True)
     if model:
         from decide import GlimmerChoices  # noqa: PLC0415 -- loaded only inside the GPU image
@@ -38,7 +50,7 @@ def batch(source, out, model=None, adapter=None):
             keys = ordered(row, 0)
             return chooser.decide(row["state"], row["question"], {k: row["criteria"][k] for k in keys})
 
-        run(source, predict, out / ("trained.jsonl" if adapter else "base.jsonl"))
+        run(source, predict, out / ("trained.jsonl" if adapter else "base.jsonl"), review)
         return
     key = os.environ["OPENROUTER_API_KEY"]
     req = urllib.request.Request("https://openrouter.ai/api/v1/key", headers={"Authorization": "Bearer " + key})
@@ -48,7 +60,12 @@ def batch(source, out, model=None, adapter=None):
         raise SystemExit("Use the funded capped benchmark key")
 
     def hosted_model(name):
-        run(source, lambda row: one(key, name, row, 0), out / (name.replace("/", "_").replace(":", "_") + ".jsonl"))
+        run(
+            source,
+            lambda row: one(key, name, row, 0),
+            out / (name.replace("/", "_").replace(":", "_") + ".jsonl"),
+            review,
+        )
 
     with ThreadPoolExecutor(max_workers=len(MODELS)) as pool:
         list(pool.map(hosted_model, MODELS))
@@ -60,5 +77,14 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--checkpoint")
     p.add_argument("--adapter")
+    p.add_argument("--review-labels", type=Path)
     args = p.parse_args()
-    batch(args.source, args.output, args.checkpoint, args.adapter)
+    if (args.source == "notices") != bool(args.review_labels):
+        p.error("Supply --review-labels for notices only")
+    batch(
+        args.source,
+        args.output,
+        args.checkpoint,
+        args.adapter,
+        VacancyReview(args.review_labels) if args.review_labels else None,
+    )

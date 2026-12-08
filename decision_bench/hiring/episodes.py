@@ -99,7 +99,7 @@ def cases(source="notices"):
             }
 
 
-def execute(case, choose, max_steps=3):
+def trace(case, choose, max_steps=3):
     state = case["state"]
     available = dict(case["criteria"])
     turns = []
@@ -116,12 +116,15 @@ def execute(case, choose, max_steps=3):
         turn["request"] = available.pop(action)
         turn["observation"] = case["responses"][action]
         state += "\n" + turn["request"] + "\n" + turn["observation"]
+    return {"id": case["id"], "group": case["group"], "source": case["source"], "turns": turns}
+
+
+def execute(case, choose, max_steps=3):
+    result = trace(case, choose, max_steps)
+    turns = result["turns"]
     first, last = turns[0].get("choice"), turns[-1].get("choice")
     return {
-        "id": case["id"],
-        "group": case["group"],
-        "source": case["source"],
-        "turns": turns,
+        **result,
         "first_correct": first == case["gold"],
         "answer_correct": last == case["terminal"],
         "supported_answer": last == case["terminal"]

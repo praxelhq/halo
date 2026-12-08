@@ -7,6 +7,7 @@ from pathlib import Path
 from data import read_rows, write_rows
 
 PUBLIC = {
+    "review_sha256",
     "id",
     "group",
     "suite",
