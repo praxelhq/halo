@@ -103,6 +103,7 @@ def build(runs, summary, curriculum, dest, nyc_summary):
     reviewed = json.loads((result_dir / "reviewed/summary.json").read_text())
     selected = reviewed["scale"]["test"]
     calibrated = json.loads((result_dir / "reviewed/clarification.json").read_text())["benefit"]["test_calibrated"]
+    federal = json.loads((result_dir / "federal/summary.json").read_text())
     note = {
         "reviewed-note": f"The adapter answered {selected['correct']}/63 questions correctly, compared with "
         f"{reviewed['base']['test']['correct']} for base Muse, {reviewed['typesafe_jev-1.14']['test']['correct']} for "
@@ -110,7 +111,11 @@ def build(runs, summary, curriculum, dest, nyc_summary):
         f"{selected['unsupported_verdicts']} of the {selected['missing']} unspecified terms, the adapter gave an "
         "unsupported yes or no. In a follow-up on the same test, the challenger with a threshold fitted on separate "
         f"development postings scored {calibrated['correct']}/63 and made {calibrated['unsupported_yes_or_no']} "
-        f"unsupported guesses. It asked {calibrated['unnecessary_employer_queries']} unnecessary employer questions.",
+        f"unsupported guesses. It asked {calibrated['unnecessary_employer_queries']} unnecessary employer questions. "
+        "On a fresh test using federal job announcements, the same challenger both answered the visible term and "
+        f"asked for the withheld term on {federal['benefit']['calibrated']['complete_pairs']}/48 postings. "
+        f"Jev got both actions right on {federal['typesafe_jev-1.14']['calibrated']['complete_pairs']}/48. "
+        f"A rule written for the three standardized fields also got {federal['field-rule']['original']['complete_pairs']}/48.",
         "result-note": "Counts of correct decisions. All models receive the same case and action menu."
         " The displayed Meta adapter uses seed 1701.",
         "tradeoff": f"The adapter answered {t[1]}/160 rule questions correctly. Its supported answers on "

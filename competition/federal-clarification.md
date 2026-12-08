@@ -10,11 +10,21 @@ The primary outcome is the number of postings for which the model both answers t
 
 Build the fixed cases using `python decision_bench/hiring/federal.py /tmp/federal.jsonl`. Their SHA-256 is `31ee5af4a40606dbdb07a3379338ff762656336dc06f446e56de9b4730e145aa`. Each case links to its source announcement. [Frozen fields](../decision_bench/hiring/federal-postings.tsv) · [Calibration study](reviewed-postings.md)
 
-| Hosted comparator with frozen calibration | Both actions correct / 48 | Correct / 96 | Guesses after removal / 48 | Unnecessary requests / 48 |
+| Model with frozen calibration | Both actions correct / 48 | Correct / 96 | Guesses after removal / 48 | Unnecessary requests / 48 |
 |---|---:|---:|---:|---:|
+| Base Muse | 38 | 86 | 5 | 5 |
+| Selected supervised Muse | 42 | 90 | 6 | 0 |
+| Benefit-curriculum Muse | 48 | 96 | 0 | 0 |
+| Native MetaEncoder | 23 | 69 | 21 | 6 |
 | TypeSafe Jev | 42 | 90 | 6 | 0 |
 | Gemini Decision | 33 | 81 | 15 | 0 |
 | OpenAI Decisions | 33 | 81 | 13 | 2 |
 | Perplexity Decider | 35 | 83 | 13 | 0 |
 
-All 384 hosted calls returned. These are comparator results. Muse and native MetaEncoder results are pending. [Results with and without calibration](../decision_bench/results/hiring/federal/summary.json)
+All eight models returned all 96 decisions. Before calibration, the challenger got 29 pairs right. It answered every visible question correctly and guessed on 19 of the withheld terms. The employer-question multiplier fitted on a different source corrected those 19 guesses, with no unnecessary clarification requests on visible terms. Jev's six missed pairs were all guesses on withheld terms. [Results with and without calibration](../decision_bench/results/hiring/federal/summary.json)
+
+As a diagnostic after the model runs, we wrote a rule that reads only the question and the visible field names and values. It also answered all 48 pairs correctly. These excerpts have standardized labels and three question types. The independently reviewed job descriptions remain the more difficult comparison for understanding free text. [Field-rule implementation](../decision_bench/hiring/federal_report.py) · [Free-text comparison](reviewed-postings.md)
+
+## Follow-up on choice order
+
+After observing the original comparison, freeze this follow-up before the extra model calls. Rotate the four choices by one, two and three positions for each pair, preserving the words, the original questions, the weights and all eight clarification multipliers. Combine these calls with the original order. For each system report its complete pairs at each rotation and the number of postings it answers correctly in both views under all four orders. Each posting still counts once in the latter measure. Missing responses count as failures. Use these results to describe sensitivity to presentation order.

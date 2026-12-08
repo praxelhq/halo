@@ -10,6 +10,8 @@ We trained Meta Muse Glimmer with Halo to answer a question about a stated job r
 
 On one B200 with identical menus, the selected adapter raised balanced ShARC accuracy from **113/160 to 127/160** and frozen-rule accuracy from **196/320 to 241/320**. On NYC job terms, supported answers rose from **292/384 to 351/384**. On the Praxy cases they fell from **30/36 to 27/36**. On externally reviewed posting terms, the adapter scored **37/63**, compared with **35/63** for base Muse. The hosted decision APIs were stronger on that test. A separate training experiment improved simulated hiring workflows while exposing the same difficulty with unspecified employer terms. [Benchmark methods](hiring-study.md) · [External labels](reviewed-postings.md) · [Follow-up experiment](benefit-followup.md)
 
+On 48 fresh federal postings, the challenger with its previously fitted clarification threshold answered all 48 visible job terms and asked the employer about all 48 withheld terms. Jev got both actions right on 42 postings. A rule written for the three structured fields also got all 48 pairs right. On the separately reviewed free-text questions, the calibrated challenger scored 54/63, Jev 55/63 and Gemini 58/63. [Frozen federal test](federal-clarification.md) · [Free-text results](reviewed-postings.md)
+
 ## Platforms used
 
 Modal ran Halo training and evaluation. OpenRouter served Jev, Gemini, OpenAI and Perplexity. White Circle scored proposed actions for the policy-reward experiment. Hugging Face hosts the adapters, training inputs, evaluator and write-up. The manifest credits the datasets and employer sources.

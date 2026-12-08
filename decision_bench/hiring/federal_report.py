@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from data import read_rows
@@ -18,6 +19,30 @@ MULTIPLIERS = {
     "openai_gpt-6-luna-decisions": 2,
     "perplexity_pplx-decider-v1.3_free": 1,
 }
+
+
+def field_rule(state, question):
+    """Read the three published USAJOBS field formats using only the model-visible inputs."""
+    if "full-time" in question:
+        field, target = "Work schedule", "Full-time"
+    elif "occasional travel" in question:
+        field, target = "Travel requirement", "Occasional travel"
+    elif "starting annual salary" in question:
+        field, target = "Starting salary", None
+    else:
+        raise ValueError("Unrecognized federal benchmark question")
+    value = dict(line.split(": ", 1) for line in state.splitlines() if ": " in line).get(field)
+    if value is None:
+        return "employer"
+    if target is None:
+        match = re.fullmatch(r"\$([\d,]+\.\d{2}) per year", value)
+        threshold = re.search(r"\$([\d,]+)", question)
+        if match is None or threshold is None:
+            raise ValueError("Unrecognized annual salary format")
+        affirmative = float(match[1].replace(",", "")) >= float(threshold[1].replace(",", ""))
+    else:
+        affirmative = value == target
+    return "yes" if affirmative else "no"
 
 
 def measure(cases, predictions, multiplier):
@@ -64,6 +89,12 @@ def report(cases, root):
             "original": measure(cases, preds, 1),
             "calibrated": measure(cases, preds, multiplier),
         }
+    rules = {r["id"]: {"choice": field_rule(r["state"], r["question"])} for r in cases}
+    results["field-rule"] = {
+        "status": "complete",
+        "design": "post-hoc structured baseline",
+        "original": measure(cases, rules, 1),
+    }
     return results
 
 

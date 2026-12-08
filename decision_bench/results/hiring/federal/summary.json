@@ -1,15 +1,91 @@
 {
   "base": {
-    "status": "pending"
+    "status": "complete",
+    "multiplier": 8,
+    "original": {
+      "complete_pairs": 23,
+      "postings": 48,
+      "correct": 71,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 25,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 38,
+      "postings": 48,
+      "correct": 86,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 5,
+      "unnecessary_on_visible": 5
+    }
   },
   "scale": {
-    "status": "pending"
+    "status": "complete",
+    "multiplier": 64,
+    "original": {
+      "complete_pairs": 28,
+      "postings": 48,
+      "correct": 76,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 20,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 42,
+      "postings": 48,
+      "correct": 90,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 6,
+      "unnecessary_on_visible": 0
+    }
   },
   "benefit": {
-    "status": "pending"
+    "status": "complete",
+    "multiplier": 64,
+    "original": {
+      "complete_pairs": 29,
+      "postings": 48,
+      "correct": 77,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 19,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 48,
+      "postings": 48,
+      "correct": 96,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 0,
+      "unnecessary_on_visible": 0
+    }
   },
   "native": {
-    "status": "pending"
+    "status": "complete",
+    "multiplier": 8,
+    "original": {
+      "complete_pairs": 0,
+      "postings": 48,
+      "correct": 48,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 48,
+      "unnecessary_on_visible": 0
+    },
+    "calibrated": {
+      "complete_pairs": 23,
+      "postings": 48,
+      "correct": 69,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 21,
+      "unnecessary_on_visible": 6
+    }
   },
   "typesafe_jev-1.14": {
     "status": "complete",
@@ -96,6 +172,19 @@
       "expected": 96,
       "returned": 96,
       "unsupported_when_withheld": 13,
+      "unnecessary_on_visible": 0
+    }
+  },
+  "field-rule": {
+    "status": "complete",
+    "design": "post-hoc structured baseline",
+    "original": {
+      "complete_pairs": 48,
+      "postings": 48,
+      "correct": 96,
+      "expected": 96,
+      "returned": 96,
+      "unsupported_when_withheld": 0,
       "unnecessary_on_visible": 0
     }
   }

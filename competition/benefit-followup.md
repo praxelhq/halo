@@ -52,4 +52,6 @@ On the official test of externally reviewed job terms, each adapter gave 22 unsu
 
 Train the designated challenger with `python decision_bench/hiring/retrain.py benefit /tmp/halo-benefit --seed 1701` in the Halo Blackwell image. Use `benefit-control` instead of `benefit` for the position-matched control. Both commands verify training and development files against published checksums before starting Halo.
 
+For the team's Modal runner, use the same client and builder as the training runs. For example, `MODAL_IMAGE_BUILDER_VERSION=2025.06 uvx --from modal==1.7.0 modal run -m decision_bench.hiring.remote::benefit --seed 1701 --control-order` runs the control against the prepared data and model volume. The older Modal 1.2.6 client introduced a dependency conflict on startup when loading the trainer.
+
 The challenger weights have SHA-256 `1655f03ec99b3b3182a4f1f5e0db44fc75fd9f8fd21488d0cca8f3f41e46caff`. Its weights and configuration are stored together under `variants/benefit-1701`. Pass the downloaded folder to `decision_bench/hiring/ask.py --adapter`. [Pinned comparison adapter](https://huggingface.co/praxelhq/halo-muse-hiring-decisions/tree/0d60a2f5ba3f9ceb4c916fbd54aa46c35a93553e/variants/benefit-1701) · [Pinned training inputs](https://huggingface.co/datasets/praxelhq/halo-hiring-evidence-data/tree/edb69ea8b88cb57fb310a65f5264e9b751e87fc2)
