@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -33,7 +34,11 @@ def main():
     evaluation = ["benefit/benefit-dev.jsonl", "sharc-dev.jsonl"] if benefit else ["sharc-dev.jsonl", "sharc-test.jsonl"]
 
     def fetch(file):
-        return Path(hf_hub_download(DATA, file, revision=revision, repo_type="dataset", local_dir=data))
+        cached = hf_hub_download(DATA, file, revision=revision, repo_type="dataset")
+        destination = data / file
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(cached, destination)
+        return destination
 
     checks = json.loads(fetch("checksums.json").read_text())
     if benefit:
