@@ -12,14 +12,27 @@ hiring_image = image.add_local_dir(prepared, "/halo-data/hiring", ignore=["**/.*
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
-def workplace():
+def workplace(seed: int = 1701, score_worksite: bool = False):
+    if seed not in {1701, 1702, 1703}:
+        raise ValueError("Use one of the registered workplace seeds")
     data = Path("/halo-data/hiring")
-    out = Path(MOUNT) / "experiments/hiring-workplace-v1-1701"
+    out = Path(MOUNT) / f"experiments/hiring-workplace-v1-{seed}"
+    suites = [data / "sharc-test.jsonl", data / "benefit/benefit-dev.jsonl"]
+    if score_worksite:
+        suites.append(data / "worksite.jsonl")
     try:
-        subprocess.run([
-            sys.executable, "/halo-entry/decision_bench/hiring/study.py", "train", str(out),
-            str(data / "workplace-v1"), "1701", str(data / "sharc-test.jsonl"), str(data / "benefit/benefit-dev.jsonl"),
-        ], check=True)
+        subprocess.run(
+            [
+                sys.executable,
+                "/halo-entry/decision_bench/hiring/study.py",
+                "train",
+                str(out),
+                str(data / "workplace-v1"),
+                str(seed),
+                *map(str, suites),
+            ],
+            check=True,
+        )
     finally:
         volume.commit()
 
