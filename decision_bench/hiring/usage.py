@@ -18,6 +18,7 @@ SUITES = (
     "reviewed-named-hosted",
     "federal-hosted",
     "federal-order-hosted",
+    "worksite-hosted",
 )
 
 

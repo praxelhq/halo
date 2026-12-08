@@ -22,16 +22,21 @@ BENEFIT_CHECKSUMS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("curriculum", choices=["sharc", "mixed", "scale", "benefit", "benefit-control"])
+    parser.add_argument("curriculum", choices=["sharc", "mixed", "scale", "benefit", "benefit-control", "workplace"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--seed", type=int, default=1701)
     args = parser.parse_args()
     output = args.output.resolve()
     data = output / "data"
     train = "sft.jsonl" if args.curriculum == "sharc" else args.curriculum + "/sft.jsonl"
-    benefit = args.curriculum in {"benefit", "benefit-control"}
+    benefit = args.curriculum in {"benefit", "benefit-control", "workplace"}
     revision = BENEFIT_REV if benefit else REV
-    evaluation = ["benefit/benefit-dev.jsonl", "sharc-dev.jsonl"] if benefit else ["sharc-dev.jsonl", "sharc-test.jsonl"]
+    evaluation = (
+        ["benefit/benefit-dev.jsonl", "sharc-dev.jsonl"] if benefit else ["sharc-dev.jsonl", "sharc-test.jsonl"]
+    )
+    if args.curriculum == "workplace":
+        train = "benefit/sft.jsonl"
+        evaluation = ["sharc-test.jsonl", "benefit/benefit-dev.jsonl"]
 
     def fetch(file):
         cached = hf_hub_download(DATA, file, revision=revision, repo_type="dataset")
@@ -46,6 +51,19 @@ def main():
     for file in [train, *evaluation]:
         if hashlib.sha256(fetch(file).read_bytes()).hexdigest() != checks[file]:
             raise ValueError(f"Checksum failed for {file}")
+    training_dir = (data / train).parent
+    if args.curriculum == "workplace":
+        from reviewed import build as build_reviewed  # noqa: PLC0415
+        from workplace import build as build_workplace  # noqa: PLC0415
+
+        reviewed = data / "reviewed.jsonl"
+        build_reviewed(data / "upstream", reviewed)
+        training_dir = data / "workplace-v1"
+        build_workplace(data / train, reviewed, training_dir)
+        if hashlib.sha256((training_dir / "sft.jsonl").read_bytes()).hexdigest() != (
+            "4066160d7b6f37d4838b4bbdc5012ba1c9e7f21121d888269dc14f038d12b442"
+        ):
+            raise ValueError("Rebuilt workplace training data does not match the registered run")
     script = Path(__file__).with_name("study.py")
     subprocess.run(
         [
@@ -53,7 +71,7 @@ def main():
             str(script),
             "train",
             str(output),
-            str((data / train).parent),
+            str(training_dir),
             str(args.seed),
             *(str(data / file) for file in evaluation),
         ],

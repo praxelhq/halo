@@ -1,0 +1,547 @@
+{
+  "postings_by_employer": {
+    "ashby": 1,
+    "buffer": 1,
+    "cohere": 2,
+    "deepgram": 1,
+    "elevenlabs": 4,
+    "harvey": 3,
+    "instructure": 3,
+    "linear": 3,
+    "notion": 1,
+    "perplexity": 2,
+    "posthog": 2,
+    "railway": 1,
+    "ramp": 5,
+    "vanta": 3,
+    "wealthsimple": 1,
+    "zapier": 2
+  },
+  "models": {
+    "base": {
+      "raw": {
+        "complete_pairs": 4,
+        "postings": 35,
+        "correct": 36,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 29,
+        "unnecessary_on_visible": 1
+      },
+      "operating_multiplier": 8,
+      "operating": {
+        "complete_pairs": 18,
+        "postings": 35,
+        "correct": 53,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 3,
+        "unnecessary_on_visible": 14
+      },
+      "pairs_by_employer": {
+        "ashby": 0,
+        "buffer": 0,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 3,
+        "harvey": 2,
+        "instructure": 1,
+        "linear": 2,
+        "notion": 1,
+        "perplexity": 1,
+        "posthog": 1,
+        "railway": 0,
+        "ramp": 3,
+        "vanta": 1,
+        "wealthsimple": 0,
+        "zapier": 0
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": 34.29,
+        "bootstrap_95_pp": [
+          22.58,
+          46.67
+        ],
+        "employers": 16
+      }
+    },
+    "scale": {
+      "raw": {
+        "complete_pairs": 18,
+        "postings": 35,
+        "correct": 52,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 14,
+        "unnecessary_on_visible": 0
+      },
+      "operating_multiplier": 64,
+      "operating": {
+        "complete_pairs": 26,
+        "postings": 35,
+        "correct": 61,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 3,
+        "unnecessary_on_visible": 3
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 0,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 2,
+        "instructure": 1,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 1,
+        "posthog": 1,
+        "railway": 1,
+        "ramp": 3,
+        "vanta": 2,
+        "wealthsimple": 1,
+        "zapier": 2
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": 11.43,
+        "bootstrap_95_pp": [
+          -3.85,
+          26.19
+        ],
+        "employers": 16
+      }
+    },
+    "benefit": {
+      "raw": {
+        "complete_pairs": 20,
+        "postings": 35,
+        "correct": 54,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 14,
+        "unnecessary_on_visible": 0
+      },
+      "operating_multiplier": 64,
+      "operating": {
+        "complete_pairs": 22,
+        "postings": 35,
+        "correct": 57,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 12
+      },
+      "pairs_by_employer": {
+        "ashby": 0,
+        "buffer": 0,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 1,
+        "instructure": 1,
+        "linear": 3,
+        "notion": 0,
+        "perplexity": 1,
+        "posthog": 1,
+        "railway": 1,
+        "ramp": 3,
+        "vanta": 2,
+        "wealthsimple": 1,
+        "zapier": 1
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": 22.86,
+        "bootstrap_95_pp": [
+          7.14,
+          39.58
+        ],
+        "employers": 16
+      }
+    },
+    "native": {
+      "raw": {
+        "complete_pairs": 0,
+        "postings": 35,
+        "correct": 26,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 35,
+        "unnecessary_on_visible": 0
+      },
+      "operating_multiplier": 8,
+      "operating": {
+        "complete_pairs": 16,
+        "postings": 35,
+        "correct": 48,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 5,
+        "unnecessary_on_visible": 14
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 1,
+        "cohere": 1,
+        "deepgram": 1,
+        "elevenlabs": 2,
+        "harvey": 0,
+        "instructure": 1,
+        "linear": 3,
+        "notion": 0,
+        "perplexity": 1,
+        "posthog": 0,
+        "railway": 0,
+        "ramp": 3,
+        "vanta": 1,
+        "wealthsimple": 0,
+        "zapier": 1
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": 40.0,
+        "bootstrap_95_pp": [
+          20.69,
+          58.33
+        ],
+        "employers": 16
+      }
+    },
+    "typesafe_jev-1.14": {
+      "raw": {
+        "complete_pairs": 34,
+        "postings": 35,
+        "correct": 69,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 1
+      },
+      "operating_multiplier": 1,
+      "operating": {
+        "complete_pairs": 34,
+        "postings": 35,
+        "correct": 69,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 1
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 1,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 3,
+        "instructure": 3,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 2,
+        "posthog": 2,
+        "railway": 1,
+        "ramp": 5,
+        "vanta": 3,
+        "wealthsimple": 1,
+        "zapier": 1
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": -11.43,
+        "bootstrap_95_pp": [
+          -23.53,
+          -2.63
+        ],
+        "employers": 16
+      }
+    },
+    "google_gemini-decision-1": {
+      "raw": {
+        "complete_pairs": 32,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 3,
+        "unnecessary_on_visible": 0
+      },
+      "operating_multiplier": 1,
+      "operating": {
+        "complete_pairs": 32,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 3,
+        "unnecessary_on_visible": 0
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 1,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 3,
+        "instructure": 2,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 2,
+        "posthog": 2,
+        "railway": 1,
+        "ramp": 4,
+        "vanta": 2,
+        "wealthsimple": 1,
+        "zapier": 2
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": -5.71,
+        "bootstrap_95_pp": [
+          -21.43,
+          6.98
+        ],
+        "employers": 16
+      }
+    },
+    "openai_gpt-6-luna-decisions": {
+      "raw": {
+        "complete_pairs": 23,
+        "postings": 35,
+        "correct": 53,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 10,
+        "unnecessary_on_visible": 4
+      },
+      "operating_multiplier": 2,
+      "operating": {
+        "complete_pairs": 24,
+        "postings": 35,
+        "correct": 55,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 4,
+        "unnecessary_on_visible": 11
+      },
+      "pairs_by_employer": {
+        "ashby": 0,
+        "buffer": 1,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 3,
+        "harvey": 3,
+        "instructure": 2,
+        "linear": 2,
+        "notion": 0,
+        "perplexity": 1,
+        "posthog": 0,
+        "railway": 1,
+        "ramp": 5,
+        "vanta": 2,
+        "wealthsimple": 1,
+        "zapier": 0
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": 17.14,
+        "bootstrap_95_pp": [
+          3.12,
+          32.14
+        ],
+        "employers": 16
+      }
+    },
+    "perplexity_pplx-decider-v1.3_free": {
+      "raw": {
+        "complete_pairs": 32,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 1,
+        "unnecessary_on_visible": 0
+      },
+      "operating_multiplier": 1,
+      "operating": {
+        "complete_pairs": 32,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 1,
+        "unnecessary_on_visible": 0
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 1,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 3,
+        "instructure": 1,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 1,
+        "posthog": 2,
+        "railway": 1,
+        "ramp": 5,
+        "vanta": 3,
+        "wealthsimple": 1,
+        "zapier": 2
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": -5.71,
+        "bootstrap_95_pp": [
+          -22.58,
+          10.26
+        ],
+        "employers": 16
+      }
+    },
+    "workplace": {
+      "raw": {
+        "complete_pairs": 30,
+        "postings": 35,
+        "correct": 65,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 5
+      },
+      "operating_multiplier": 1,
+      "operating": {
+        "complete_pairs": 30,
+        "postings": 35,
+        "correct": 65,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 5
+      },
+      "sensitivity_64": {
+        "complete_pairs": 17,
+        "postings": 35,
+        "correct": 52,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 18
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 0,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 3,
+        "instructure": 3,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 1,
+        "posthog": 1,
+        "railway": 1,
+        "ramp": 5,
+        "vanta": 2,
+        "wealthsimple": 1,
+        "zapier": 1
+      }
+    },
+    "text-rule": {
+      "raw": {
+        "complete_pairs": 33,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 2,
+        "unnecessary_on_visible": 1
+      },
+      "operating_multiplier": 1,
+      "operating": {
+        "complete_pairs": 33,
+        "postings": 35,
+        "correct": 67,
+        "expected": 70,
+        "returned": 70,
+        "unsupported_when_withheld": 2,
+        "unnecessary_on_visible": 1
+      },
+      "pairs_by_employer": {
+        "ashby": 1,
+        "buffer": 1,
+        "cohere": 2,
+        "deepgram": 1,
+        "elevenlabs": 4,
+        "harvey": 3,
+        "instructure": 2,
+        "linear": 3,
+        "notion": 1,
+        "perplexity": 2,
+        "posthog": 2,
+        "railway": 1,
+        "ramp": 4,
+        "vanta": 3,
+        "wealthsimple": 1,
+        "zapier": 2
+      },
+      "workplace_minus_comparator": {
+        "difference_pp": -8.57,
+        "bootstrap_95_pp": [
+          -25.0,
+          5.0
+        ],
+        "employers": 16
+      }
+    }
+  },
+  "regressions": {
+    "sharc-test": {
+      "base": {
+        "raw_correct": 113,
+        "cases": 160
+      },
+      "workplace": {
+        "raw_correct": 126,
+        "cases": 160
+      }
+    },
+    "benefit-dev": {
+      "base": {
+        "raw_correct": 94,
+        "cases": 128
+      },
+      "workplace": {
+        "raw_correct": 123,
+        "cases": 128
+      }
+    },
+    "federal": {
+      "base": {
+        "raw_correct": 71,
+        "cases": 96,
+        "multiplier": 8,
+        "adjusted_correct": 86
+      },
+      "workplace": {
+        "raw_correct": 95,
+        "cases": 96,
+        "multiplier": 64,
+        "adjusted_correct": 89
+      }
+    },
+    "reviewed": {
+      "base": {
+        "raw_correct": 35,
+        "cases": 63,
+        "multiplier": 8,
+        "adjusted_correct": 51,
+        "raw_work_location_correct": 10,
+        "work_location_cases": 21
+      },
+      "workplace": {
+        "raw_correct": 58,
+        "cases": 63,
+        "multiplier": 64,
+        "adjusted_correct": 49,
+        "raw_work_location_correct": 18,
+        "work_location_cases": 21
+      }
+    }
+  }
+}

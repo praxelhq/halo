@@ -35,22 +35,26 @@
     "federal-order-hosted": {
       "calls": 1152,
       "usd": "0.016256448"
+    },
+    "worksite-hosted": {
+      "calls": 280,
+      "usd": "0.003838562"
     }
   },
-  "calls": 13748,
-  "usd": "0.280727600",
+  "calls": 14028,
+  "usd": "0.284566162",
   "served_versions": {
     "google/gemini-decision-1": {
-      "google/gemini-decision-1-20261111": 3433
+      "google/gemini-decision-1-20261111": 3503
     },
     "openai/gpt-6-luna-decisions": {
-      "openai/gpt-6-luna-decisions-20261006": 3482
+      "openai/gpt-6-luna-decisions-20261006": 3552
     },
     "perplexity/pplx-decider-v1.3:free": {
-      "perplexity/pplx-decider-v1.3-20261112": 3416
+      "perplexity/pplx-decider-v1.3-20261112": 3486
     },
     "typesafe/jev-1.14": {
-      "typesafe/jev-1.14-20261014": 3417
+      "typesafe/jev-1.14-20261014": 3487
     }
   }
 }

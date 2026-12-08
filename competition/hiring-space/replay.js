@@ -30,3 +30,28 @@ for (const [id, rows] of [["results-body", study.results], ["nyc-body", study.ny
 }
 for (const [id, value] of Object.entries(study.notes)) byId(id).textContent = value;
 render();
+
+const workActions = {
+  yes: "Remote work allowed",
+  no: "Office attendance required",
+  employer: "Ask the employer",
+  applicant: "Ask the applicant",
+};
+choose("work-post", study.workplace.map((example, index) => [String(index), example.label]));
+function renderWorkplace() {
+  const example = study.workplace[Number(byId("work-post").value)];
+  const view = example[byId("work-evidence").value];
+  byId("work-excerpt").textContent = view.excerpt;
+  byId("work-expected").textContent = "Expected action · " + workActions[view.expected];
+  byId("work-source").href = view.source;
+  const body = byId("work-decisions");
+  body.replaceChildren();
+  for (const [name, choice] of Object.entries(view.decisions)) {
+    const row = body.insertRow();
+    row.insertCell().textContent = name;
+    row.insertCell().textContent = workActions[choice];
+  }
+}
+byId("work-post").addEventListener("change", renderWorkplace);
+byId("work-evidence").addEventListener("change", renderWorkplace);
+renderWorkplace();

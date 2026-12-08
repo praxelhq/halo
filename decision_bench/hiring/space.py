@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 
 from data import read_rows
+from decision_policy import action
 from episodes import cases, praxy_records
+from worksite import cases as worksite_cases
+from worksite import text_rule
 
 NAMES = {
     "base": "Base Muse Glimmer",
@@ -15,6 +18,34 @@ NAMES = {
     "openai_gpt-6-luna-decisions": "OpenAI Decisions",
     "perplexity_pplx-decider-v1.3_free": "Perplexity Decider",
 }
+
+
+def workplace_replay(root):
+    examples = {
+        "worksite-a2371f65-5777-47b7-9f4e-bcb260ce70a4": "Vanta · Solutions Engineer",
+        "worksite-7e8b02ec-cf23-41de-87c7-3910459f34a2": "Vanta · Account Executive",
+    }
+    ledgers = {
+        "Workplace Muse": (root / "worksite/workplace/worksite.jsonl", 1),
+        "Base Muse, calibrated": (root / "worksite/base/worksite.jsonl", 8),
+        "TypeSafe Jev": (root / "worksite-hosted/typesafe_jev-1.14.jsonl", 1),
+    }
+    choices = {
+        label: {r["id"]: action(r, weight) for r in read_rows(path) if r.get("probs")}
+        for label, (path, weight) in ledgers.items()
+    }
+    examples_by_id = {key: {"label": title} for key, title in examples.items()}
+    for row in worksite_cases():
+        if row["group"] in examples:
+            decisions = {label: preds[row["id"]] for label, preds in choices.items()}
+            decisions["Text rule"] = text_rule(row["state"])
+            examples_by_id[row["group"]][row["view"]] = {
+                "excerpt": row["state"],
+                "expected": row["gold"],
+                "decisions": decisions,
+                "source": row["source"],
+            }
+    return list(examples_by_id.values())
 
 
 def build(runs, summary, curriculum, dest, nyc_summary):
@@ -164,6 +195,7 @@ def build(runs, summary, curriculum, dest, nyc_summary):
         "jobs": [{"group": r["vacancy"], "role": r["role"]} for r in praxy_records()],
         "models": models,
         "cases": states,
+        "workplace": workplace_replay(result_dir),
         "results": comparison,
         "nyc": city_comparison,
         "notes": note,

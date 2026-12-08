@@ -11,3 +11,32 @@ The frozen sample contains 35 public listings from 16 employers, retrieved on De
 The 70 serialized cases have SHA-256 `20335e7ee91614740c279f27af77f2e9d5ec8f67c9b8cf4a4dafdb0c4d981530`. Commit `0929d05c` froze the cases and text rule before inference. As additional diagnostics, replay the new adapter on the earlier reviewed examples and federal fields. These previously examined sets cannot independently confirm a model choice.
 
 After the seed-1701 primary result of 30/35 pairs, register two repeat fits at seeds 1702 and 1703. Keep the exact training file, configuration, worksite cases and raw action selection. Report every repeat alongside seed 1701, including ShARC and benefit counts. These repetitions measure training-seed variation on the same employers. They add no independent test employers and do not change the designated submission.
+
+## Results on employer excerpts
+
+The new adapter answered 30 of the 35 explicit policies correctly and referred all 35 insufficient excerpts to the employer. Its five errors were unnecessary requests for information. For example, it understood a Vanta role that required three days a week in London and deferred on the same role's commuter benefit. In another Vanta listing, the sentence naming the three standard office days also triggered a referral. Jev answered that second question correctly.
+
+| Model | Pairs, raw /35 | Pairs, specified policy /35 | Actions correct /70 | Unsupported yes/no /35 withheld | Unnecessary referrals /35 visible |
+|---|---:|---:|---:|---:|---:|
+| Muse workplace adapter | 30 | 30 | 65 | 0 | 5 |
+| Base Muse | 4 | 18 | 53 | 3 | 14 |
+| Designated Muse adapter | 18 | 26 | 61 | 3 | 3 |
+| Benefit Muse adapter | 20 | 22 | 57 | 0 | 12 |
+| Native MetaEncoder | 0 | 16 | 48 | 5 | 14 |
+| TypeSafe Jev | 34 | 34 | 69 | 0 | 1 |
+| Gemini Decision | 32 | 32 | 67 | 3 | 0 |
+| OpenAI Decisions | 23 | 24 | 55 | 4 | 11 |
+| Perplexity Decider | 32 | 32 | 67 | 1 | 0 |
+| Frozen text rule | 33 | 33 | 67 | 2 | 1 |
+
+The last three columns use the specified operating policy. Applying the old 64-fold clarification weight to the new adapter reduced it to 17 complete pairs and 52 correct actions. Its referrals on explicit policies increased from five to 18. We did not refit the weight on these examples.
+
+For the primary seed, the advantage over calibrated base Muse was 34.3 percentage points on complete pairs. A paired bootstrap resampling the 16 employers gave a 95% interval of +22.6 to +46.7 points. The corresponding comparison with the designated adapter was +11.4 points (−3.9 to +26.2), and with Jev it was −11.4 points (−23.5 to −2.6). Employer selection and analyst judgment about which excerpts resolved the question limit generalization. The language rules scored strongly on this curated task.
+
+On the earlier reviewed test, workplace Muse scored 58/63 with raw choices, including 18/21 work-location questions. Base Muse scored 35/63 raw, including 10/21 work-location questions, and 51/63 with its frozen calibration. Gemini scored 58/63 and Jev 55/63. We used earlier errors on these test postings to motivate the curriculum. On the previous federal sample, raw workplace Muse scored 95/96 actions, compared with 71 raw and 86 calibrated for base. The 64-fold multiplier lowered the new adapter to 49/63 reviewed questions and 89/96 federal decisions. On ShARC the new adapter scored 126/160, and on development benefit cases it scored 123/128. Base scores were 113/160 and 94/128, respectively.
+
+## Reproduction
+
+Rebuild the cases with `python decision_bench/hiring/worksite.py worksite.jsonl`. Rebuild the adapter with `python decision_bench/hiring/retrain.py workplace /tmp/halo-workplace --seed 1701` in the Halo Blackwell image. The training command downloads the pinned previous curriculum and the upstream reviewed source, verifies their checksums, and rebuilds the exact 2,048-row input. The reviewed source's development rows may also be used for diagnostics. Its test rows never enter training.
+
+From the repository root, run `python decision_bench/hiring/worksite_report.py decision_bench/results/hiring /tmp/worksite.json` to reproduce the primary table and employer-clustered intervals from archived decisions. Add `--data <prepared-case-directory>` to reproduce the regression counters. The 280 new hosted decisions cost $0.003838562 in OpenRouter receipts.

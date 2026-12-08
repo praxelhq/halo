@@ -60,6 +60,8 @@ def archive(src, dest):
             "federal",
             "federal-hosted",
             "federal-order-hosted",
+            "worksite",
+            "worksite-hosted",
         } and not rel.parts[0].endswith(("1701", "1702", "1703")):
             continue
         target = dest / rel
