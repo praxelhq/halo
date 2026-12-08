@@ -41,3 +41,5 @@ After observing the original comparison, freeze this follow-up before the extra 
 | Perplexity Decider | 35 | 34 | 37 | 36 | 31 |
 
 All 2,304 additional decisions returned. Four postings exposed an order-sensitive error for the challenger. Jev scored one more complete pair in the second rotation. Across all four orders the challenger answered 44 postings consistently, compared with 37 for Jev. The 48 pairs are distinct. Two individual question and excerpt combinations recur across postings. [Per-rotation decisions and error counts](../decision_bench/results/hiring/federal/menu-order.json)
+
+Nine postings were consistently correct only for the challenger, and two only for Jev. Their paired difference was +14.58 percentage points. An exploratory 95% bootstrap interval was +4.08 to +26.32 points from 2,000 draws resampling the 33 agencies with all their postings. Each posting contributes one outcome across both views and all four orders. The interval describes variation across agencies in this sample of three standardized fields. [Paired comparisons with all seven models](../decision_bench/results/hiring/federal/menu-order.json)

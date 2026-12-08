@@ -129,7 +129,9 @@ def build(runs, summary, curriculum, dest, nyc_summary):
         "64 development questions. We chose the curriculum on mean development accuracy and designated seed 1701 "
         "for release in advance. Across the three seeds, balanced test scores were 127, 133 and 126. "
         "On the 90-item WANLI inference check they were 64, 65 and 69, against 66 for base Muse.",
-        "platforms": "Modal ran training and evaluation on a B200 per job. OpenRouter served four hosted decision "
+        "platforms": "Modal ran the nine initial supervised training jobs on one B200 each, then hosted the matched "
+        "training controls, reward experiments and evaluation. White Circle scored 640 proposed actions across "
+        "128 fictional states to supply policy rewards. OpenRouter served four hosted decision "
         f"APIs for {usage['calls']:,} calls costing ${float(usage['usd']):.6f} across the experiments. "
         "Hugging Face hosts the adapter, dataset and evaluator. "
         "The interactive replay uses the recorded choices and runs without an inference service.",

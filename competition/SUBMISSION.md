@@ -20,7 +20,7 @@ Each Halo training and evaluation job used one Modal B200. OpenRouter served 13,
 
 Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. To serve the challenger’s employer-clarification policy locally, run `python decision_bench/hiring/serve.py --profile posting-clarification`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json) · [HTTP request example](hiring-study.md#run-the-hiring-decisions-endpoint-locally)
 
-The fixed weights reproduced 127/160. Training again from scratch scored 126/160. The evaluator fetches the pinned base model and the two required adapter files. Anonymous retrieval of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/cold-model-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
+Across six alternating evaluations, base Muse scored 113/160 and the designated weights scored 127/160 every time. The first four passes took 237 seconds including the public base download, with private study files staged. Training again from scratch scored 126/160. Anonymous retrieval of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/judge-cache-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
 
 ## Acknowledgment
 

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from data import read_rows
 from decision_policy import BENEFIT_MULTIPLIER, action
+from hiring.report import paired_choices
 
 MULTIPLIERS = {
     "base": 8,
@@ -104,6 +105,7 @@ def rotation_report(cases, root):
     for r in cases:
         pairs.setdefault(r["group"], set()).add(r["id"])
     results = {}
+    robust = {}
     for model, multiplier in MULTIPLIERS.items():
         if "_" in model:
             original = root / "federal-hosted" / (model + ".jsonl")
@@ -128,12 +130,24 @@ def rotation_report(cases, root):
             for r in cases
             if all(r["id"] in preds and action(preds[r["id"]], multiplier) == r["gold"] for preds in predictions)
         }
+        robust[model] = {posting: pair <= always_correct for posting, pair in pairs.items()}
         results[model] = {
             "multiplier": multiplier,
             "calibrated_by_rotation": by_order,
-            "pairs_correct_in_every_order": sum(pair <= always_correct for pair in pairs.values()),
+            "pairs_correct_in_every_order": sum(robust[model].values()),
             "postings": len(pairs),
         }
+    # One observation per posting; resample agencies with every posting they contributed.
+    postings = [{"id": r["group"], "group": r["agency"], "gold": True} for r in cases if r["view"] == "visible"]
+    challenger = robust["benefit"]
+    for model, other in robust.items():
+        if model == "benefit":
+            continue
+        paired = paired_choices(other, challenger, postings)
+        paired["agencies"] = paired.pop("rule_groups")
+        paired["challenger_only"] = sum(challenger[p] and not other[p] for p in pairs)
+        paired["comparator_only"] = sum(other[p] and not challenger[p] for p in pairs)
+        results[model]["challenger_minus_comparator"] = paired
     return results
 
 

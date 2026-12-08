@@ -40,7 +40,17 @@
       }
     ],
     "pairs_correct_in_every_order": 23,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 43.75,
+      "bootstrap_95_pp": [
+        28.57,
+        59.52
+      ],
+      "agencies": 33,
+      "challenger_only": 21,
+      "comparator_only": 0
+    }
   },
   "scale": {
     "multiplier": 64,
@@ -83,7 +93,17 @@
       }
     ],
     "pairs_correct_in_every_order": 34,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 20.83,
+      "bootstrap_95_pp": [
+        6.67,
+        34.88
+      ],
+      "agencies": 33,
+      "challenger_only": 12,
+      "comparator_only": 2
+    }
   },
   "benefit": {
     "multiplier": 64,
@@ -169,7 +189,17 @@
       }
     ],
     "pairs_correct_in_every_order": 13,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 64.58,
+      "bootstrap_95_pp": [
+        48.0,
+        80.0
+      ],
+      "agencies": 33,
+      "challenger_only": 32,
+      "comparator_only": 1
+    }
   },
   "typesafe_jev-1.14": {
     "multiplier": 1,
@@ -212,7 +242,17 @@
       }
     ],
     "pairs_correct_in_every_order": 37,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 14.58,
+      "bootstrap_95_pp": [
+        4.08,
+        26.32
+      ],
+      "agencies": 33,
+      "challenger_only": 9,
+      "comparator_only": 2
+    }
   },
   "google_gemini-decision-1": {
     "multiplier": 1,
@@ -255,7 +295,17 @@
       }
     ],
     "pairs_correct_in_every_order": 31,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 27.08,
+      "bootstrap_95_pp": [
+        11.63,
+        42.22
+      ],
+      "agencies": 33,
+      "challenger_only": 14,
+      "comparator_only": 1
+    }
   },
   "openai_gpt-6-luna-decisions": {
     "multiplier": 2,
@@ -298,7 +348,17 @@
       }
     ],
     "pairs_correct_in_every_order": 30,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 29.17,
+      "bootstrap_95_pp": [
+        14.89,
+        43.48
+      ],
+      "agencies": 33,
+      "challenger_only": 14,
+      "comparator_only": 0
+    }
   },
   "perplexity_pplx-decider-v1.3_free": {
     "multiplier": 1,
@@ -341,6 +401,16 @@
       }
     ],
     "pairs_correct_in_every_order": 31,
-    "postings": 48
+    "postings": 48,
+    "challenger_minus_comparator": {
+      "difference_pp": 27.08,
+      "bootstrap_95_pp": [
+        13.79,
+        40.91
+      ],
+      "agencies": 33,
+      "challenger_only": 14,
+      "comparator_only": 1
+    }
   }
 }

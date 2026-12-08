@@ -197,3 +197,4 @@ extra:
   federal_order: "Across four choice orders the challenger completed 44/48 pairs every time and Jev completed 37/48."
   reviewed_clarification: "On 63 official free-text decisions with development-fitted thresholds the challenger scored 54/63, Jev 55/63 and Gemini 58/63."
   fresh_training: "Training the designated seed again scored 126/160, compared with 113/160 for base Muse and 127/160 for the designated weights."
+  judge_replay: "Six alternating B200 evaluations returned 113/160 and 127/160 three times each. The first four took 237.10 seconds with an initially empty public base cache and staged private study files."
