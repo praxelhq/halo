@@ -94,7 +94,8 @@ def load_review(path, lookup, followup=None):
 def packet_digest(lookup):
     fields = ("id", "group", "source", "state", "question", "criteria", "responses")
     source = [{key: lookup[i][key] for key in fields} for i in sorted(lookup)]
-    return hashlib.sha256(json.dumps(source, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    # Preserve the initial menu order used by the shared case-specific shuffle.
+    return hashlib.sha256(json.dumps(source, ensure_ascii=False).encode()).hexdigest()
 
 
 def compare(first, second, followup_a=None, followup_b=None, resolutions=None):
