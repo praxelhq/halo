@@ -2,7 +2,7 @@
 
 Team lead: @praxelhq
 
-Track: ft-meta · Public fork branch: work
+Track: ft-meta · Model: `meta-models/Muse-Glimmer-30B` · Public fork branch: work
 
 We trained Meta Muse Glimmer with Halo to answer a question about a stated job requirement, look up the employer’s terms, or ask the applicant for missing evidence. The agent scores the caller’s permitted actions. Every applicant history is fictional. A replay shows the chosen actions and the evidence returned. [Study and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
 
@@ -10,7 +10,7 @@ We trained Meta Muse Glimmer with Halo to answer a question about a stated job r
 
 On one B200 with identical menus, the selected adapter raised balanced ShARC accuracy from **113/160 to 127/160** and frozen-rule accuracy from **196/320 to 241/320**. On NYC job terms, supported answers rose from **292/384 to 351/384**. On the Praxy cases they fell from **30/36 to 27/36**. On externally reviewed posting terms, the adapter scored **37/63**, compared with **35/63** for base Muse. The hosted decision APIs were stronger on that test. A separate training experiment improved simulated hiring workflows while exposing the same difficulty with unspecified employer terms. [Benchmark methods](hiring-study.md) · [External labels](reviewed-postings.md) · [Follow-up experiment](benefit-followup.md)
 
-On 48 fresh federal postings, the challenger with its previously fitted clarification threshold answered all 48 visible job terms and asked the employer about all 48 withheld terms. Jev got both actions right on 42 postings. A rule written for the three structured fields also got all 48 pairs right. On the separately reviewed free-text questions, the calibrated challenger scored 54/63, Jev 55/63 and Gemini 58/63. [Frozen federal test](federal-clarification.md) · [Free-text results](reviewed-postings.md)
+On 48 fresh federal postings, the challenger with its previously fitted clarification threshold answered all 48 visible job terms and asked the employer about all 48 withheld terms. Jev got both actions right on 42 postings. Across four choice orders the challenger got 44 pairs consistently right and Jev got 37. A rule written for the three structured fields also got all 48 pairs right in the original test. On the separately reviewed free-text questions, the calibrated challenger scored 54/63, Jev 55/63 and Gemini 58/63. [Frozen federal test](federal-clarification.md) · [Free-text results](reviewed-postings.md)
 
 ## Platforms used
 

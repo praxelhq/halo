@@ -189,4 +189,10 @@ limitations: "Public pretraining exposure is unknown. The interactive test inclu
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "meta-models/Muse-Glimmer-30B", adapter_revision: "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"}
+extra:
+  model: "meta-models/Muse-Glimmer-30B"
+  adapter_revision: "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"
+  challenger_revision: "0d60a2f5ba3f9ceb4c916fbd54aa46c35a93553e"
+  federal_pairs: "On 48 postings and 96 decisions, the calibrated challenger completed 48/48 pairs, Jev 42/48 and the structured field rule 48/48."
+  federal_order: "Across four choice orders the challenger completed 44/48 pairs every time and Jev completed 37/48."
+  reviewed_clarification: "On 63 official free-text decisions with development-fitted thresholds the challenger scored 54/63, Jev 55/63 and Gemini 58/63."

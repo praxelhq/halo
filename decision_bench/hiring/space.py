@@ -104,6 +104,7 @@ def build(runs, summary, curriculum, dest, nyc_summary):
     selected = reviewed["scale"]["test"]
     calibrated = json.loads((result_dir / "reviewed/clarification.json").read_text())["benefit"]["test_calibrated"]
     federal = json.loads((result_dir / "federal/summary.json").read_text())
+    order = json.loads((result_dir / "federal/menu-order.json").read_text())
     note = {
         "reviewed-note": f"The adapter answered {selected['correct']}/63 questions correctly, compared with "
         f"{reviewed['base']['test']['correct']} for base Muse, {reviewed['typesafe_jev-1.14']['test']['correct']} for "
@@ -115,7 +116,9 @@ def build(runs, summary, curriculum, dest, nyc_summary):
         "On a fresh test using federal job announcements, the same challenger both answered the visible term and "
         f"asked for the withheld term on {federal['benefit']['calibrated']['complete_pairs']}/48 postings. "
         f"Jev got both actions right on {federal['typesafe_jev-1.14']['calibrated']['complete_pairs']}/48. "
-        f"A rule written for the three standardized fields also got {federal['field-rule']['original']['complete_pairs']}/48.",
+        f"Across four menu orders, the challenger got {order['benefit']['pairs_correct_in_every_order']}/48 pairs "
+        f"right every time and Jev got {order['typesafe_jev-1.14']['pairs_correct_in_every_order']}/48. "
+        f"A rule written for the three standardized fields got {federal['field-rule']['original']['complete_pairs']}/48 in the original test.",
         "result-note": "Counts of correct decisions. All models receive the same case and action menu."
         " The displayed Meta adapter uses seed 1701.",
         "tradeoff": f"The adapter answered {t[1]}/160 rule questions correctly. Its supported answers on "

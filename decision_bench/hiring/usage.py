@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
@@ -16,6 +17,7 @@ SUITES = (
     "reviewed-hosted",
     "reviewed-named-hosted",
     "federal-hosted",
+    "federal-order-hosted",
 )
 
 
@@ -24,6 +26,7 @@ def totals(runs):
     receipts = set()
     decisions = set()
     total_cost = Decimal(0)
+    served = defaultdict(Counter)
     for suite in SUITES:
         cost = Decimal(0)
         count = 0
@@ -42,10 +45,16 @@ def totals(runs):
                             raise ValueError("Duplicate provider receipt.")
                         receipts.add(receipt)
                     cost += Decimal(str(turn["usage"]["cost"]))
+                    served[turn["model"]][turn["served"]] += 1
                     count += 1
         by_suite[suite] = {"calls": count, "usd": str(cost)}
         total_cost += cost
-    return {"suites": by_suite, "calls": len(decisions), "usd": str(total_cost)}
+    return {
+        "suites": by_suite,
+        "calls": len(decisions),
+        "usd": str(total_cost),
+        "served_versions": dict(sorted(served.items())),
+    }
 
 
 if __name__ == "__main__":

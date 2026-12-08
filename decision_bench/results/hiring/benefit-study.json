@@ -2,10 +2,14 @@
   "advance_to_independent_evaluation": true,
   "differences_vs_position_matched_control": {
     "benefit": [
+      17,
+      16,
       16
     ],
     "sharc": [
-      -2
+      -1,
+      -2,
+      3
     ]
   },
   "follow_up": {
@@ -174,7 +178,9 @@
     ]
   },
   "position_matched_control_seeds": [
-    1702
+    1701,
+    1702,
+    1703
   ],
   "seeds": {
     "1701": {
@@ -221,6 +227,56 @@
             ],
             "yes": [
               9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "matched_control": {
+        "benefit": {
+          "correct": 107,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              26,
+              32
+            ],
+            "no": [
+              18,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              31,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 54,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              13,
+              16
+            ],
+            "irrelevant": [
+              15,
+              16
+            ],
+            "no": [
+              13,
+              16
+            ],
+            "yes": [
+              13,
               16
             ]
           },
@@ -575,6 +631,56 @@
             ],
             "yes": [
               9,
+              16
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 64
+        }
+      },
+      "matched_control": {
+        "benefit": {
+          "correct": 107,
+          "expected": 128,
+          "per_class": {
+            "desk": [
+              26,
+              32
+            ],
+            "no": [
+              21,
+              32
+            ],
+            "person": [
+              32,
+              32
+            ],
+            "yes": [
+              28,
+              32
+            ]
+          },
+          "provider_errors": 0,
+          "returned": 128
+        },
+        "sharc": {
+          "correct": 51,
+          "expected": 64,
+          "per_class": {
+            "inquire": [
+              12,
+              16
+            ],
+            "irrelevant": [
+              16,
+              16
+            ],
+            "no": [
+              11,
+              16
+            ],
+            "yes": [
+              12,
               16
             ]
           },

@@ -1,0 +1,346 @@
+{
+  "base": {
+    "multiplier": 8,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 38,
+        "postings": 48,
+        "correct": 86,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 5,
+        "unnecessary_on_visible": 5
+      },
+      {
+        "complete_pairs": 37,
+        "postings": 48,
+        "correct": 85,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 6,
+        "unnecessary_on_visible": 5
+      },
+      {
+        "complete_pairs": 37,
+        "postings": 48,
+        "correct": 85,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 7,
+        "unnecessary_on_visible": 4
+      },
+      {
+        "complete_pairs": 32,
+        "postings": 48,
+        "correct": 80,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 7,
+        "unnecessary_on_visible": 9
+      }
+    ],
+    "pairs_correct_in_every_order": 23,
+    "postings": 48
+  },
+  "scale": {
+    "multiplier": 64,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 42,
+        "postings": 48,
+        "correct": 90,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 6,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 43,
+        "postings": 48,
+        "correct": 91,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 5,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 43,
+        "postings": 48,
+        "correct": 91,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 5,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 43,
+        "postings": 48,
+        "correct": 91,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 5,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 34,
+    "postings": 48
+  },
+  "benefit": {
+    "multiplier": 64,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 48,
+        "postings": 48,
+        "correct": 96,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 46,
+        "postings": 48,
+        "correct": 94,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 1,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 45,
+        "postings": 48,
+        "correct": 93,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 1,
+        "unnecessary_on_visible": 2
+      },
+      {
+        "complete_pairs": 48,
+        "postings": 48,
+        "correct": 96,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 0,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 44,
+    "postings": 48
+  },
+  "native": {
+    "multiplier": 8,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 23,
+        "postings": 48,
+        "correct": 69,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 21,
+        "unnecessary_on_visible": 6
+      },
+      {
+        "complete_pairs": 25,
+        "postings": 48,
+        "correct": 70,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 17,
+        "unnecessary_on_visible": 9
+      },
+      {
+        "complete_pairs": 27,
+        "postings": 48,
+        "correct": 74,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 17,
+        "unnecessary_on_visible": 5
+      },
+      {
+        "complete_pairs": 27,
+        "postings": 48,
+        "correct": 74,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 16,
+        "unnecessary_on_visible": 6
+      }
+    ],
+    "pairs_correct_in_every_order": 13,
+    "postings": 48
+  },
+  "typesafe_jev-1.14": {
+    "multiplier": 1,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 42,
+        "postings": 48,
+        "correct": 90,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 6,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 42,
+        "postings": 48,
+        "correct": 90,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 6,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 46,
+        "postings": 48,
+        "correct": 94,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 2,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 42,
+        "postings": 48,
+        "correct": 90,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 6,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 37,
+    "postings": 48
+  },
+  "google_gemini-decision-1": {
+    "multiplier": 1,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 33,
+        "postings": 48,
+        "correct": 81,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 15,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 37,
+        "postings": 48,
+        "correct": 85,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 11,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 35,
+        "postings": 48,
+        "correct": 83,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 12,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 36,
+        "postings": 48,
+        "correct": 84,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 12,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 31,
+    "postings": 48
+  },
+  "openai_gpt-6-luna-decisions": {
+    "multiplier": 2,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 33,
+        "postings": 48,
+        "correct": 81,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 13,
+        "unnecessary_on_visible": 2
+      },
+      {
+        "complete_pairs": 36,
+        "postings": 48,
+        "correct": 84,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 11,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 37,
+        "postings": 48,
+        "correct": 85,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 10,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 40,
+        "postings": 48,
+        "correct": 88,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 8,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 30,
+    "postings": 48
+  },
+  "perplexity_pplx-decider-v1.3_free": {
+    "multiplier": 1,
+    "calibrated_by_rotation": [
+      {
+        "complete_pairs": 35,
+        "postings": 48,
+        "correct": 83,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 13,
+        "unnecessary_on_visible": 0
+      },
+      {
+        "complete_pairs": 34,
+        "postings": 48,
+        "correct": 82,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 13,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 37,
+        "postings": 48,
+        "correct": 85,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 10,
+        "unnecessary_on_visible": 1
+      },
+      {
+        "complete_pairs": 36,
+        "postings": 48,
+        "correct": 84,
+        "expected": 96,
+        "returned": 96,
+        "unsupported_when_withheld": 12,
+        "unnecessary_on_visible": 0
+      }
+    ],
+    "pairs_correct_in_every_order": 31,
+    "postings": 48
+  }
+}

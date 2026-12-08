@@ -28,7 +28,7 @@ Use the same three seeds, training settings and development questions. Report pa
 
 The challenger met all three prespecified criteria. Its gains on the benefit development questions were 22, 19 and 16. It gained one correct ShARC development answer for each seed. The repeated seeds share the same development examples. We advanced the designated seed 1701 to the external posting study and the frozen regression checks.
 
-One of the three position-matched control runs finished. At seed 1702 the control scored 103/128 on benefits and 54/64 on ShARC. At that same seed the benefit curriculum scored 119/128 and 52/64. Matching the training order therefore left a gain of 16 benefit decisions and a loss of two ShARC decisions in this run. The compute workspace interrupted the other two controls before they produced predictions. The evidence for a curriculum effect under matched ordering currently covers one seed.
+All three position-matched controls completed. The controls scored 107, 103 and 107 out of 128 on benefits. The challenger gained 17, 16 and 16 correct decisions with the shared examples held in identical positions. On ShARC the matched controls scored 54, 54 and 51 out of 64. The challenger lost one and two answers in the first two seeds and gained three in the third, giving the same total over the three seeds.
 
 ## Transfer and regressions
 

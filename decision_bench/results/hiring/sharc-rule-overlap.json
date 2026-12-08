@@ -1,0 +1,35 @@
+{
+  "measure": "Jaccard similarity of distinct consecutive five-word sequences in the rule text only. Case-folded words use Python Unicode word tokens. At most four words count as a single sequence.",
+  "distinct_training_rules": 550,
+  "suites": {
+    "sharc-dev": {
+      "evaluation_cases": 64,
+      "distinct_rules": 44,
+      "exact_matches": 0,
+      "maximum_jaccard": 0.45588235294117646,
+      "rules_at_or_above_0.80": 0,
+      "rules_at_or_above_0.50": 0
+    },
+    "sharc-test": {
+      "evaluation_cases": 160,
+      "distinct_rules": 122,
+      "exact_matches": 0,
+      "maximum_jaccard": 0.5769230769230769,
+      "rules_at_or_above_0.80": 0,
+      "rules_at_or_above_0.50": 2,
+      "below_0.50_sensitivity": {
+        "remaining_cases": 158,
+        "base": 111,
+        "trained": 125
+      }
+    },
+    "confirm": {
+      "evaluation_cases": 320,
+      "distinct_rules": 113,
+      "exact_matches": 0,
+      "maximum_jaccard": 0.19101123595505617,
+      "rules_at_or_above_0.80": 0,
+      "rules_at_or_above_0.50": 0
+    }
+  }
+}

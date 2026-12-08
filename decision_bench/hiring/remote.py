@@ -246,7 +246,7 @@ def manifest_points(seed: int):
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1200, volumes={MOUNT: volume}, retries=0)
-def reviewed(model: str, named: bool = False, suite: str = "reviewed"):
+def reviewed(model: str, named: bool = False, suite: str = "reviewed", rotate: bool = False):
     from huggingface_hub import snapshot_download  # noqa: PLC0415
 
     from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
@@ -268,8 +268,14 @@ def reviewed(model: str, named: bool = False, suite: str = "reviewed"):
         argv = [root + "native.py", ckpt, "/halo-data/hiring", str(dest), "--suite-only", suite]
         if named:
             argv.append("--named")
+        if rotate:
+            argv.append("--rotate")
     else:
-        argv = [root + "study.py", "score", ckpt, str(dest / f"{suite}.jsonl"), f"/halo-data/hiring/{suite}.jsonl"]
+        cases = f"/halo-data/hiring/{suite}.jsonl"
+        if rotate:
+            argv = [root + "order.py", str(dest / "rotations"), cases, "--checkpoint", ckpt]
+        else:
+            argv = [root + "study.py", "score", ckpt, str(dest / f"{suite}.jsonl"), cases]
         if model != "base":
             argv += ["--adapter", str(experiments / f"hiring-{model}-v1-1701" / "adapter")]
     try:

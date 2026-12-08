@@ -1,0 +1,27 @@
+{
+  "client_sha256": "bcc1980c89b75f1da956841c45525ac254a1ba42fc87c4c59764d202b381ce89",
+  "adapter_sha256": "1655f03ec99b3b3182a4f1f5e0db44fc75fd9f8fd21488d0cca8f3f41e46caff",
+  "gpu": "B200",
+  "path": "/api/alpha/decisions",
+  "profile": "posting-clarification",
+  "suites": {
+    "federal": {
+      "requests": 93,
+      "questions": 96,
+      "correct": 96,
+      "matched_offline_raw_and_calibrated_choices": 96,
+      "max_raw_probability_difference": 0,
+      "median_request_ms": 90.24,
+      "p95_request_ms": 146.03
+    },
+    "reviewed": {
+      "requests": 21,
+      "questions": 63,
+      "correct": 54,
+      "matched_offline_raw_and_calibrated_choices": 63,
+      "max_raw_probability_difference": 0,
+      "median_request_ms": 415.98,
+      "p95_request_ms": 452.92
+    }
+  }
+}

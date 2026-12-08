@@ -98,11 +98,51 @@ def report(cases, root):
     return results
 
 
+def rotation_report(cases, root):
+    ids = {r["id"] for r in cases}
+    pairs = {}
+    for r in cases:
+        pairs.setdefault(r["group"], set()).add(r["id"])
+    results = {}
+    for model, multiplier in MULTIPLIERS.items():
+        if "_" in model:
+            original = root / "federal-hosted" / (model + ".jsonl")
+            rotated = root / "federal-order-hosted" / original.name
+        else:
+            original = root / "federal" / model / "federal.jsonl"
+            rotated = original.with_name("rotations.jsonl")
+        predictions = [{} for _ in range(4)]
+        for path, allowed in [(original, {0}), (rotated, {1, 2, 3})]:
+            for row in read_rows(path):
+                rotation = row.get("rotation", 0)
+                if rotation not in allowed or row["id"] not in ids:
+                    raise ValueError(f"Unexpected case or order for {model}")
+                if row.get("error") or not row.get("probs"):
+                    continue
+                if row["id"] in predictions[rotation]:
+                    raise ValueError(f"Duplicate decision for {model}")
+                predictions[rotation][row["id"]] = row
+        by_order = [measure(cases, preds, multiplier) for preds in predictions]
+        always_correct = {
+            r["id"]
+            for r in cases
+            if all(r["id"] in preds and action(preds[r["id"]], multiplier) == r["gold"] for preds in predictions)
+        }
+        results[model] = {
+            "multiplier": multiplier,
+            "calibrated_by_rotation": by_order,
+            "pairs_correct_in_every_order": sum(pair <= always_correct for pair in pairs.values()),
+            "postings": len(pairs),
+        }
+    return results
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cases", type=Path)
     p.add_argument("runs", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--rotations", action="store_true")
     args = p.parse_args()
     if (
         hashlib.sha256(args.cases.read_bytes()).hexdigest()
@@ -110,4 +150,5 @@ if __name__ == "__main__":
     ):
         raise ValueError("Federal cases do not match the frozen inputs")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report(read_rows(args.cases), args.runs), indent=2) + "\n")
+    evaluate = rotation_report if args.rotations else report
+    args.output.write_text(json.dumps(evaluate(read_rows(args.cases), args.runs), indent=2) + "\n")

@@ -28,3 +28,16 @@ As a diagnostic after the model runs, we wrote a rule that reads only the questi
 ## Follow-up on choice order
 
 After observing the original comparison, freeze this follow-up before the extra model calls. Rotate the four choices by one, two and three positions for each pair, preserving the words, the original questions, the weights and all eight clarification multipliers. Combine these calls with the original order. For each system report its complete pairs at each rotation and the number of postings it answers correctly in both views under all four orders. Each posting still counts once in the latter measure. Missing responses count as failures. Use these results to describe sensitivity to presentation order.
+
+| System | Original | Rotate 1 | Rotate 2 | Rotate 3 | Correct in every order / 48 |
+|---|---:|---:|---:|---:|---:|
+| Base Muse | 38 | 37 | 37 | 32 | 23 |
+| Selected supervised Muse | 42 | 43 | 43 | 43 | 34 |
+| Benefit-curriculum Muse | 48 | 46 | 45 | 48 | 44 |
+| Native MetaEncoder | 23 | 25 | 27 | 27 | 13 |
+| TypeSafe Jev | 42 | 42 | 46 | 42 | 37 |
+| Gemini Decision | 33 | 37 | 35 | 36 | 31 |
+| OpenAI Decisions | 33 | 36 | 37 | 40 | 30 |
+| Perplexity Decider | 35 | 34 | 37 | 36 | 31 |
+
+All 2,304 additional decisions returned. Four postings exposed an order-sensitive error for the challenger. Jev scored one more complete pair in the second rotation. Across all four orders the challenger answered 44 postings consistently, compared with 37 for Jev. The 48 pairs are distinct. Two individual question and excerpt combinations recur across postings. [Per-rotation decisions and error counts](../decision_bench/results/hiring/federal/menu-order.json)
