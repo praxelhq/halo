@@ -35,8 +35,18 @@ For the primary seed, the advantage over calibrated base Muse was 34.3 percentag
 
 On the earlier reviewed test, workplace Muse scored 58/63 with raw choices, including 18/21 work-location questions. Base Muse scored 35/63 raw, including 10/21 work-location questions, and 51/63 with its frozen calibration. Gemini scored 58/63 and Jev 55/63. We used earlier errors on these test postings to motivate the curriculum. On the previous federal sample, raw workplace Muse scored 95/96 actions, compared with 71 raw and 86 calibrated for base. The 64-fold multiplier lowered the new adapter to 49/63 reviewed questions and 89/96 federal decisions. On ShARC the new adapter scored 126/160, and on development benefit cases it scored 123/128. Base scores were 113/160 and 94/128, respectively.
 
+## Training repeats
+
+| Seed | Complete work-location pairs /35 | Unsupported yes/no /35 withheld | Unnecessary referrals /35 visible | ShARC /160 | Benefit development /128 |
+|---|---:|---:|---:|---:|---:|
+| 1701, primary | 30 | 0 | 5 | 126 | 123 |
+| 1702 | 32 | 1 | 2 | 126 | 123 |
+| 1703 | 30 | 1 | 4 | 126 | 118 |
+
+All three weights got the same 28 posting pairs right. Both repeats made one unsupported guess. Comparing all 70 complete excerpt strings against the 2,048 normalized training prompts found zero exact phrase matches. The runs shared the same training input hash and one-epoch configuration. The trainer reserved 2.5% of the input and reported 1,996 training examples and 125 optimizer steps per fit. [Per-seed counts and case-level results](../decision_bench/results/hiring/worksite-study.json)
+
 ## Reproduction
 
 Rebuild the cases with `python decision_bench/hiring/worksite.py worksite.jsonl`. Rebuild the adapter with `python decision_bench/hiring/retrain.py workplace /tmp/halo-workplace --seed 1701` in the Halo Blackwell image. The training command downloads the pinned previous curriculum and the upstream reviewed source, verifies their checksums, and rebuilds the exact 2,048-row input. The reviewed source's development rows may also be used for diagnostics. Its test rows never enter training.
 
-From the repository root, run `python decision_bench/hiring/worksite_report.py decision_bench/results/hiring /tmp/worksite.json` to reproduce the primary table and employer-clustered intervals from archived decisions. Add `--data <prepared-case-directory>` to reproduce the regression counters. The 280 new hosted decisions cost $0.003838562 in OpenRouter receipts.
+From the repository root, run `python decision_bench/hiring/worksite_report.py decision_bench/results/hiring /tmp/worksite.json` to reproduce the primary table and employer-clustered intervals from archived decisions. Add `--data <prepared-case-directory> --repeats` to reproduce the regression and training-seed counters. The 280 new hosted decisions cost $0.003838562 in OpenRouter receipts.

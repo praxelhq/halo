@@ -543,5 +543,67 @@
         "work_location_cases": 21
       }
     }
+  },
+  "training_seeds": {
+    "by_seed": {
+      "1701": {
+        "worksite": {
+          "complete_pairs": 30,
+          "postings": 35,
+          "correct": 65,
+          "expected": 70,
+          "returned": 70,
+          "unsupported_when_withheld": 0,
+          "unnecessary_on_visible": 5
+        },
+        "sharc-test": {
+          "correct": 126,
+          "cases": 160
+        },
+        "benefit-dev": {
+          "correct": 123,
+          "cases": 128
+        }
+      },
+      "1702": {
+        "worksite": {
+          "complete_pairs": 32,
+          "postings": 35,
+          "correct": 67,
+          "expected": 70,
+          "returned": 70,
+          "unsupported_when_withheld": 1,
+          "unnecessary_on_visible": 2
+        },
+        "sharc-test": {
+          "correct": 126,
+          "cases": 160
+        },
+        "benefit-dev": {
+          "correct": 123,
+          "cases": 128
+        }
+      },
+      "1703": {
+        "worksite": {
+          "complete_pairs": 30,
+          "postings": 35,
+          "correct": 65,
+          "expected": 70,
+          "returned": 70,
+          "unsupported_when_withheld": 1,
+          "unnecessary_on_visible": 4
+        },
+        "sharc-test": {
+          "correct": 126,
+          "cases": 160
+        },
+        "benefit-dev": {
+          "correct": 118,
+          "cases": 128
+        }
+      }
+    },
+    "pairs_correct_for_all_three": 28
   }
 }

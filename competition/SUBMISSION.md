@@ -12,7 +12,7 @@ On one B200 with identical menus, the selected adapter raised balanced ShARC acc
 
 On 48 fresh federal postings, the challenger with its previously fitted clarification threshold answered all 48 visible job terms and asked the employer about all 48 withheld terms. Jev got both actions right on 42 postings. Across four choice orders the challenger got 44 pairs consistently right and Jev got 37. A rule written for the three structured fields also got all 48 pairs right in the original test. On the separately reviewed free-text questions, the calibrated challenger scored 54/63, Jev 55/63 and Gemini 58/63. [Frozen federal test](federal-clarification.md) · [Free-text results](reviewed-postings.md)
 
-On 35 fresh job listings from 16 employers, a workplace-specific Muse adapter got both the explicit-policy answer and the missing-evidence referral right for 30 listings. Calibrated base Muse got 18 pairs, the designated adapter 26, a frozen text rule 33 and Jev 34. The new adapter referred all 35 insufficient excerpts. It also asked for clarification on five that already stated the policy. [Employer excerpts and all comparators](workplace-study.md)
+On 35 fresh job listings from 16 employers, a workplace-specific Muse adapter got both the explicit-policy answer and the missing-evidence referral right for 30 listings. Calibrated base Muse got 18 pairs, the designated adapter 26, a frozen text rule 33 and Jev 34. Two repeat fits completed 32 and 30 of the same 35 pairs. The primary seed referred all 35 insufficient excerpts. It also asked for clarification on five that already stated the policy. [Employer excerpts and all comparators](workplace-study.md)
 
 ## Platforms used
 

@@ -51,6 +51,7 @@ def repeat_results(root, data):
         "benefit-dev": read_rows(data / "benefit/benefit-dev.jsonl"),
     }
     results = {}
+    always_correct = {row["id"] for row in suites["worksite"]}
     for seed in (1701, 1702, 1703):
         directory = root / f"workplace-{seed}"
         predictions = read_rows(directory / "trained.jsonl")
@@ -64,13 +65,21 @@ def repeat_results(root, data):
                 raise ValueError(f"Incomplete repeat evaluation for seed {seed} on {suite}")
             if suite == "worksite":
                 summaries[suite] = measure(rows, by_id, 1)
+                always_correct.intersection_update(r["id"] for r in rows if by_id[r["id"]]["choice"] == r["gold"])
             else:
                 summaries[suite] = {
                     "correct": sum(by_id[r["id"]]["choice"] == r["gold"] for r in rows),
                     "cases": len(rows),
                 }
         results[str(seed)] = summaries
-    return results
+    return {
+        "by_seed": results,
+        "pairs_correct_for_all_three": sum(
+            row["id"] in always_correct and row["group"] + "-withheld" in always_correct
+            for row in suites["worksite"]
+            if row["view"] == "visible"
+        ),
+    }
 
 
 def report(root):
