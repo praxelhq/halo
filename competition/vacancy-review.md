@@ -9,3 +9,10 @@ Complete one copy of the blinded CSV independently for each reviewer. Each row c
 5. Return the completed CSV to the study owner. Keep each reviewer’s annotations private until both have finished.
 
 Generate a fresh form with `python decision_bench/hiring/episodes.py review.csv`. Compare complete reviews with `python decision_bench/hiring/adjudicate.py reviewer-a.csv reviewer-b.csv disagreements.json`. Resolve disagreement with the source and retain the final rationale. Set aside cases that neither reviewer can resolve. Freeze the agreed labels before running any model on these cases.
+
+For the online packet, each reviewer works in a separate document. Complete the entire **First decisions** tab before opening **Follow-up evidence**. The organizer can export both tabs from each file as CSV and run the following command. Rows are matched by case ID even if a reviewer sorted a tab.
+
+```sh
+python decision_bench/hiring/adjudicate.py a-first.csv b-first.csv disagreements.json \
+    --followup-a a-evidence.csv --followup-b b-evidence.csv
+```

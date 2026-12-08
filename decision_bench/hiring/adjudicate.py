@@ -8,9 +8,37 @@ from pathlib import Path
 from episodes import cases
 
 
-def load_review(path, lookup):
+def read_csv(path):
     with path.open(newline="") as stream:
-        rows = list(csv.DictReader(stream))
+        return list(csv.DictReader(stream))
+
+
+def online_rows(first, followup):
+    observations = read_csv(followup)
+    by_id = {row["Case ID"]: row for row in observations}
+    if len(observations) != len(by_id) or {row["Case ID"] for row in first} != by_id.keys():
+        raise ValueError("The two tabs must contain the same unique case IDs")
+    rows = []
+    for row in first:
+        other = by_id[row["Case ID"]]
+        if row["Question"] != other["Question"]:
+            raise ValueError(f"Questions differ between tabs for {row['Case ID']}")
+        rows.append(
+            {
+                "id": row["Case ID"],
+                "preferred_first_action": row["Preferred first action"],
+                "acceptable_alternatives": row["Other acceptable actions"],
+                "final_answer_after_observations": other["Final answer"],
+                "evidence_page_or_passage": other["Evidence page or passage"],
+            }
+        )
+    return rows
+
+
+def load_review(path, lookup, followup=None):
+    rows = read_csv(path)
+    if followup is not None:
+        rows = online_rows(rows, followup)
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)) or set(ids) != lookup.keys():
         raise ValueError(f"{path.name} must cover every case exactly once")
@@ -32,11 +60,13 @@ def load_review(path, lookup):
     return review
 
 
-def compare(first, second):
-    if first.resolve() == second.resolve():
+def compare(first, second, followup_a=None, followup_b=None):
+    if (followup_a is None) != (followup_b is None):
+        raise ValueError("Supply follow-up tabs for both online reviewers")
+    if first.resolve() == second.resolve() or (followup_a and followup_a.resolve() == followup_b.resolve()):
         raise ValueError("Supply files from two independent reviewers")
     lookup = {r["id"]: r for r in cases("notices")}
-    a, b = load_review(first, lookup), load_review(second, lookup)
+    a, b = load_review(first, lookup, followup_a), load_review(second, lookup, followup_b)
     disagreement = []
     first_agree = final_agree = 0
     for i in sorted(lookup):
@@ -59,5 +89,8 @@ if __name__ == "__main__":
     parser.add_argument("review_a", type=Path)
     parser.add_argument("review_b", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--followup-a", type=Path, help="Follow-up evidence tab as CSV for reviewer A")
+    parser.add_argument("--followup-b", type=Path, help="Follow-up evidence tab as CSV for reviewer B")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(compare(args.review_a, args.review_b), indent=2, ensure_ascii=False) + "\n")
+    result = compare(args.review_a, args.review_b, args.followup_a, args.followup_b)
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
