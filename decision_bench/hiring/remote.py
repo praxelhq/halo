@@ -12,6 +12,19 @@ hiring_image = image.add_local_dir(prepared, "/halo-data/hiring", ignore=["**/.*
 
 
 @app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
+def workplace():
+    data = Path("/halo-data/hiring")
+    out = Path(MOUNT) / "experiments/hiring-workplace-v1-1701"
+    try:
+        subprocess.run([
+            sys.executable, "/halo-entry/decision_bench/hiring/study.py", "train", str(out),
+            str(data / "workplace-v1"), "1701", str(data / "sharc-test.jsonl"), str(data / "benefit/benefit-dev.jsonl"),
+        ], check=True)
+    finally:
+        volume.commit()
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=2100, volumes={MOUNT: volume}, retries=0)
 def benefit(seed: int, control_order: bool = False):
     """Fit the paired-condition challenger, then score the seed-matched prior adapter on both development sets."""
     from huggingface_hub import snapshot_download  # noqa: PLC0415
@@ -252,9 +265,9 @@ def reviewed(model: str, named: bool = False, suite: str = "reviewed", rotate: b
     from decision_bench.cache_model import METAENCODER, METAENCODER_REVISION  # noqa: PLC0415
     from decision_bench.reproduce import MODEL, REVISION  # noqa: PLC0415
 
-    if model not in {"base", "scale", "benefit", "native", "outcome", "whitecircle"}:
+    if model not in {"base", "scale", "benefit", "native", "outcome", "whitecircle", "workplace"}:
         raise ValueError("Unknown study model")
-    if suite not in {"reviewed", "federal"}:
+    if suite not in {"reviewed", "federal", "worksite"}:
         raise ValueError("Unknown job posting suite")
     if named and model != "native":
         raise ValueError("Named API keys apply to the native decision endpoint")

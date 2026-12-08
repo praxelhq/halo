@@ -56,7 +56,7 @@ if __name__ == "__main__":
         p.add_argument(field, type=Path)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--episodes-only", choices=["nyc"])
-    mode.add_argument("--suite-only", choices=["reviewed", "federal"])
+    mode.add_argument("--suite-only", choices=["reviewed", "federal", "worksite"])
     p.add_argument("--named", action="store_true")
     p.add_argument("--rotate", action="store_true")
     args = p.parse_args()
