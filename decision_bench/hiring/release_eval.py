@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import os
 import sys
 import tempfile
 import zipfile
@@ -62,14 +61,7 @@ def main():
     rows = [json.loads(line) for line in raw.splitlines()]
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Evaluation IDs must be unique")
-    offline = os.getenv("HF_HUB_OFFLINE") == "1"
-    base = args.checkpoint or snapshot_download(
-        MODEL,
-        revision=REVISION,
-        cache_dir=os.getenv("HF_HUB_CACHE"),
-        local_files_only=offline,
-        allow_patterns=None if offline else ["*.safetensors", "*.json", "*.jinja", "*.model", "*.txt"],
-    )
+    base = args.checkpoint or snapshot_download(MODEL, revision=REVISION)
     with tempfile.TemporaryDirectory() as temporary:
         template = Path(temporary) / "glimmer.jinja"
         if zipfile.is_zipfile(sys.argv[0]):
@@ -84,12 +76,11 @@ def main():
         report = {}
         for label in ["base", "trained"] if args.mode == "both" else [args.mode]:
             if label == "trained":
-                location = args.adapter or snapshot_download(
-                    ADAPTER,
-                    revision=args.adapter_revision,
-                    local_files_only=offline,
-                    allow_patterns=None if offline else ["adapter_model.safetensors", "adapter_config.json"],
-                )
+                location = args.adapter
+                if location is None:
+                    config = hf_hub_download(ADAPTER, "adapter_config.json", revision=args.adapter_revision)
+                    hf_hub_download(ADAPTER, "adapter_model.safetensors", revision=args.adapter_revision)
+                    location = Path(config).parent
                 chooser.model = PeftModel.from_pretrained(chooser.model, location).eval()
             records = []
             for r in rows:

@@ -54,7 +54,7 @@ base_commit: "e29d6fc1fda512c1cdfdeb8ee79fccf36c4992d9"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='6911714f85332bce54f97416587e65204fc2d000'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='137a6f0d4807f9727364c85a9e1eab8e990e3b1ea3d0863f1d9a7964a68c8912'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
+  command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='f11ad85d7e85883caf03f380b9692ce823bbfdf6'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='6f416c70bf5469b2bf4ac50d8f3c7124fde8f306f6606ca65bd1320ac00c7df3'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
   config: "decision_bench/hiring/glimmer-hiring.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
@@ -126,7 +126,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/praxelhq/halo-hiring-evidence-data"
   dataset_code: "decision_bench/hiring/scale.py"
   generated_with: ["OpenAI Codex: GPT-6"]
-  eval_command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='6911714f85332bce54f97416587e65204fc2d000'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='137a6f0d4807f9727364c85a9e1eab8e990e3b1ea3d0863f1d9a7964a68c8912'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
+  eval_command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='f11ad85d7e85883caf03f380b9692ce823bbfdf6'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='6f416c70bf5469b2bf4ac50d8f3c7124fde8f306f6606ca65bd1320ac00c7df3'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
   eval_data: "Checksum-pinned ShARC test and disjoint confirmation sets on the dataset Hub. See competition/hiring-study.md for WANLI, Praxy and Jev fixture protocols."
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -137,7 +137,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal B200 for Halo training and evaluation, OpenRouter Decisions API for four hosted baselines, White Circle for offline reward verdicts."
+  used: "Halo training and evaluation used one Modal B200 per job. OpenRouter served 13,748 hiring benchmark calls to four decision APIs. White Circle scored 640 actions from 128 fictional states for the reward comparison."
   url: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
   video: ""
 
@@ -196,3 +196,4 @@ extra:
   federal_pairs: "On 48 postings and 96 decisions, the calibrated challenger completed 48/48 pairs, Jev 42/48 and the structured field rule 48/48."
   federal_order: "Across four choice orders the challenger completed 44/48 pairs every time and Jev completed 37/48."
   reviewed_clarification: "On 63 official free-text decisions with development-fitted thresholds the challenger scored 54/63, Jev 55/63 and Gemini 58/63."
+  fresh_training: "Training the designated seed again scored 126/160, compared with 113/160 for base Muse and 127/160 for the designated weights."

@@ -14,13 +14,13 @@ On 48 fresh federal postings, the challenger with its previously fitted clarific
 
 ## Platforms used
 
-Modal ran Halo training and evaluation. OpenRouter served Jev, Gemini, OpenAI and Perplexity. White Circle scored proposed actions for the policy-reward experiment. Hugging Face hosts the adapters, training inputs, evaluator and write-up. The manifest credits the datasets and employer sources.
+Each Halo training and evaluation job used one Modal B200. OpenRouter served 13,748 hiring benchmark calls to Jev, Gemini, OpenAI and Perplexity. White Circle scored 640 proposed actions across 128 fictional states for the reward experiment. Hugging Face hosts the adapters, training inputs, evaluator and write-up. The manifest credits the datasets and employer sources.
 
 ## Reproduce
 
 Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. To serve the challenger’s employer-clarification policy locally, run `python decision_bench/hiring/serve.py --profile posting-clarification`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json) · [HTTP request example](hiring-study.md#run-the-hiring-decisions-endpoint-locally)
 
-With the study files staged, an anonymous download of the public base model and four evaluations took 269 seconds. The original and trained checkouts returned 113 and 127 correct twice each. Training again from scratch scored 126/160 in a fresh run. Anonymous downloading of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/cold-model-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
+The fixed weights reproduced 127/160. Training again from scratch scored 126/160. The evaluator fetches the pinned base model and the two required adapter files. Anonymous retrieval of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/cold-model-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
 
 ## Acknowledgment
 
