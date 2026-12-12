@@ -1,0 +1,35 @@
+{
+  "hardware": "B200",
+  "authenticated_tokens_supplied": false,
+  "hf_cache_initially_empty": true,
+  "evaluate": {
+    "decide-test": {
+      "correct": 143,
+      "n": 160,
+      "complete_groups": 27,
+      "groups": 40
+    },
+    "decide-external": {
+      "correct": 191,
+      "n": 200,
+      "complete_groups": 91,
+      "groups": 100
+    }
+  },
+  "evaluate_seconds": 105.82,
+  "ask": {
+    "answers": {
+      "loan": {
+        "choice": "person",
+        "probabilities": {
+          "desk": 0.0004032593860756606,
+          "yes": 0.0024702632799744606,
+          "no": 0.0005511902272701263,
+          "person": 0.9965752959251404
+        }
+      }
+    }
+  },
+  "ask_seconds": 18.88,
+  "all_choices_match_archived_predictions": true
+}

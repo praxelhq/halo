@@ -1,0 +1,28 @@
+{
+  "confirm": {
+    "correct": 243,
+    "n": 320,
+    "source_sha256": "3de5cb8cfd05ef55d49280e8f8b3822ac11d6f4cf084da2f069ebbd0c7ebe115"
+  },
+  "reviewed": {
+    "correct": 55,
+    "n": 63,
+    "source_sha256": "c83c949b0768e87cef3a5edd0ab01fd70e5da4468f14b5c0da5b9e6b2fc6eaa5"
+  },
+  "sharc-test": {
+    "correct": 130,
+    "n": 160,
+    "source_sha256": "7e4131493cbbe9d4b600d8caeed1cd1bbc729f43d6c9176f02a5865be2bdb8b5"
+  },
+  "wanli90": {
+    "correct": 70,
+    "n": 90,
+    "source_sha256": "5f4363dac1c5401af0b8f6efc5a9d9f9b0d3a22d7b7a74e12c133b98a9da651a"
+  },
+  "worksite": {
+    "correct": 66,
+    "n": 70,
+    "pairs_correct": 31,
+    "source_sha256": "20335e7ee91614740c279f27af77f2e9d5ec8f67c9b8cf4a4dafdb0c4d981530"
+  }
+}

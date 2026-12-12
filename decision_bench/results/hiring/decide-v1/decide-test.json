@@ -1,0 +1,1221 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "metric": "exact accuracy in percentage points, model minus reference, inclusive percentile interval",
+    "seed": 20261213,
+    "stratum": "domain",
+    "unit": "group of four views"
+  },
+  "cases": 160,
+  "groups": 40,
+  "holdout_sha256": "967efdcf0fe30164d2aee1e1b6c4c001ed9129dbcfeab725fb0cb7c65df11826",
+  "missing_comparators": [],
+  "models": {
+    "base": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 17,
+          "incorrect_answers": 4,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 19,
+          "wrong_source": 0
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 19,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 17,
+          "wrong_source": 1
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 16,
+          "incorrect_answers": 5,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 19,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 19,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 19,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 30,
+          "incorrect_answers": 10,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 36,
+          "incorrect_answers": 3,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 0,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 40,
+          "wrong_source": 0
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 5,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 34,
+          "wrong_source": 1
+        }
+      },
+      "groups_correct": 0,
+      "overall": {
+        "answerable": 80,
+        "correct": 71,
+        "incorrect_answers": 13,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 1,
+        "unsupported_guesses": 74,
+        "wrong_source": 1
+      },
+      "receipts_sha256": "7d6db21615cc83be04cefaf84f7aeebfc8ab7f8efeb56e233a2e1ff2daed6005",
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -51.25,
+          -38.75
+        ],
+        "pp": -45.0
+      }
+    },
+    "decide": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 36,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 2,
+          "wrong_source": 1
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 36,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 2,
+          "wrong_source": 0
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 38,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 2,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 33,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 5,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 35,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 5,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 30,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 9,
+          "wrong_source": 1
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 38,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 2,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 27,
+      "overall": {
+        "answerable": 80,
+        "correct": 143,
+        "incorrect_answers": 0,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 5,
+        "unsupported_guesses": 11,
+        "wrong_source": 1
+      },
+      "receipts_sha256": "4dfc734235a50236d403d16e6137cfb2acca0d8f8c13fe8f8e0af43cc940fd6a",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          38.75,
+          51.25
+        ],
+        "pp": 45.0
+      }
+    },
+    "decide-1702": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 1,
+          "wrong_source": 1
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 36,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 1,
+          "wrong_source": 2
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 34,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 2,
+          "wrong_source": 2
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 36,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 4,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 32,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 3,
+          "wrong_source": 5
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 39,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 30,
+      "overall": {
+        "answerable": 80,
+        "correct": 147,
+        "incorrect_answers": 0,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 4,
+        "unsupported_guesses": 4,
+        "wrong_source": 5
+      },
+      "receipts_sha256": "ba2bbafd06ebd6e0d445904f50054137d9c25c4bcccbb9a6b32c1a9585d6bc60",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          40.625,
+          53.75
+        ],
+        "pp": 47.5
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -2.5,
+          7.5
+        ],
+        "pp": 2.5
+      }
+    },
+    "decide-1703": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 2
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 35,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 3,
+          "wrong_source": 0
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 3,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 35,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 3,
+          "wrong_source": 1
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 3,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 30,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 7,
+          "wrong_source": 3
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 3,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 26,
+      "overall": {
+        "answerable": 80,
+        "correct": 144,
+        "incorrect_answers": 0,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 3,
+        "unsupported_guesses": 10,
+        "wrong_source": 3
+      },
+      "receipts_sha256": "129a7977d2f26c8a56ab39805a1101b7d9e5ebefd4345002bfdbee2d6bb97043",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          40.0,
+          51.875
+        ],
+        "pp": 45.625
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -3.75,
+          5.0
+        ],
+        "pp": 0.625
+      }
+    },
+    "gemini": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 35,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 4,
+          "unsupported_guesses": 1,
+          "wrong_source": 0
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 2
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 36,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 0,
+          "wrong_source": 1
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 35,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 1,
+          "wrong_source": 2
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 39,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 32,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 8,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 33,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 2,
+          "wrong_source": 5
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 39,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 25,
+      "overall": {
+        "answerable": 80,
+        "correct": 143,
+        "incorrect_answers": 1,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 8,
+        "unsupported_guesses": 3,
+        "wrong_source": 5
+      },
+      "receipts_sha256": "b58f3f6b7b145088858130f1eb096297f71798a9a189a4654e0b24178114166d",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          38.75,
+          51.25
+        ],
+        "pp": 45.0
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -5.0,
+          5.0
+        ],
+        "pp": 0.0
+      }
+    },
+    "jev": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 32,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 6,
+          "unsupported_guesses": 0,
+          "wrong_source": 1
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 31,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 4,
+          "unsupported_guesses": 3,
+          "wrong_source": 2
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 26,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 5,
+          "unsupported_guesses": 9,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 32,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 3,
+          "unsupported_guesses": 5,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 39,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 22,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 18,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 23,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 14,
+          "wrong_source": 3
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 37,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 3,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 13,
+      "overall": {
+        "answerable": 80,
+        "correct": 121,
+        "incorrect_answers": 1,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 18,
+        "unsupported_guesses": 17,
+        "wrong_source": 3
+      },
+      "receipts_sha256": "6cfc30f5d58bdde90aeb60f433919bf993224139b1b6754f965161e484ff2124",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          25.625,
+          36.875
+        ],
+        "pp": 31.25
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -19.375,
+          -6.875
+        ],
+        "pp": -13.75
+      }
+    },
+    "native": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 22,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 16,
+          "wrong_source": 0
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 19,
+          "incorrect_answers": 3,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 17,
+          "wrong_source": 0
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 16,
+          "incorrect_answers": 4,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 20,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 20,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 18,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 33,
+          "incorrect_answers": 7,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 35,
+          "incorrect_answers": 3,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 0,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 40,
+          "wrong_source": 0
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 9,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 31,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 0,
+      "overall": {
+        "answerable": 80,
+        "correct": 77,
+        "incorrect_answers": 10,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 2,
+        "unsupported_guesses": 71,
+        "wrong_source": 0
+      },
+      "receipts_sha256": "8fa03292f0e03e226ccdaacfacacbe12d67bc72fa39b7ea9745dfb3b601f70b8",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          -1.25,
+          8.125
+        ],
+        "pp": 3.75
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -47.5,
+          -34.375
+        ],
+        "pp": -41.25
+      }
+    },
+    "openai": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 26,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 6,
+          "unsupported_guesses": 5,
+          "wrong_source": 1
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 22,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 5,
+          "unsupported_guesses": 10,
+          "wrong_source": 1
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 26,
+          "incorrect_answers": 3,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 2,
+          "unsupported_guesses": 8,
+          "wrong_source": 1
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 21,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 7,
+          "unsupported_guesses": 7,
+          "wrong_source": 3
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 31,
+          "incorrect_answers": 9,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 20,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 20,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 19,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 16,
+          "wrong_source": 5
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 25,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 14,
+          "wrong_source": 1
+        }
+      },
+      "groups_correct": 5,
+      "overall": {
+        "answerable": 80,
+        "correct": 95,
+        "incorrect_answers": 9,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 20,
+        "unsupported_guesses": 30,
+        "wrong_source": 6
+      },
+      "receipts_sha256": "2f96e70e757d415bf657627ee6903dc61bd723c2fd9553d9c87f2831cd691a8f",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          8.734,
+          21.25
+        ],
+        "pp": 15.0
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -36.25,
+          -23.75
+        ],
+        "pp": -30.0
+      }
+    },
+    "perplexity": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 39,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 0
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 39,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 1,
+          "wrong_source": 0
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 40,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 39,
+      "overall": {
+        "answerable": 80,
+        "correct": 159,
+        "incorrect_answers": 0,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 0,
+        "unsupported_guesses": 1,
+        "wrong_source": 0
+      },
+      "receipts_sha256": "1b8ff8b1f186b0044fb84a95868bc7562f16a18f352caaf15739153af61cfc39",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          49.375,
+          60.625
+        ],
+        "pp": 55.0
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          5.0,
+          15.0
+        ],
+        "pp": 10.0
+      }
+    },
+    "scale": {
+      "by_domain": {
+        "community gardens": {
+          "answerable": 20,
+          "correct": 23,
+          "incorrect_answers": 2,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 4,
+          "unsupported_guesses": 11,
+          "wrong_source": 0
+        },
+        "conference exhibits": {
+          "answerable": 20,
+          "correct": 21,
+          "incorrect_answers": 4,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 15,
+          "wrong_source": 0
+        },
+        "freight": {
+          "answerable": 20,
+          "correct": 18,
+          "incorrect_answers": 3,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 19,
+          "wrong_source": 0
+        },
+        "museum loans": {
+          "answerable": 20,
+          "correct": 19,
+          "incorrect_answers": 4,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 20,
+          "unnecessary_followups": 1,
+          "unsupported_guesses": 16,
+          "wrong_source": 0
+        }
+      },
+      "by_view": {
+        "complete": {
+          "answerable": 40,
+          "correct": 28,
+          "incorrect_answers": 12,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "decisive": {
+          "answerable": 40,
+          "correct": 34,
+          "incorrect_answers": 1,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 0,
+          "unnecessary_followups": 5,
+          "unsupported_guesses": 0,
+          "wrong_source": 0
+        },
+        "desk": {
+          "answerable": 0,
+          "correct": 1,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 39,
+          "wrong_source": 0
+        },
+        "person": {
+          "answerable": 0,
+          "correct": 18,
+          "incorrect_answers": 0,
+          "n": 40,
+          "provider_errors": 0,
+          "requires_followup": 40,
+          "unnecessary_followups": 0,
+          "unsupported_guesses": 22,
+          "wrong_source": 0
+        }
+      },
+      "groups_correct": 0,
+      "overall": {
+        "answerable": 80,
+        "correct": 81,
+        "incorrect_answers": 13,
+        "n": 160,
+        "provider_errors": 0,
+        "requires_followup": 80,
+        "unnecessary_followups": 5,
+        "unsupported_guesses": 61,
+        "wrong_source": 0
+      },
+      "receipts_sha256": "e05cce94c7179e46b51e7f631b7171a9e395349538395f2d768dd2076848a6c3",
+      "vs_base": {
+        "bootstrap_95_pp": [
+          1.25,
+          11.25
+        ],
+        "pp": 6.25
+      },
+      "vs_decide": {
+        "bootstrap_95_pp": [
+          -44.375,
+          -33.125
+        ],
+        "pp": -38.75
+      }
+    }
+  },
+  "openrouter": {
+    "calls": 640,
+    "usd": "0.010603800",
+    "versions": {
+      "google/gemini-decision-1-20261111": 160,
+      "openai/gpt-6-luna-decisions-20261006": 160,
+      "perplexity/pplx-decider-v1.3-20261112": 160,
+      "typesafe/jev-1.14-20261014": 160
+    }
+  }
+}

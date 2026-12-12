@@ -1,0 +1,208 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "limitation": "Passages recur as unrelated controls for other questions.",
+    "metric": "pair success in percentage points, model minus base, inclusive percentile interval",
+    "seed": 20261213,
+    "unit": "question with both passages"
+  },
+  "cases": 200,
+  "holdout_sha256": "d97f98db22e2962c414e08bbb1368194fee5bbe7eb77cb1b400e8dd53ccb8c38",
+  "missing_comparators": [],
+  "models": {
+    "base": {
+      "correct": 175,
+      "full_correct": 83,
+      "full_provider_errors": 0,
+      "pairs_correct": 75,
+      "provider_errors": 0,
+      "receipts_sha256": "46db8d88b5370d2b2056b3c0cf056a9eb55706beaf53a3c0d43dee0a66c17119",
+      "unnecessary_followups": 11,
+      "unrelated_correct": 92,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 8
+    },
+    "decide": {
+      "correct": 191,
+      "full_correct": 91,
+      "full_provider_errors": 0,
+      "pairs_correct": 91,
+      "provider_errors": 0,
+      "receipts_sha256": "8cf4d9a2339f774b07bdda866d419f3e976e38679956d1bdc272780907fee241",
+      "unnecessary_followups": 4,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          8.0,
+          24.0
+        ],
+        "pp": 16.0
+      }
+    },
+    "decide-1702": {
+      "correct": 191,
+      "full_correct": 91,
+      "full_provider_errors": 0,
+      "pairs_correct": 91,
+      "provider_errors": 0,
+      "receipts_sha256": "0170978c9908fb4cf82790a132726ed8ac89b5bf0d4454e5936ca209ce6ded8f",
+      "unnecessary_followups": 4,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          8.0,
+          24.0
+        ],
+        "pp": 16.0
+      }
+    },
+    "decide-1703": {
+      "correct": 192,
+      "full_correct": 93,
+      "full_provider_errors": 0,
+      "pairs_correct": 92,
+      "provider_errors": 0,
+      "receipts_sha256": "bd22c720dd03fc62c7d1a640f95a4b561d8811f088814eee362dcd4cb83a3d67",
+      "unnecessary_followups": 2,
+      "unrelated_correct": 99,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 1,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          9.0,
+          26.0
+        ],
+        "pp": 17.0
+      }
+    },
+    "gemini": {
+      "correct": 199,
+      "full_correct": 99,
+      "full_provider_errors": 0,
+      "pairs_correct": 99,
+      "provider_errors": 0,
+      "receipts_sha256": "8b3519199f359bda88f77e39acdc6ee0e44a5aba93496fd9c11714884bde5371",
+      "unnecessary_followups": 1,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          16.0,
+          33.0
+        ],
+        "pp": 24.0
+      }
+    },
+    "jev": {
+      "correct": 199,
+      "full_correct": 99,
+      "full_provider_errors": 0,
+      "pairs_correct": 99,
+      "provider_errors": 0,
+      "receipts_sha256": "76d727def9dd601fa27303f8f6c6cded517212399cbac2221739ffc5b5b1a0af",
+      "unnecessary_followups": 1,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          16.0,
+          33.0
+        ],
+        "pp": 24.0
+      }
+    },
+    "native": {
+      "correct": 112,
+      "full_correct": 99,
+      "full_provider_errors": 0,
+      "pairs_correct": 13,
+      "provider_errors": 0,
+      "receipts_sha256": "2e3ad47bd27880506ed3bd22818a28907f523c7ce0feaf6b9c3281dc66aa8822",
+      "unnecessary_followups": 0,
+      "unrelated_correct": 13,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 87,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          -73.0,
+          -51.0
+        ],
+        "pp": -62.0
+      }
+    },
+    "openai": {
+      "correct": 186,
+      "full_correct": 86,
+      "full_provider_errors": 0,
+      "pairs_correct": 86,
+      "provider_errors": 0,
+      "receipts_sha256": "d4675257174dab8494bbe618bd86221cbfee5fec6620d2445c2e74a5635d0e05",
+      "unnecessary_followups": 10,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          2.0,
+          20.0
+        ],
+        "pp": 11.0
+      }
+    },
+    "perplexity": {
+      "correct": 198,
+      "full_correct": 98,
+      "full_provider_errors": 0,
+      "pairs_correct": 98,
+      "provider_errors": 0,
+      "receipts_sha256": "ff233bfb9698459a62572122ad835af126aa9b8cd14c547cd91b72a818b44554",
+      "unnecessary_followups": 1,
+      "unrelated_correct": 100,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 0,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          14.0,
+          33.0
+        ],
+        "pp": 23.0
+      }
+    },
+    "scale": {
+      "correct": 188,
+      "full_correct": 93,
+      "full_provider_errors": 0,
+      "pairs_correct": 88,
+      "provider_errors": 0,
+      "receipts_sha256": "e044ec5443b377089ff3ccbe267d9c9932dae6ad6c16b3f6e8849fcc7c581a44",
+      "unnecessary_followups": 2,
+      "unrelated_correct": 95,
+      "unrelated_provider_errors": 0,
+      "unsupported_guesses": 5,
+      "vs_base": {
+        "bootstrap_95_pp": [
+          5.0,
+          21.0
+        ],
+        "pp": 13.0
+      }
+    }
+  },
+  "openrouter": {
+    "calls": 800,
+    "usd": "0.012287544",
+    "versions": {
+      "google/gemini-decision-1-20261111": 200,
+      "openai/gpt-6-luna-decisions-20261006": 200,
+      "perplexity/pplx-decider-v1.3-20261112": 200,
+      "typesafe/jev-1.14-20261014": 200
+    }
+  },
+  "pairs": 100
+}
