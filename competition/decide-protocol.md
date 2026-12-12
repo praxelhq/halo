@@ -1,7 +1,7 @@
 # Muse Decide evaluation protocol
 
 We are testing whether training Muse to identify the source of missing evidence
-transfers to unfamiliar policy questions. All additional cases are fictional.
+transfers to unfamiliar policy questions. The generated policy cases are fictional.
 The separate UPSC packet is excluded. This protocol precedes model scoring.
 
 ## Development decision
@@ -23,7 +23,7 @@ results. The original adapter remains the reproducible hiring entry.
 
 ## Transfer test
 
-A separate author builds 40 fictional policy groups with four evidence views
+A separate Codex agent builds 40 fictional policy groups with four evidence views
 each. Each group uses a fixed choice order. Score the original Muse model, the
 seed-1701 hiring adapter, the three new fits, MetaEncoder, Jev, Gemini Decision,
 OpenAI Decisions and Perplexity Decider. Each system receives only the state,
