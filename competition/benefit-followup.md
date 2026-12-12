@@ -1,4 +1,4 @@
-# Private follow-up on partial evidence
+# Follow-up on partial evidence
 
 The NYC study exposed a failure when one preference was settled and another could still change the answer. Its scores and the original Praxy study are first-version results. The follow-up asks whether a size-matched curriculum can teach the logical distinction between missing information that matters and missing information that cannot affect an answer.
 
