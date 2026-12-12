@@ -84,7 +84,8 @@ def transfer_decide(model: str):
             raise FileNotFoundError(adapter)
         options = ["--adapter", str(adapter)]
     if model == "decide":
-        files.extend([DATA / "sharc-test.jsonl", DATA / "confirm.jsonl", DATA.parent / "wanli90.jsonl"])
+        files.extend(DATA / f"{name}.jsonl" for name in ("sharc-test", "confirm", "reviewed", "worksite"))
+        files.append(DATA.parent / "wanli90.jsonl")
     subprocess.run(
         [sys.executable, SCRIPTS / "study.py", "score", _checkpoint(), out / "combined.jsonl", *files, *options],
         check=True,

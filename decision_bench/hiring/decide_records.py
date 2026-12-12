@@ -97,9 +97,16 @@ def transfer(data, runs, dest):
 
     regression = {}
     records = read_rows(runs / "transfer/decide/combined.jsonl")
-    for path in (data / "sharc-test.jsonl", data / "confirm.jsonl", data.parent / "wanli90.jsonl"):
+    paths = [data / f"{name}.jsonl" for name in ("sharc-test", "confirm", "reviewed", "worksite")]
+    for path in [*paths, data.parent / "wanli90.jsonl"]:
         rows = [safe(r) for r in records if r["suite"] == path.stem]
-        regression[path.stem] = {"correct": _counts(path, rows), "n": len(rows), "source_sha256": _hash(path)}
+        _counts(path, rows)
+        labels = [r for r in read_rows(path) if r.get("split", "test") == "test"]
+        answers = {r["id"]: r["choice"] for r in rows}
+        correct = Counter(r["group"] for r in labels if answers[r["id"]] == r["gold"])
+        regression[path.stem] = {"correct": sum(correct.values()), "n": len(labels), "source_sha256": _hash(path)}
+        if path.stem == "worksite":
+            regression[path.stem]["pairs_correct"] = sum(n == 2 for n in correct.values())
         write_rows(dest / f"regression-{path.stem}.jsonl", rows)
     _write(dest / "regression.json", regression)
 

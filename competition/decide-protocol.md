@@ -61,3 +61,6 @@ with a three-choice menu (yes, no, or obtain the relevant evidence).
 For both suites, collect comparator outputs without inspecting their scores
 until the development decision is recorded. Check ShARC and WANLI on the
 designated candidate as regressions on previously seen evaluation sets.
+Also check whether the new raw choices retain the original skill on the
+63 reviewed job-term questions and 35 pairs of workplace excerpts. These
+are previously examined cases, scored separately from both transfer sets.
