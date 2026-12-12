@@ -28,7 +28,11 @@ for (const [id, rows] of [["results-body", study.results], ["nyc-body", study.ny
     byId(id).append(tr);
   }
 }
-for (const [id, value] of Object.entries(study.notes)) byId(id).textContent = value;
+for (const [id, value] of Object.entries(study.notes)) {
+  byId(id).textContent = id === "platforms" ? "In the hiring study, " + value : value;
+}
+const ruleScore = model => study.results.find(([name]) => name === study.models[model])[1];
+byId("primary-score").textContent = "ShARC " + ruleScore("base") + " → " + ruleScore("trained") + " of 160 · ";
 render();
 
 const workActions = {

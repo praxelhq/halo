@@ -1,0 +1,223 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --sheet: #fffefa;
+  --ink: #162e27;
+  --text: #344b44;
+  --secondary: #536860;
+  --line: #d2dbd4;
+  --edge: #abbfb4;
+  --green: #165740;
+  --wash: #edf3ec;
+  --active: #e0efe5;
+  --correct: #196344;
+  --incorrect: #a43425;
+  --highlight: #f7e3a7;
+  --focus: #1b735a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+main, header, footer { max-width: 1240px; margin: auto; padding-inline: 36px }
+a { color: var(--green); text-underline-offset: 3px }
+a:hover { text-decoration-thickness: 2px }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2 { font: 400 clamp(32px, 3.5vw, 44px)/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(52px, 6.3vw, 84px); letter-spacing: -.05em }
+h3 { font-size: 18px; line-height: 1.28; letter-spacing: -.02em; font-weight: 600 }
+p { color: var(--text); text-wrap: pretty }
+.caption { font-size: 13px; color: var(--secondary); line-height: 1.45 }
+.label { font: 600 11px/1.4 var(--mono); color: var(--green); letter-spacing: .08em; text-transform: uppercase }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { display: block; padding: 12px }
+header, footer, nav, .brand, .toolbar, .controls, .readout, .legend {
+  display: flex; align-items: center; gap: 16px;
+}
+header, footer, .toolbar, .readout { justify-content: space-between }
+header { border-bottom: 1px solid var(--line); min-height: 68px }
+.brand, nav a { text-decoration: none; color: var(--ink); font-weight: 600; min-height: 44px }
+.brand { gap: 10px; font-size: 19px; letter-spacing: -.025em }
+.brand svg { color: var(--green) }
+.brand span { padding-left: 12px; border-left: 1px solid var(--edge); color: var(--secondary); font-size: 14px; letter-spacing: normal }
+nav { gap: 24px }
+nav a { display: flex; align-items: center; font-size: 14px }
+nav a:hover { color: var(--green); text-decoration: underline }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 24px 28px }
+.intro p, .hiring-intro p { max-width: 59ch; font-size: 18px; line-height: 1.5 }
+.intro > div { max-width: min(57%, 68ch) }
+.intro p { font-size: 17px }
+.primary-result { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600 }
+.small-view, #snapshot { display: none }
+section, .hiring-intro { padding-block: 44px; border-top: 1px solid var(--line); scroll-margin-top: 12px }
+section > p, #policy-scores p { max-width: 82ch; margin-top: 12px }
+#decide { padding-top: 20px }
+.toolbar { margin-bottom: 16px }
+.toolbar h2 { font: 600 22px/1.25 var(--sans); letter-spacing: -.03em }
+.controls { gap: 6px }
+button, select {
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 6px;
+  font: 500 14px/1.25 var(--sans);
+  min-height: 44px;
+  cursor: pointer;
+}
+button { transition: transform .14s cubic-bezier(.23,1,.32,1) }
+button:hover, select:hover { background: var(--wash); border-color: var(--green) }
+button:active { transform: scale(.97) }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+select { display: block; width: 100%; min-width: 0; padding: 8px 12px; text-overflow: ellipsis }
+.controls select { width: 252px; font-variant-numeric: tabular-nums }
+.controls button { display: grid; place-items: center; flex: 0 0 44px }
+.controls svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.viewer, .case {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.record, .comparison, .case article { min-width: 0; padding: 24px }
+.record, .case article:first-child { background: var(--wash); border-radius: 11px 0 0 11px; border-right: 1px solid var(--line) }
+.record h3 { margin-top: 12px; font: 400 26px/1.15 var(--serif); letter-spacing: -.02em }
+#policy-evidence { margin-top: 16px; white-space: pre-wrap; font-size: 15px; line-height: 1.6 }
+mark { color: var(--ink); background: var(--highlight) }
+#change-key, .comparison > p { margin-top: 8px }
+.expected { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line) }
+#expected { margin-top: 4px; color: var(--ink); font-weight: 600; line-height: 1.45 }
+details { font-size: 14px; color: var(--text); margin-top: 8px }
+summary { color: var(--green); font-weight: 600; cursor: pointer; padding-block: 10px; min-height: 44px }
+summary:hover { text-decoration: underline; text-underline-offset: 3px }
+dt { margin-top: 8px; font-weight: 600 }
+code { font: 13px/1.5 var(--mono); overflow-wrap: anywhere }
+#policy-id { display: block; margin-top: 16px; color: var(--secondary) }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.35 }
+th, td { padding: 12px 10px; border-bottom: 1px solid var(--line) }
+th { color: var(--secondary); font-size: 13px; font-weight: 600 }
+tbody th { color: var(--ink); font-size: inherit; font-weight: 500 }
+th:first-child, td:first-child { padding-left: 0 }
+.matrix { margin-top: 16px; table-layout: fixed; font-size: 14px }
+.matrix th:first-child { width: 26% }
+.matrix td, .matrix th:not(:first-child) { text-align: center; padding: 8px 2px }
+.matrix tbody th { padding-block: 9px }
+.matrix thead th:not(:first-child) { padding: 0; vertical-align: bottom }
+.matrix thead button {
+  width: 100%; min-height: 48px; display: block; border: 0; border-radius: 6px 6px 0 0;
+  background: transparent; color: var(--green); font-weight: 600; font-size: 13px; text-wrap: balance;
+}
+.matrix button:hover { background: var(--active) }
+.matrix button[aria-pressed=true] { background: var(--green); color: var(--sheet) }
+.matrix button:focus-visible { outline-offset: -4px; outline: 2px dashed currentColor }
+.matrix .current { background: var(--active) }
+.matrix tbody tr:first-child { font-weight: 600; background: var(--wash) }
+.matrix tbody tr:first-child th { padding-left: 8px; font-weight: 600 }
+.matrix tbody tr:first-child .current { color: var(--green) }
+.right, .wrong { display: inline-flex; align-items: center; gap: 5px; font-weight: 500 }
+.right { color: var(--correct) }
+.wrong { color: var(--incorrect) }
+.right::before, .wrong::before { font: 600 14px/1 var(--sans); flex: none }
+.right::before { content: "✓" }
+.wrong::before { content: "×"; font-size: 17px }
+.legend { margin-top: 8px; flex-wrap: wrap; gap: 4px 16px }
+#disagree { color: var(--green); margin-left: auto; background: transparent; border: none; font-size: 13px; font-weight: 600 }
+#disagree:hover { text-decoration: underline; text-underline-offset: 3px }
+.readout { margin-top: 12px; font-size: 14px; font-weight: 600 }
+.readout p { font-weight: 400 }
+#policy-scores { margin-top: 44px; scroll-margin-top: 24px }
+#policy-scores h3 { font-size: 23px }
+#policy-scores p + h3 { margin-top: 32px }
+.tablewrap { overflow-x: auto; margin-top: 20px }
+.tablewrap table { min-width: 670px }
+.tablewrap td:not(:first-child), .tablewrap th:not(:first-child) { text-align: right; white-space: nowrap }
+.tablewrap tr:hover { background: var(--wash) }
+#policy-scores .caption { max-width: 95ch }
+.hiring-intro .label, #results .label { margin-bottom: 12px }
+.hiring-intro h2 { font-size: clamp(36px, 5vw, 62px) }
+.hiring-intro p { margin-top: 16px; max-width: 76ch }
+.filters { display: grid; grid-template-columns: 2fr 1.2fr 1.35fr; gap: 16px; margin: 24px 0 16px }
+label { min-width: 0; font-size: 14px; color: var(--secondary); font-weight: 600 }
+label select { margin-top: 6px }
+.case { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.case p, .case table { margin: 12px 0 }
+.outcome { font-weight: 600; color: var(--green) }
+ol { padding-left: 1.35em; margin: 12px 0 }
+li { padding-bottom: 8px }
+li small { display: block; color: var(--secondary); font-size: 14px }
+#method h3 { margin-top: 28px }
+footer { padding-block: 20px 36px; color: var(--secondary); border-top: 1px solid var(--line); font-size: 14px }
+@media (max-width: 1100px) {
+  main, header, footer { padding-inline: 24px }
+  .record, .comparison, .case article { padding: 20px }
+  .matrix { font-size: 13px }
+}
+@media (max-width: 960px) {
+  .viewer { grid-template-columns: 1fr }
+  #view-name { display: none }
+  .small-view { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+  .small-view select { margin: 0; width: 56%; max-width: 260px }
+  #snapshot:not(:empty) { display: flex; margin-top: 16px; gap: 12px; font-size: 13px; color: var(--secondary) }
+  #snapshot > div { display: grid; gap: 2px; min-width: 0; flex: 1 }
+  #snapshot > div + div { border-left: 1px solid var(--line); padding-left: 12px }
+  #snapshot .right, #snapshot .wrong { font-size: 16px; font-weight: 600 }
+  .record { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 11px 11px 0 0 }
+  .intro p { font-size: 16px }
+  nav { gap: 16px }
+  .matrix { font-size: 14px }
+  .filters { grid-template-columns: 1fr 1fr }
+  .filters label:first-child { grid-column: 1/-1 }
+}
+@media (max-width: 780px) {
+  header { flex-wrap: wrap; padding-top: 8px; gap: 0 }
+  nav { width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto }
+  nav a { font-size: 13px; white-space: nowrap }
+  .intro { display: block; padding-block: 20px 24px }
+  .intro > div, .intro p { max-width: none }
+  .intro p { margin-top: 12px }
+  .toolbar { align-items: flex-start; flex-direction: column; gap: 12px }
+  .toolbar h2 { font-size: 20px }
+  .controls { width: 100% }
+  .controls select { width: auto; flex: 1 }
+  select { font-size: 16px }
+  .case { grid-template-columns: 1fr }
+  .case article:first-child { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 11px 11px 0 0 }
+  section, .hiring-intro { padding-block: 32px }
+  .filters { grid-template-columns: minmax(0, 1fr) }
+  .readout { align-items: flex-start; flex-direction: column; gap: 4px }
+}
+@media (max-width: 620px) {
+  main, header, footer { padding-inline: 16px }
+  .record, .comparison, .case article { padding: 16px }
+  .record h3 { font-size: 24px }
+  .matrix, .matrix thead button { font-size: 12px }
+  nav a[href="#workplace"], #primary-score { display: none }
+  .matrix thead button { min-height: 56px; padding: 4px 2px }
+  .matrix th:first-child { width: 26%; overflow-wrap: anywhere; padding-right: 4px }
+  .matrix tbody td, .matrix tbody th { padding-block: 8px }
+  .matrix tbody tr:first-child th { padding-left: 2px }
+  .matrix .right, .matrix .wrong { flex-direction: column; gap: 2px }
+  .matrix .right::before, .matrix .wrong::before { line-height: 16px }
+  .caption { font-size: 12px }
+}
+@media (max-width: 399px) {
+  .comparison { padding-inline: 8px }
+  .matrix thead button { overflow-wrap: anywhere; padding-inline: 0 }
+  .small-view { font-size: 13px }
+}
+@media (max-width: 360px) {
+  .matrix, .matrix thead button { font-size: 11px }
+  .small-view select { font-size: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none }
+}
