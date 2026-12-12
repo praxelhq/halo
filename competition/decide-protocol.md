@@ -38,3 +38,17 @@ unsupported verdicts and requests directed to the wrong source. Report paired
 20261213. Keep failed predictions in the denominator. These intervals describe
 variation across generated groups, not generalization to arbitrary domains.
 Record test hashes and freeze the cases before inference.
+
+The locked transfer file has SHA-256
+`967efdcf0fe30164d2aee1e1b6c4c001ed9129dbcfeab725fb0cb7c65df11826`.
+The sectors are museum loans, freight, conference exhibits and community
+gardens. The generated test and training rules share the two-condition logical
+structure. This is a transfer test of vocabulary, phrasing and evidence views.
+It cannot establish performance on arbitrary rules or independent human cases.
+
+For a second, exploratory check, use 100 original questions from BoolQ
+validation, half with each answer. Pair the answer-bearing passage with an
+unrelated passage. Score whether the model answers the original question and
+requests the correct source for the unrelated passage. Keep these results
+separate from the primary measure. Record the generation and source hashes
+before making any model calls on them.
