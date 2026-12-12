@@ -1,0 +1,59 @@
+{
+  "advance": true,
+  "designated_seed": 1701,
+  "input_sha256": "e97e104c7f0020cfdaf98f29c9c12f1d05e58ea2b32d93d47391959da2dcc0f7",
+  "seeds": [
+    {
+      "adapter_sha256": "d16c7aba5683028e5e91e8a9afa45c83d41d676022486a15c84b1bdb7884d99f",
+      "base": {
+        "decide-dev": 59,
+        "sharc-dev": 48
+      },
+      "original": {
+        "decide-dev": 88,
+        "sharc-dev": 52
+      },
+      "seed": 1701,
+      "steps": 125,
+      "trained": {
+        "decide-dev": 126,
+        "sharc-dev": 53
+      }
+    },
+    {
+      "adapter_sha256": "dd3317729f9e0c54d1d3e0c733ae1b281b73a635bd7f51e8b1377e399569b19d",
+      "base": {
+        "decide-dev": 59,
+        "sharc-dev": 48
+      },
+      "original": {
+        "decide-dev": 95,
+        "sharc-dev": 51
+      },
+      "seed": 1702,
+      "steps": 125,
+      "trained": {
+        "decide-dev": 126,
+        "sharc-dev": 50
+      }
+    },
+    {
+      "adapter_sha256": "f30e927e2c67e204f622180aed6db94fc9a2b42231ccf740538362ef4bbda653",
+      "base": {
+        "decide-dev": 59,
+        "sharc-dev": 48
+      },
+      "original": {
+        "decide-dev": 94,
+        "sharc-dev": 53
+      },
+      "seed": 1703,
+      "steps": 125,
+      "trained": {
+        "decide-dev": 121,
+        "sharc-dev": 50
+      }
+    }
+  ],
+  "sharc_delta_total": -3
+}
