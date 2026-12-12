@@ -43,7 +43,9 @@ def text_rule(state):
         return "no"
     if re.search(r"in-office (?:presence|days)|work (?:from|in) (?:the|our) .*office|office .{0,24}days|onsite", text):
         return "no"
-    if re.search(r"remote[- ]first|all-remote|fully distributed team|remote (?:role|position)|(?:is|work) remot", text):
+    if re.search(
+        r"remote[- ]first|all-remote|fully distributed team|remote (?:role|position)|(?:is|work) remot", text
+    ):
         return "yes"
     if re.search(r"work from anywhere|natively remote", text):
         return "yes"

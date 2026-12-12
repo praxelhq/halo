@@ -1,4 +1,4 @@
-"""Score named text choice questions against a shared state with the selected hiring adapter."""
+"""Score named text choice questions against shared evidence with a pinned Muse adapter."""
 
 import argparse
 import json
@@ -14,7 +14,12 @@ BASE_REV = "1297fd7dfeac4598948a5d15886968435c81c2b7"
 ADAPTER = "praxelhq/halo-muse-hiring-decisions"
 ADAPTER_REV = "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"
 BENEFIT_REV = "0d60a2f5ba3f9ceb4c916fbd54aa46c35a93553e"
-PROFILES = ("primary", "posting-clarification")
+DECIDE_REV = "aba4d35f9200d39b209b5cd221d2915298acd14f"
+PROFILES = {
+    "primary": (ADAPTER_REV, ""),
+    "posting-clarification": (BENEFIT_REV, "variants/benefit-1701/"),
+    "decide": (DECIDE_REV, "variants/decide-1701/"),
+}
 
 
 def questions(request, profile="primary"):
@@ -56,13 +61,15 @@ def decide(model, request, profile="primary"):
 
 
 def load_model(profile, checkpoint=None, adapter=None):
+    if profile not in PROFILES:
+        raise ValueError("Unknown decision profile")
+
     from decide import GlimmerChoices  # noqa: PLC0415
     from huggingface_hub import snapshot_download  # noqa: PLC0415
 
     checkpoint = checkpoint or snapshot_download(BASE, revision=BASE_REV)
     if adapter is None:
-        subdir = "variants/benefit-1701/" if profile == "posting-clarification" else ""
-        revision = BENEFIT_REV if subdir else ADAPTER_REV
+        revision, subdir = PROFILES[profile]
         files = [subdir + name for name in ("adapter_config.json", "adapter_model.safetensors")]
         adapter = Path(snapshot_download(ADAPTER, revision=revision, allow_patterns=files)) / subdir
     return GlimmerChoices(checkpoint, adapter)

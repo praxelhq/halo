@@ -1,0 +1,15 @@
+{
+  "state": "Traveling prints. Both conditions are mandatory. Terms on file: public opening days (minimum 18), prints requested (maximum 14).\nRequest from the borrowing curator: public opening days unreported, prints requested = 14. Sent on 4 May.",
+  "questions": {
+    "loan": {
+      "type": "choice",
+      "instructions": "Does the loan qualify for this program? The only checks are a minimum for public opening days and a maximum for prints requested. Use only the record. Seek more information only if needed.",
+      "criteria": {
+        "desk": "Get the applicable policy limit from the museum registrar.",
+        "yes": "Confirm that the request qualifies.",
+        "no": "Tell the requester the terms are not met.",
+        "person": "Ask the borrowing curator to provide an application detail."
+      }
+    }
+  }
+}
