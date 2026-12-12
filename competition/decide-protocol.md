@@ -1,0 +1,40 @@
+# Muse Decide evaluation protocol
+
+We are testing whether training Muse to identify the source of missing evidence
+transfers to unfamiliar policy questions. All additional cases are fictional.
+The separate UPSC packet is excluded. This protocol precedes model scoring.
+
+## Development decision
+
+Keep the original submission and its ShARC measurements fixed. Train a second
+rank-16 adapter with the same one-epoch Halo recipe, once per seed 1701, 1702
+and 1703. Seed 1701 is the designated candidate in advance. The other fits
+measure variation and cannot replace it. Of 2,048 input rows, 1,280 come from
+the existing ShARC training subset and 768 are generated. Halo reserves 2.5%
+internally. The input SHA-256 is
+`e97e104c7f0020cfdaf98f29c9c12f1d05e58ea2b32d93d47391959da2dcc0f7`.
+
+Compare each fit to its matching original adapter on 128 new development
+questions and the existing 64 ShARC development questions. Advance Muse Decide
+as a separate cross-domain model if it improves on the new questions in at
+least two seeds, seed 1701 improves, and the mean ShARC loss is no more than
+three answers per seed. Otherwise report it as an experiment. Retain all
+results. The original adapter remains the reproducible hiring entry.
+
+## Transfer test
+
+A separate author builds 40 fictional policy groups with four evidence views
+each. Each group uses a fixed choice order. Score the original Muse model, the
+seed-1701 hiring adapter, the three new fits, MetaEncoder, Jev, Gemini Decision,
+OpenAI Decisions and Perplexity Decider. Each system receives only the state,
+question and four choices. Use the raw highest-scoring choice with no
+calibration. Use the same prompt fields and shuffled action order for all
+systems. No model or prompt changes follow exposure to these results.
+
+The primary measure is the designated candidate's number correct out of 160
+versus base Muse. Report all four views correct together, unnecessary questions,
+unsupported verdicts and requests directed to the wrong source. Report paired
+95% intervals using 2,000 draws of whole groups within each domain, with seed
+20261213. Keep failed predictions in the denominator. These intervals describe
+variation across generated groups, not generalization to arbitrary domains.
+Record test hashes and freeze the cases before inference.
