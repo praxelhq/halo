@@ -52,3 +52,12 @@ unrelated passage. Score whether the model answers the original question and
 requests the correct source for the unrelated passage. Keep these results
 separate from the primary measure. Record the generation and source hashes
 before making any model calls on them.
+
+The BoolQ pairs have SHA-256
+`d97f98db22e2962c414e08bbb1368194fee5bbe7eb77cb1b400e8dd53ccb8c38`,
+from the validation file at revision
+`35b264d03638db9f4ce671b711558bf7ff0f80d5`. Compare the same systems
+with a three-choice menu (yes, no, or obtain the relevant evidence).
+For both suites, collect comparator outputs without inspecting their scores
+until the development decision is recorded. Check ShARC and WANLI on the
+designated candidate as regressions on previously seen evaluation sets.

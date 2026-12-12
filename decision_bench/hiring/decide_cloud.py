@@ -46,3 +46,47 @@ def fit_decide(seed: int = 1701):
         )
     finally:
         volume.commit()
+
+
+EVALUATIONS = {
+    "decide-test": "967efdcf0fe30164d2aee1e1b6c4c001ed9129dbcfeab725fb0cb7c65df11826",
+    "decide-external": "d97f98db22e2962c414e08bbb1368194fee5bbe7eb77cb1b400e8dd53ccb8c38",
+}
+
+
+@app.function(image=hiring_image, gpu="B200", cpu=6, memory=32768, timeout=1500, volumes={MOUNT: volume}, retries=0)
+def transfer_decide(model: str):
+    """Collect one raw decision per case, in the menu order frozen for its group."""
+    if model not in {"base", "scale", "native", "decide", "decide-1702", "decide-1703"}:
+        raise ValueError("Unknown transfer comparator")
+    data = DATA / "decide-v1"
+    files = []
+    for suite, expected in EVALUATIONS.items():
+        source = data / (suite + ".jsonl")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Unexpected {suite} hash")
+        files.append(source)
+    out = ROOT / "decide-transfer-v1" / model
+    out.mkdir(parents=True, exist_ok=True)
+    if model == "native":
+        sys.path.insert(0, str(SCRIPTS))
+        from native import evaluate  # noqa: PLC0415
+
+        for suite in EVALUATIONS:
+            evaluate(Path(_checkpoint(native=True)), data, out, suite_only=suite)
+            volume.commit()
+        return
+    options = []
+    if model != "base":
+        family, _, seed = model.partition("-")
+        adapter = ROOT / f"hiring-{family}-v1-{seed or '1701'}" / "adapter"
+        if not (adapter / "adapter_model.safetensors").is_file():
+            raise FileNotFoundError(adapter)
+        options = ["--adapter", str(adapter)]
+    if model == "decide":
+        files.extend([DATA / "sharc-test.jsonl", DATA / "confirm.jsonl", DATA.parent / "wanli90.jsonl"])
+    subprocess.run(
+        [sys.executable, SCRIPTS / "study.py", "score", _checkpoint(), out / "combined.jsonl", *files, *options],
+        check=True,
+    )
+    volume.commit()
