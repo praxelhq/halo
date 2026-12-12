@@ -1,28 +1,28 @@
-# Hiring evidence decisions with Muse Glimmer
+# Muse Decide — when should an agent ask for evidence?
 
 Team lead: @praxelhq
 
 Track: ft-meta · Model: `meta-models/Muse-Glimmer-30B` · Public fork branch: work
 
-We trained Meta Muse Glimmer with Halo to answer a question about a stated job requirement, look up the employer’s terms, or ask the applicant for missing evidence. The agent scores the caller’s permitted actions. Every applicant history is fictional. A replay shows the chosen actions and the evidence returned. [Study and case replay](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
+A curator requests the maximum number of prints. A missing opening-period rule matters. Ask for one more print and the visible limit settles the case. We trained Muse Glimmer with Halo to choose between answering, checking a rule and asking a person. [Try both requests and inspect failures](https://huggingface.co/spaces/praxelhq/halo-hiring-evidence)
 
-## Results
+## Submitted hiring model
 
-On one B200 with identical menus, the selected adapter raised balanced ShARC accuracy from **113/160 to 127/160** and frozen-rule accuracy from **196/320 to 241/320**. On NYC job terms, supported answers rose from **292/384 to 351/384**. On the Praxy cases they fell from **30/36 to 27/36**. On externally reviewed posting terms, the adapter scored **37/63**, compared with **35/63** for base Muse. The hosted decision APIs were stronger on that test. A separate training experiment improved simulated hiring workflows while exposing the same difficulty with unspecified employer terms. [Benchmark methods](hiring-study.md) · [External labels](reviewed-postings.md) · [Follow-up experiment](benefit-followup.md)
+One epoch of rank-16 LoRA combined 1,792 ShARC examples and 256 fictional hiring decisions. With identical menus on one B200, seed 1701 raised accuracy from **113/160 to 127/160** on balanced ShARC and **196/320 to 241/320** on disjoint rules. Supported answers rose from 292/384 to 351/384 on simulated NYC job cases and fell from 30/36 to 27/36 on Praxy. All applicants are fictional. [Methods and controls](hiring-study.md) · [NYC results](nyc-hiring-transfer.md)
 
-On 48 fresh federal postings, the challenger with its previously fitted clarification threshold answered all 48 visible job terms and asked the employer about all 48 withheld terms. Jev got both actions right on 42 postings. Across four choice orders the challenger got 44 pairs consistently right and Jev got 37. A rule written for the three structured fields also got all 48 pairs right in the original test. On the separately reviewed free-text questions, the calibrated challenger scored 54/63, Jev 55/63 and Gemini 58/63. [Frozen federal test](federal-clarification.md) · [Free-text results](reviewed-postings.md)
+## Can it tell who knows the missing fact?
 
-On 35 fresh job listings from 16 employers, a workplace-specific Muse adapter got both the explicit-policy answer and the missing-evidence referral right for 30 listings. Calibrated base Muse got 18 pairs, the designated adapter 26, a frozen text rule 33 and Jev 34. Two repeat fits completed 32 and 30 of the same 35 pairs. The primary seed referred all 35 insufficient excerpts. It also asked for clarification on five that already stated the policy. [Employer excerpts and all comparators](workplace-study.md)
+We trained a separate adapter on 1,280 ShARC and 768 fictional policy decisions. On 40 new groups with four evidence views each, Muse Decide improved from **71/160 to 143/160** over base Muse. The original hiring adapter scored 81, Jev 121, Gemini 143 and Perplexity 159. The other training seeds scored 147 and 144. Unsupported verdicts fell from **74/80 to 11/80**. The model found the right source for 40/40 explicit gaps and 28/40 silent ones. The generated cases share the training rules’ two-condition logic.
 
-## Platforms used
-
-Each Halo training and evaluation job used one Modal B200. OpenRouter served 14,028 hiring benchmark calls to Jev, Gemini, OpenAI and Perplexity. White Circle scored 640 proposed actions across 128 fictional states for the reward experiment. Hugging Face hosts the adapters, training inputs, evaluator and write-up. The manifest credits the datasets and employer sources.
+On paired BoolQ passages, both decisions were correct on 91/100 questions versus 75/100 for base Muse. Unrelated passages are artificial controls. [Protocol](decide-protocol.md) · [All comparisons and limitations](decide-study.md)
 
 ## Reproduce
 
-Run the manifest’s `run.command` in the Halo Blackwell image. To retrain, run `python decision_bench/hiring/retrain.py scale /tmp/halo-hiring --seed 1701`. To try named questions, run `python decision_bench/hiring/ask.py decision_bench/hiring/example-request.json`. To serve the challenger’s employer-clarification policy locally, run `python decision_bench/hiring/serve.py --profile posting-clarification`. [Manifest](submission.yaml) · [Example response](../decision_bench/results/hiring/example-response.json) · [HTTP request example](hiring-study.md#run-the-hiring-decisions-endpoint-locally)
+Run `run.command` from the [manifest](submission.yaml) in the Halo Blackwell image. [Three alternating pairs](../decision_bench/results/hiring/public-replay.json) reproduced the headline scores in 266.27 seconds including downloads. A fresh training run scored 126/160. For the separate adapter run `python decision_bench/hiring/decide_evaluate.py /tmp/decide --model decide --with-boolq`. [Public replay](../decision_bench/results/hiring/decide-v1/public-replay.json)
 
-Across six alternating evaluations, base Muse scored 113/160 and the designated weights scored 127/160 every time. The first four passes took 237 seconds including the public base download, with private study files staged. Training again from scratch scored 126/160. Anonymous retrieval of the study files and adapter is the remaining release check. [Evaluation receipt](../decision_bench/results/hiring/judge-cache-replay.json) · [Training receipt](../decision_bench/results/hiring/clean-training-replay.json)
+## Platforms used
+
+Modal ran one B200 per training or model evaluation job. OpenRouter served 15,468 calls to four decision APIs. White Circle graded 640 actions over 128 fictional states for the offline reward comparison. The manifest credits the original datasets, models and employer sources.
 
 ## Acknowledgment
 

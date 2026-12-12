@@ -27,4 +27,3 @@ The 96 postings span 32 agencies. The table counts cases. The last two columns s
 The selected adapter gained 59 supported answers over base Muse, or 15.36 percentage points. The paired 95% interval from resampling the 32 agencies was +13.03 to +18.07 points. Its 33 misses were premature answers with matching hours and unresolved pay. The hand-written rule answered every case correctly after gathering both records, but asked the applicant 48 unnecessary questions. Jev answered all 384 cases with the correct first action.
 
 The public vacancies supply the job terms. Applicant preferences and wording come from a fixed generator. Performance on these templates leaves open how models handle novel wording or ambiguous vacancy terms. [All subset scores and intervals](../decision_bench/results/hiring/nyc/summary.json)
-

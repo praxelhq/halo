@@ -31,10 +31,10 @@ track: "ft-meta"
 partner_tracks: ["modal", "openrouter", "white-circle"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "When should a hiring agent ask? Post-training Muse Glimmer to select evidence actions"
+title: "Muse Decide — when should an agent ask for evidence?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Train Muse Glimmer with Halo on rule decisions and fictional employment terms. Compare three supervised curricula and a matched offline reward experiment on independent rules, recruiting fixtures and interactive cases from public job descriptions."
+description: "Train Muse Glimmer with Halo to answer, ask a person or check a rule. The submitted adapter learns from ShARC and fictional job requirements. A separate three-seed experiment tests whether the skill transfers when the source of the missing evidence changes."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,7 +58,7 @@ run:
   config: "decision_bench/hiring/glimmer-hiring.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: 5        # B200, initially empty public base cache, private study files staged.
+  minutes: 5        # Conservative estimate including download. All six public passes took 266.27 seconds.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -127,9 +127,8 @@ finetune:
   dataset_code: "decision_bench/hiring/scale.py"
   generated_with: ["OpenAI Codex: GPT-6"]
   eval_command: "python -c \"import hashlib, subprocess, sys; from huggingface_hub import hf_hub_download; p=hf_hub_download('praxelhq/halo-hiring-evidence-data','evaluate.pyz',repo_type='dataset',revision='f11ad85d7e85883caf03f380b9692ce823bbfdf6'); assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='6f416c70bf5469b2bf4ac50d8f3c7124fde8f306f6606ca65bd1320ac00c7df3'; subprocess.run([sys.executable,p,'--submission','competition/submission.yaml'],check=True)\""
-  eval_data: "Checksum-pinned ShARC test and disjoint confirmation sets on the dataset Hub. See competition/hiring-study.md for WANLI, Praxy and Jev fixture protocols."
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  eval_data: "Checksum-pinned ShARC test and disjoint confirmation sets on the dataset Hub. See competition/hiring-study.md for hiring checks and competition/decide-study.md for the separate fictional policies and BoolQ controls."
+  post: "https://x.com/Pushpakteja/status/2131856441606877403"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -137,7 +136,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Halo training and evaluation used one Modal B200 per job. OpenRouter served 14,028 hiring benchmark calls to four decision APIs. White Circle scored 640 actions from 128 fictional states for the reward comparison."
+  used: "Modal ran Halo training and evaluation on one B200 per model job, including nine initial supervised fits and three Muse Decide fits. OpenRouter served 15,468 calls to four decision APIs across 14,028 hiring, 640 policy and 800 reading decisions. White Circle scored 640 actions from 128 fictional states for the offline reward comparison."
   url: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
   video: ""
 
@@ -155,7 +154,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -178,24 +177,39 @@ builds_on:
   - "City of New York, Jobs NYC Postings, 96 source-linked public vacancies. https://data.cityofnewyork.us/City-Government/Jobs-NYC-Postings/kpav-sd4t"
   - "US Office of Personnel Management, USAJOBS Historic Job Announcements, 48 source-linked postings. https://developer.usajobs.gov/api-reference/get-api-historicjoa"
   - "Employer-authored work-location passages from 35 listings at 16 employers. Individual sources and employer metadata are in decision_bench/hiring/worksite.tsv. https://developers.ashbyhq.com/docs/public-job-posting-api"
+  - "Clark et al., BoolQ validation split and Wikipedia contributors, CC BY-SA 3.0. We selected 100 questions and added unrelated passage controls. https://huggingface.co/datasets/google/boolq/tree/35b264d03638db9f4ce671b711558bf7ff0f80d5"
 writeup: "https://huggingface.co/spaces/praxelhq/halo-hiring-evidence"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md", "competition/reviewed-postings.md", "competition/benefit-followup.md", "competition/federal-clarification.md", "competition/workplace-study.md"]
+artifacts: ["decision_bench/results/hiring/", "decision_bench/results/", "competition/hiring-study.md", "competition/nyc-hiring-transfer.md", "competition/reviewed-postings.md", "competition/benefit-followup.md", "competition/federal-clarification.md", "competition/workplace-study.md", "competition/decide-protocol.md", "competition/decide-study.md", "competition/decide-external-source.md"]
 agents: [{name: "OpenAI Codex", model: "GPT-6"}]
-notes: "The full comparison and all seed-specific measurements are in decision_bench/results/hiring/. Each action scores one employment condition. The work uses fictional applicants and public posting criteria."
-limitations: "Public pretraining exposure is unknown. The interactive test includes three related fictional applicant histories per job across twelve postings. The selected adapter loses three supported final answers on this suite. The separately designed UPSC cases await two independent reviewers."
+notes: "The root hiring adapter is the official checkpoint. Muse Decide is a separate variant fixed by the development decision in 370409d3. All ten comparisons and per-case records are under decision_bench/results/hiring/decide-v1/. The demo replays eight systems and reports both repeat fits."
+limitations: "Pretraining exposure is unknown. The hiring adapter lost three supported answers on the Praxy cases. The new policy test uses generated labels and two-condition rules like those in training. BoolQ controls reuse unrelated passages. Earlier tests revisited with the variant are regression checks. All applicants are fictional. UPSC cases are excluded pending independent review."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
   model: "meta-models/Muse-Glimmer-30B"
+  rules_acknowledged: "@praxelhq, 2026-12-08"
   adapter_revision: "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"
   challenger_revision: "0d60a2f5ba3f9ceb4c916fbd54aa46c35a93553e"
   federal_pairs: "On 48 postings and 96 decisions, the calibrated challenger completed 48/48 pairs, Jev 42/48 and the structured field rule 48/48."
   federal_order: "Across four choice orders the challenger completed 44/48 pairs every time and Jev completed 37/48."
   reviewed_clarification: "On 63 official free-text decisions with development-fitted thresholds the challenger scored 54/63, Jev 55/63 and Gemini 58/63."
   fresh_training: "Training the designated seed again scored 126/160, compared with 113/160 for base Muse and 127/160 for the designated weights."
-  judge_replay: "Six alternating B200 evaluations returned 113/160 and 127/160 three times each. The first four took 237.10 seconds with an initially empty public base cache and staged private study files."
+  judge_replay: "Six alternating B200 evaluations returned 113/160 and 127/160 three times each in 266.27 seconds including all downloads. No credentials or preloaded files were needed."
+  workplace: "On 35 listings from 16 employers, workplace Muse completed 30/35 pairs, the frozen text rule 33/35 and Jev 34/35. The two repeats completed 32 and 30 pairs."
+  training: "One epoch of rank-16 LoRA. Of 2,048 examples, the hiring adapter received 1,792 ShARC examples and 256 fictional hiring decisions. Muse Decide received 1,280 ShARC examples and 768 fictional policy decisions."
+  decide_revision: "aba4d35f9200d39b209b5cd221d2915298acd14f"
+  decide_profile: "variants/decide-1701"
+  decide_train: "python decision_bench/hiring/decide_retrain.py /tmp/decide-fit --seed 1701"
+  decide_eval: "python decision_bench/hiring/decide_evaluate.py /tmp/decide --model decide --with-boolq"
+  decide_dev: "On 128 development policies the matched results were 88 to 126, 95 to 126 and 94 to 121. Mean ShARC development loss was one decision."
+  decide_test: "40 groups of four fictional policy decisions. Base 71/160, original 81/160, Muse Decide 143/160, Gemini 143/160, Jev 121/160, Perplexity 159/160, OpenAI 95/160 and MetaEncoder 77/160. Repeats 147/160 and 144/160."
+  decide_uncertainty: "Gain over base 45 percentage points, paired 95% interval +38.75 to +51.25 from 2,000 stratified group bootstrap draws."
+  decide_errors: "Guesses fell from 74/80 to 11/80. Ten of the 11 were rejections. Fully correct groups rose from 0/40 to 27/40. The model found the right source in 40/40 explicit gaps and 28/40 silent gaps."
+  decide_reading: "On 100 BoolQ questions, base completed 75/100 pairs, original 88/100 and Muse Decide 91/100. Gemini and Jev completed 99/100."
+  decide_regressions: "Previously seen evaluations with the separate variant gave ShARC 130/160 and 243/320, WANLI 70/90, reviewed postings 55/63 and workplace pairs 31/35."
+  decide_replay: "A clean download reproduced all 360 recorded choices on one B200."
