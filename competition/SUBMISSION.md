@@ -8,11 +8,11 @@ A curator requests the maximum number of prints. A missing opening-period rule m
 
 ## Submitted hiring model
 
-One epoch of rank-16 LoRA combined 1,792 ShARC examples and 256 fictional hiring decisions. With identical menus on one B200, seed 1701 raised accuracy from **113/160 to 127/160** on balanced ShARC and **196/320 to 241/320** on disjoint rules. Supported answers rose from 292/384 to 351/384 on simulated NYC job cases and fell from 30/36 to 27/36 on Praxy. All applicants are fictional. [Methods and controls](hiring-study.md) · [NYC results](nyc-hiring-transfer.md)
+One epoch of rank-16 LoRA combined 1,792 ShARC examples and 256 fictional hiring decisions. With identical menus on one B200, seed 1701 raised accuracy from **113/160 to 127/160** on balanced ShARC and **196/320 to 241/320** on disjoint rules. On simulated NYC job cases, correct first actions rose from 273/384 to 351/384 and supported final answers from 292/384 to 351/384. On Praxy, supported answers fell from 30/36 to 27/36. All applicants are fictional. [Methods and controls](hiring-study.md) · [NYC results](nyc-hiring-transfer.md)
 
 ## Can it tell who knows the missing fact?
 
-We trained a separate adapter on 1,280 ShARC and 768 fictional policy decisions. On 40 new groups with four evidence views each, Muse Decide improved from **71/160 to 143/160** over base Muse. The original hiring adapter scored 81, Jev 121, Gemini 143 and Perplexity 159. The other training seeds scored 147 and 144. Unsupported verdicts fell from **74/80 to 11/80**. The model found the right source for 40/40 explicit gaps and 28/40 silent ones. The generated cases share the training rules’ two-condition logic.
+We used OpenAI Codex (GPT-6) to generate fictional training cases. We trained a separate adapter on 1,280 ShARC and 768 fictional policy decisions. On 40 new groups with four evidence views each, Muse Decide improved from **71/160 to 143/160** over base Muse. In this separate study, the original hiring adapter scored 81, Jev 121, Gemini 143 and Perplexity 159. The other training seeds scored 147 and 144. Unsupported verdicts fell from **74/80 to 11/80**. The model found the right source for 40/40 explicit gaps and 28/40 silent ones. The generated cases share the training rules’ two-condition logic.
 
 On paired BoolQ passages, both decisions were correct on 91/100 questions versus 75/100 for base Muse. Unrelated passages are artificial controls. [Protocol](decide-protocol.md) · [All comparisons and limitations](decide-study.md)
 

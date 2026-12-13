@@ -58,7 +58,7 @@ run:
   config: "decision_bench/hiring/glimmer-hiring.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: 5        # Conservative estimate including download. All six public passes took 266.27 seconds.
+  minutes: 6        # Allow for download variance. The recorded six-pass replay took 266.27 seconds.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -95,6 +95,7 @@ result:
     - {label: "Jev screening fixture / 45, selected seed", baseline: 34, value: 35}
     - {label: "Praxy first action / 36, selected seed", baseline: 31, value: 33}
     - {label: "Praxy evidence-supported final answer / 36, selected seed", baseline: 30, value: 27}
+    - {label: "Prospective NYC first action / 384, selected seed", baseline: 273, value: 351}
     - {label: "Prospective NYC supported final answers / 384, selected seed", baseline: 292, value: 351}
     - {label: "Externally reviewed posting decisions / 63, official test split", baseline: 35, value: 37}
 
@@ -195,6 +196,13 @@ extra:
   rules_acknowledged: "@praxelhq, 2026-12-08"
   adapter_revision: "c249f0cc34a83ce2a7130149a2dfadb3ae357dbe"
   challenger_revision: "0d60a2f5ba3f9ceb4c916fbd54aa46c35a93553e"
+  point_scope: "All 18 base and hiring adapter comparisons from the three-pass runs are in result.points. Each seed has three passes per side in decision_bench/results/hiring/manifest-point-replays.json. The other measurements are exploratory controls and diagnostics, reported separately below and in the linked studies. They lack the three paired passes per model required for result.points."
+  control_scores: "Base and submitted hiring adapter, respectively, scored 38 and 42 of 48 federal pairs with calibration, 4 and 18 of 35 workplace pairs with raw choices, and 18 and 26 of 35 under the specified operating policies. See competition/federal-clarification.md and competition/workplace-study.md."
+  menu_order: "ShARC in four orders, base then hiring adapter. Balanced /160 scored 113, 101, 114, 108 and 127, 126, 126, 126. Confirmation /320 scored 196, 196, 197, 190 and 241, 240, 235, 235. Agreement and Brier scores are in competition/hiring-study.md and decision_bench/results/hiring/menu-order.json."
+  federal_rotations: "Federal pairs /48 in four orders. Base scored 38, 37, 37, 32 with 23 correct in every order. The hiring adapter scored 42, 43, 43, 43 with 34 correct in every order. See competition/federal-clarification.md."
+  reviewed_controls: "On 63 reviewed posting decisions, calibration raised base from 35 to 51 and the hiring adapter from 37 to 47. After calibration, unsupported guesses were 3 and 10 out of 31. For parameters, development and field counts see competition/reviewed-postings.md."
+  development_controls: "At seeds 1701, 1702 and 1703 the submitted curriculum scored 88, 95 and 94 of 128 on policy development and 102, 100 and 107 of 128 on benefit development. See competition/decide-study.md and competition/benefit-followup.md."
+  control_errors: "On the separate policy test, base and submitted hiring adapter respectively completed 0 and 0 of 40 groups and guessed 74 and 61 times out of 80. See decide_test, decide_reading and competition/decide-study.md for policy and BoolQ details."
   federal_pairs: "On 48 postings and 96 decisions, the calibrated challenger completed 48/48 pairs, Jev 42/48 and the structured field rule 48/48."
   federal_order: "Across four choice orders the challenger completed 44/48 pairs every time and Jev completed 37/48."
   reviewed_clarification: "On 63 official free-text decisions with development-fitted thresholds the challenger scored 54/63, Jev 55/63 and Gemini 58/63."
